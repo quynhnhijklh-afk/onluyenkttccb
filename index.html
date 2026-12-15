@@ -361,765 +361,1156 @@
 
   <script>
     // =========================================================================
-    // NGÂN HÀNG 40 CÂU HỎI KẾ TOÁN TÀI CHÍNH CĂN BẢN (ĐẦY ĐỦ BẢNG SỐ LIỆU & LỜI GIẢI)
+    // NGÂN HÀNG 40 CÂU HỎI KẾ TOÁN TÀI CHÍNH QUỐC TẾ (INTERMEDIATE ACCOUNTING - IFRS)
     // =========================================================================
     const QUESTION_BANK = [
       {
         id: 1,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Vai trò nào sau đây đúng khi nói về tổ chức ban hành chuẩn mực kế toán quốc tế?",
+        section: "Chương 1 · Mục tiêu BCTC & Đối tượng sử dụng chủ yếu",
+        question: "Theo định hướng của chuẩn mực kế toán quốc tế (IFRS), nhóm đối tượng sử dụng chủ yếu mà Báo cáo tài chính cho mục đích chung hướng tới là ai?",
         table: null,
         options: [
-          { key: "A", text: "Tổ chức giám sát thị trường chứng khoán trực tiếp ban hành chuẩn mực bắt buộc cho mọi công ty niêm yết." },
-          { key: "B", text: "Hội đồng chuẩn mực ban hành chuẩn mực quốc tế nhưng không trực tiếp cưỡng chế pháp lý tại từng quốc gia." },
-          { key: "C", text: "Ủy ban giải thích gồm 22 thành viên trực tiếp bổ nhiệm hội đồng chuẩn mực." },
-          { key: "D", text: "Báo cáo tài chính mục đích chung ưu tiên số liệu riêng cho cơ quan thuế và quản trị nội bộ." }
+          { key: "A", text: "Cơ quan thuế và các cơ quan quản lý nhà nước để kiểm tra nghĩa vụ ngân sách." },
+          { key: "B", text: "Nhà đầu tư (hiện tại và tiềm năng), người cho vay và các chủ nợ khác." },
+          { key: "C", text: "Ban giám đốc và các nhà quản trị cấp trung để ra quyết định điều hành nội bộ." },
+          { key: "D", text: "Kiểm toán viên độc lập và các tổ chức xếp hạng tín nhiệm quốc tế." }
         ],
         correct: "B",
-        explanation: "Hội đồng Chuẩn mực Kế toán Quốc tế (IASB) chịu trách nhiệm soạn thảo và ban hành các chuẩn mực IFRS, nhưng IASB không có thẩm quyền cưỡng chế pháp lý trực tiếp tại các quốc gia; quyền bắt buộc áp dụng thuộc về cơ quan lập pháp và giám sát thị trường của từng nước."
+        explanation: "Báo cáo tài chính cho mục đích chung (General-Purpose Financial Statements) tập trung cung cấp thông tin tài chính hữu ích cho nhóm đối tượng sử dụng chủ yếu là các nhà cung cấp vốn bên ngoài doanh nghiệp: nhà đầu tư (hiện tại và tiềm năng), người cho vay và các chủ nợ khác trong việc ra quyết định cung cấp nguồn lực."
       },
       {
         id: 2,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khoảng cách kỳ vọng trong báo cáo tài chính là sự chênh lệch giữa:",
+        section: "Chương 1 · Quan hệ giữa Kế toán tài chính và Thuế",
+        question: "Trong kỳ kế toán, Công ty Minh Anh ghi nhận một khoản chi phí tiếp khách hợp lệ về mặt kinh doanh nhưng vượt mức khống chế theo quy định của luật thuế hiện hành. Nhận định nào sau đây phản ánh đúng mối quan hệ giữa Kế toán tài chính và Thuế?",
         table: null,
         options: [
-          { key: "A", text: "Lợi nhuận kế toán và thu nhập tính thuế." },
-          { key: "B", text: "Giá trị ghi sổ tài sản thuần và giá trị vốn hóa thị trường." },
-          { key: "C", text: "Kỳ vọng của công chúng về trách nhiệm kế toán, kiểm toán với phạm vi thực tế nghề nghiệp có thể làm." },
-          { key: "D", text: "Dự báo lợi nhuận của nhà phân tích và kết quả thực tế." }
+          { key: "A", text: "Kế toán phải loại bỏ phần chi phí vượt mức ra khỏi Báo cáo kết quả hoạt động để đảm bảo Lợi nhuận kế toán luôn bằng Thu nhập chịu thuế." },
+          { key: "B", text: "Vì mục tiêu và cơ sở xác định khác nhau, phần chi phí vượt mức vẫn được ghi nhận vào chi phí kế toán, dẫn đến Lợi nhuận kế toán có thể nhỏ hơn Thu nhập chịu thuế." },
+          { key: "C", text: "Kế toán tài chính bắt buộc tuân thủ hoàn toàn các quy định của luật thuế trước khi tuân thủ chuẩn mực kế toán." },
+          { key: "D", text: "Lợi nhuận kế toán luôn lớn hơn hoặc bằng Thu nhập chịu thuế trong mọi trường hợp phát sinh chênh lệch." }
         ],
-        correct: "C",
-        explanation: "Khoảng cách kỳ vọng (Expectations Gap) phản ánh sự khác biệt giữa những gì công chúng nghĩ kế toán viên và kiểm toán viên phải chịu trách nhiệm thực hiện so với khả năng và phạm vi thực tế mà nghề nghiệp kế toán – kiểm toán có thể đảm nhận."
+        correct: "B",
+        explanation: "Dù số liệu kế toán tài chính là một cơ sở quan trọng để kê khai và kiểm tra thuế, nhưng Kế toán tài chính và Thuế có mục tiêu và cơ sở xử lý riêng biệt. Do đó, Lợi nhuận kế toán có thể nhỏ hơn, bằng hoặc lớn hơn Thu nhập chịu thuế (trong tình huống này, chi phí kế toán cao hơn chi phí được trừ nên Lợi nhuận kế toán nhỏ hơn Thu nhập chịu thuế)."
       },
       {
         id: 3,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Trình bày trung thực trong đặc điểm chất lượng thông tin kế toán gồm những yếu tố nào?",
+        section: "Chương 1 · Các tổ chức thiết lập chuẩn mực & Thách thức BCTC",
+        question: "Khi nói về quá trình thiết lập Chuẩn mực Báo cáo tài chính quốc tế (IFRS) và các thách thức hiện đại của báo cáo tài chính, phát biểu nào sau đây KHÔNG chính xác?",
         table: null,
         options: [
-          { key: "A", text: "Giá trị dự đoán, giá trị xác nhận, tính trọng yếu." },
-          { key: "B", text: "Đầy đủ, trung lập, không có sai sót." },
-          { key: "C", text: "Có thể so sánh, có thể kiểm chứng, kịp thời." },
-          { key: "D", text: "Trung lập, thận trọng, nhất quán." }
+          { key: "A", text: "Tổ chức quốc tế của các Ủy ban Chứng khoán (IOSCO) không trực tiếp ban hành chuẩn mực kế toán mà khuyến khích sử dụng IFRS cho niêm yết xuyên quốc gia." },
+          { key: "B", text: "Khoảng cách kỳ vọng (expectations gap) là khoảng cách giữa những gì công chúng nghĩ kế toán nên làm và những gì kế toán nghĩ họ có thể làm." },
+          { key: "C", text: "Trong môi trường chính trị, IASB nên ưu tiên ban hành chuẩn mực đáp ứng yêu cầu của nhóm lợi ích đặc biệt có tầm ảnh hưởng lớn nhất." },
+          { key: "D", text: "Năng lực kỹ thuật thuần túy là chưa đủ khi người làm kế toán phải đối mặt với các tình huống xung đột lợi ích và quyết định đạo đức nghề nghiệp." }
         ],
-        correct: "B",
-        explanation: "Theo Khuôn mẫu lý thuyết (Conceptual Framework), hai đặc điểm chất lượng cơ bản là Tính thích hợp (Relevance) và Trình bày trung thực (Faithful representation). Trình bày trung thực bao gồm 3 thuộc tính: Đầy đủ (Completeness), Trung lập (Neutrality) và Không có sai sót (Free from error)."
+        correct: "C",
+        explanation: "IASB vận hành theo quy trình chặt chẽ (due process) có sự tham vấn đa bên nhưng tuyệt đối không được ban hành chuẩn mực mang động cơ chính trị hay chiều theo các nhóm lợi ích đặc biệt; chuẩn mực phải dựa trên nghiên cứu đúng đắn và Khuôn mẫu lý thuyết vững chắc."
       },
       {
         id: 4,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Lợi nhuận thuần năm 2026 của công ty A là 10 tỷ đồng. Trong năm có lãi thanh lý TSCĐ 3,1 tỷ và lỗ bán đầu tư 3,3 tỷ. Kế toán chỉ ghi nhận lỗ thuần 0,2 tỷ trên báo cáo thu nhập vì cho rằng chênh lệch nhỏ. Cách làm này vi phạm nguyên tắc nào?",
+        section: "Chương 2 · Tính trọng yếu và Trình bày trung thực",
+        question: "Trong năm tài chính, Công ty H có lợi nhuận thuần chung là 10 triệu EUR. Công ty phát sinh khoản lãi 3,1 triệu EUR từ việc thanh lý nhà xưởng và khoản lỗ 3,3 triệu EUR từ việc bán các khoản đầu tư tài chính. Ban giám đốc quyết định bù trừ trực tiếp hai khoản này và chỉ trình bày khoản lỗ ròng 0,2 triệu EUR trên báo cáo vì cho rằng \"ảnh hưởng ròng chỉ chiếm 2% lợi nhuận nên không trọng yếu\". Đánh giá nào sau đây phù hợp với Khuôn mẫu lý thuyết?",
         table: null,
         options: [
-          { key: "A", text: "Tính trọng yếu và cấm bù trừ vì từng khoản lãi, lỗ đều lớn và ảnh hưởng quyết định người đọc." },
-          { key: "B", text: "Hoạt động liên tục vì có thanh lý tài sản dài hạn." },
-          { key: "C", text: "Giá gốc vì đo lường theo giá bán." },
-          { key: "D", text: "Không vi phạm vì chênh lệch ròng chỉ chiếm 2% lợi nhuận." }
+          { key: "A", text: "Hợp lý, vì chênh lệch ròng 0,2 triệu EUR quá nhỏ so với 10 triệu EUR nên không làm thay đổi quyết định của nhà đầu tư." },
+          { key: "B", text: "Không phù hợp, vì từng khoản mục riêng lẻ (3,1 triệu EUR và 3,3 triệu EUR) đều rất lớn so với lợi nhuận thuần; việc bù trừ làm che giấu thông tin trọng yếu và vi phạm tính đầy đủ." },
+          { key: "C", text: "Hợp lý, vì cả hai đều là hoạt động đầu tư không thường xuyên nên chuẩn mực khuyến khích bù trừ để báo cáo gọn nhẹ." },
+          { key: "D", text: "Không phù hợp, vì mọi khoản lỗ từ bán đầu tư bắt buộc phải hạch toán thẳng vào Thu nhập toàn diện khác (OCI)." }
         ],
-        correct: "A",
-        explanation: "Khoản lãi 3,1 tỷ (31% lợi nhuận) và khoản lỗ 3,3 tỷ (33% lợi nhuận) đều là các khoản mục trọng yếu riêng lẻ. Chuẩn mực kế toán cấm bù trừ các khoản thu nhập và chi phí trọng yếu khi chênh lệch thuần nhỏ che giấu quy mô thực tế của từng giao dịch."
+        correct: "B",
+        explanation: "Đây là tình huống kinh điển về tính trọng yếu (BE 2.11): dù hiệu ứng ròng chỉ là 0,2 triệu EUR, nhưng bản thân khoản lãi 3,1 triệu EUR (31% lợi nhuận) và khoản lỗ 3,3 triệu EUR (33% lợi nhuận) đều cực kỳ trọng yếu. Việc bù trừ (offsetting) che khuất bản chất các giao dịch, làm mất tính đầy đủ và có thể ảnh hưởng đến phán đoán của người sử dụng."
       },
       {
         id: 5,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Mua máy trả ngay 800 triệu, nếu trả chậm 12 tháng tổng thanh toán 860 triệu, chi phí lắp đặt chạy thử 40 triệu. Nguyên giá máy và khoản 60 triệu được ghi nhận thế nào?",
+        section: "Chương 2 · Đặc điểm chất lượng cơ bản và bổ sung",
+        question: "Một doanh nghiệp công bố kịp thời Báo cáo tài chính giữa niên độ (bán niên) ngay sau khi kết thúc quý II, đồng thời thuyết minh nhất quán phương pháp khấu hao từ năm này sang năm khác để các chuyên viên phân tích dễ đối chiếu giữa hai kỳ. Hai hành động trên lần lượt minh họa rõ nhất cho những đặc điểm chất lượng bổ sung nào của thông tin kế toán?",
         table: null,
         options: [
-          { key: "A", text: "Nguyên giá 900 triệu; không có chi phí lãi vay." },
-          { key: "B", text: "Nguyên giá 840 triệu; 60 triệu ghi nhận là chi phí lãi vay phân bổ trong kỳ trả chậm." },
-          { key: "C", text: "Nguyên giá 800 triệu; 100 triệu tính vào chi phí quản lý." },
-          { key: "D", text: "Nguyên giá 860 triệu; 40 triệu ghi vào chi phí bán hàng." }
+          { key: "A", text: "Tính kịp thời và Có thể so sánh." },
+          { key: "B", text: "Giá trị dự đoán và Tính trung lập." },
+          { key: "C", text: "Có thể kiểm chứng và Có thể hiểu được." },
+          { key: "D", text: "Tính trọng yếu và Không sai sót." }
         ],
-        correct: "B",
-        explanation: "Theo IAS 16, nguyên giá TSCĐ được đo lường theo giá tương đương tiền tại ngày ghi nhận (800 triệu) cộng chi phí trực tiếp để đưa tài sản vào trạng thái sẵn sàng sử dụng (40 triệu) = 840 triệu đồng. Phần chênh lệch 60 triệu (860 - 800) là chi phí lãi vay phân bổ trong suốt thời gian trả chậm."
+        correct: "A",
+        explanation: "Phát hành báo cáo giữa niên độ giúp thông tin sẵn sàng trước khi mất khả năng ảnh hưởng đến quyết định (Tính kịp thời). Áp dụng nhất quán phương pháp kế toán giúp so sánh doanh nghiệp qua các kỳ (Có thể so sánh). Cả hai đều thuộc nhóm đặc điểm chất lượng bổ sung (Enhancing qualities)."
       },
       {
         id: 6,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khi trình bày chi phí hoạt động theo chức năng trên báo cáo thu nhập, doanh nghiệp cần làm gì thêm?",
+        section: "Chương 2 · Các yếu tố cơ bản của Báo cáo tài chính (CF 2018)",
+        question: "Theo Khuôn mẫu lý thuyết (Conceptual Framework 2018), định nghĩa nào sau đây diễn đạt chính xác nhất bản chất của \"Thu nhập\" (Income)?",
         table: null,
         options: [
-          { key: "A", text: "Lập thêm một báo cáo thu nhập đầy đủ khác theo bản chất chi phí." },
-          { key: "B", text: "Thuyết minh thêm về bản chất chi phí như khấu hao, phân bổ tài sản vô hình và chi phí nhân viên." },
-          { key: "C", text: "Tách riêng chi phí bán hàng và quản lý thành định phí và biến phí." },
-          { key: "D", text: "Không cần thuyết minh thêm vì đã phân loại theo chức năng." }
+          { key: "A", text: "Là toàn bộ dòng tiền thu vào doanh nghiệp trong kỳ kế toán, bao gồm cả tiền thu từ phát hành cổ phiếu mới và đi vay ngân hàng." },
+          { key: "B", text: "Là sự gia tăng tài sản hoặc giảm nợ phải trả dẫn đến làm tăng vốn chủ sở hữu, ngoại trừ các khoản đóng góp từ chủ sở hữu." },
+          { key: "C", text: "Là phần chênh lệch giữa doanh thu bán hàng và giá vốn hàng bán phát sinh từ hoạt động kinh doanh chính của đơn vị." },
+          { key: "D", text: "Là lợi ích còn lại trong tài sản của đơn vị sau khi đã trừ đi toàn bộ các khoản nợ phải trả tại ngày lập báo cáo." }
         ],
         correct: "B",
-        explanation: "Theo IAS 1, doanh nghiệp phân loại chi phí theo chức năng (giá vốn hàng bán, chi phí bán hàng, chi phí quản lý) bắt buộc phải thuyết minh bổ sung thông tin về bản chất của chi phí, bao gồm chi phí khấu hao, phân bổ và chi phí lợi ích nhân viên."
+        explanation: "Theo CF 2018, Thu nhập (Income) là sự tăng tài sản hoặc giảm nợ phải trả dẫn đến tăng vốn chủ sở hữu, không bao gồm các khoản đóng góp từ các bên nắm giữ quyền sở hữu (như phát hành cổ phiếu). Phương án D là định nghĩa của Vốn chủ sở hữu."
       },
       {
         id: 7,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khi có hoạt động không tiếp tục, khoản mục này được trình bày trên báo cáo thu nhập như thế nào?",
+        section: "Chương 2 · Các giả định kế toán cơ bản",
+        question: "Ngân hàng Barclays phân loại các khoản tài sản và nợ phải trả thành \"Ngắn hạn\" và \"Dài hạn\" trên Báo cáo tình hình tài chính; trong khi Tập đoàn Total không điều chỉnh số liệu báo cáo tài chính theo biến động của lạm phát. Hai thực hành này lần lượt dựa trên các giả định kế toán cơ bản nào?",
         table: null,
         options: [
-          { key: "A", text: "Gộp thuế của cả hoạt động tiếp tục và không tiếp tục vào một dòng trước lợi nhuận từ hoạt động tiếp tục." },
-          { key: "B", text: "Trình bày theo số sau thuế ở một dòng riêng ngay sau lợi nhuận từ hoạt động tiếp tục." },
-          { key: "C", text: "Luôn trình bày trước thuế và ghi nhận thuế ở năm sau." },
-          { key: "D", text: "Lỗ của hoạt động không tiếp tục không được giảm trừ thuế." }
+          { key: "A", text: "Kỳ kế toán và Cơ sở dồn tích." },
+          { key: "B", text: "Hoạt động liên tục và Đơn vị tiền tệ." },
+          { key: "C", text: "Đơn vị kinh tế và Hoạt động liên tục." },
+          { key: "D", text: "Cơ sở dồn tích và Thuyết minh đầy đủ." }
         ],
         correct: "B",
-        explanation: "Theo IFRS 5, kết quả của hoạt động không tiếp tục (bao gồm lãi/lỗ hoạt động trong kỳ và lãi/lỗ thanh lý tài sản của bộ phận đó) được trình bày thành một dòng duy nhất theo giá trị sau thuế ngay bên dưới chỉ tiêu Lợi nhuận từ hoạt động tiếp tục."
+        explanation: "Việc phân loại tài sản và nợ phải trả thành ngắn hạn/dài hạn chỉ có ý nghĩa khi giả định doanh nghiệp tồn tại đủ lâu để hoàn thành các chu kỳ kinh doanh và cam kết (Hoạt động liên tục). Việc không điều chỉnh số tiền theo lạm phát xuất phát từ giả định Đơn vị tiền tệ ổn định (Monetary Unit Assumption)."
       },
       {
         id: 8,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Phát biểu nào sau đây SAI về thu nhập toàn diện và vốn chủ sở hữu?",
+        section: "Chương 2 · Nguyên tắc đo lường (Giá gốc)",
+        question: "Công ty Thiên An mua một thiết bị sản xuất có giá bán trả ngay là 80 triệu đồng. Do muốn giữ dòng tiền, công ty chọn phương thức thanh toán trả chậm sau 12 tháng nên người bán tính thêm khoản lãi trả chậm là 5 triệu đồng (tổng thanh toán 85 triệu đồng). Ngoài ra, công ty chi trả ngay bằng tiền mặt 3 triệu đồng phí vận chuyển và lắp đặt thiết bị vào vị trí sẵn sàng sử dụng. Giá gốc ban đầu của thiết bị được ghi nhận là bao nhiêu?",
         table: null,
         options: [
-          { key: "A", text: "Thu nhập toàn diện gồm mọi thay đổi vốn chủ sở hữu trong kỳ trừ giao dịch với chủ sở hữu." },
-          { key: "B", text: "Lãi, lỗ chưa thực hiện thuộc thu nhập toàn diện khác được kết chuyển hết vào lợi nhuận giữ lại cuối mỗi năm." },
-          { key: "C", text: "Có thể trình bày theo dạng một báo cáo gộp hoặc hai báo cáo liên tiếp." },
-          { key: "D", text: "Lợi ích cổ đông không kiểm soát trên báo cáo hợp nhất là phần chia lợi nhuận thuần, không phải chi phí." }
+          { key: "A", text: "80 triệu đồng." },
+          { key: "B", text: "83 triệu đồng." },
+          { key: "C", text: "85 triệu đồng." },
+          { key: "D", text: "88 triệu đồng." }
         ],
         correct: "B",
-        explanation: "Phát biểu B sai vì các khoản mục thuộc Thu nhập toàn diện khác (OCI) được kết chuyển vào chỉ tiêu Lũy kế thu nhập toàn diện khác (AOCI) thuộc phần Vốn chủ sở hữu trên Bảng cân đối kế toán, không kết chuyển toàn bộ vào Lợi nhuận giữ lại hàng năm."
+        explanation: "Giá gốc của thiết bị bao gồm giá mua trả ngay (80 triệu đồng) cộng với các chi phí liên quan trực tiếp để đưa tài sản vào trạng thái sẵn sàng sử dụng (chi phí vận chuyển, lắp đặt 3 triệu đồng) = 83 triệu đồng. Khoản lãi trả chậm 5 triệu đồng là chi phí tài chính (lãi vay), không được tính vào giá gốc tài sản."
       },
       {
         id: 9,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khoản nợ nào sau đây được xếp vào nợ phải trả ngắn hạn tại ngày 31/12?",
+        section: "Chương 4 · Kết cấu Báo cáo thu nhập",
+        question: "Trích số liệu Báo cáo thu nhập năm 2024 của Tập đoàn Volaire (đơn vị: EUR): Lợi nhuận gộp là 800.000; Chi phí bán hàng và quản lý là 500.000; Thu nhập từ hoạt động kinh doanh (Income from Operations) là 220.000; Thu nhập trước thuế TNDN là 200.000. Giá trị của chỉ tiêu \"Thu nhập khác và Chi phí khác\" và \"Chi phí tài chính\" lần lượt là:",
         table: null,
         options: [
-          { key: "A", text: "Nợ trả sau 14 tháng nhưng chu kỳ kinh doanh thông thường là 18 tháng." },
-          { key: "B", text: "Nợ mà doanh nghiệp có quyền trì hoãn thanh toán ít nhất 12 tháng sau ngày khóa sổ." },
-          { key: "C", text: "Nợ vay dài hạn bị vi phạm cam kết tại 31/12 khiến chủ nợ có quyền đòi ngay, mãi tới 15/01 năm sau mới gia hạn thêm 24 tháng." },
-          { key: "D", text: "Cả A và C." }
+          { key: "A", text: "Thu nhập khác ròng 80.000 và Chi phí tài chính 20.000." },
+          { key: "B", text: "Chi phí khác ròng 80.000 và Chi phí tài chính 20.000." },
+          { key: "C", text: "Chi phí khác ròng 100.000 và Chi phí tài chính 20.000." },
+          { key: "D", text: "Chi phí khác ròng 80.000 và Chi phí tài chính 120.000." }
         ],
-        correct: "D",
-        explanation: "Cả A và C đều là nợ ngắn hạn: (A) Nợ thanh toán trong phạm vi một chu kỳ kinh doanh thông thường (14 tháng < 18 tháng) là nợ ngắn hạn; (C) Vi phạm cam kết vay tại 31/12 làm khoản vay có thể bị đòi bất cứ lúc nào và việc gia hạn sau ngày khóa sổ (15/01) là sự kiện không điều chỉnh."
+        correct: "B",
+        explanation: "Theo kết cấu Báo cáo thu nhập chuẩn IFRS:\n• Thu nhập từ HĐKD = Lợi nhuận gộp (800.000) − CP bán hàng & QL (500.000) + Thu nhập khác/CP khác = 220.000 ⇒ Thu nhập khác/CP khác ròng = −80.000 (tức Chi phí khác ròng 80.000).\n• Thu nhập trước thuế = Thu nhập từ HĐKD (220.000) − Chi phí tài chính = 200.000 ⇒ Chi phí tài chính = 20.000."
       },
       {
         id: 10,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Giao dịch nào sau đây KHÔNG nằm trong 3 phần lưu chuyển tiền trên báo cáo lưu chuyển tiền tệ mà đưa ra thuyết minh?",
+        section: "Chương 4 · Phân loại chi phí theo Chức năng và Bản chất",
+        question: "Công ty dịch vụ tư vấn Telaris lựa chọn trình bày chi phí trên Báo cáo thu nhập theo Chức năng chi phí (Function-of-Expense Approach) thay vì theo Bản chất chi phí. Theo yêu cầu của IAS 1, khi sử dụng phương pháp chức năng, doanh nghiệp bắt buộc phải công bố bổ sung thông tin nào trong phần thuyết minh?",
         table: null,
         options: [
-          { key: "A", text: "Chi tiền mặt 500 triệu mua cổ phiếu quỹ." },
-          { key: "B", text: "Phát hành trái phiếu chuyển đổi 5 tỷ để nhận trực tiếp một tòa nhà." },
-          { key: "C", text: "Thu hồi gốc 1 tỷ từ khoản cho vay." },
-          { key: "D", text: "Chi tiền trả cổ tức cổ phiếu phổ thông." }
+          { key: "A", text: "Toàn bộ chi tiết bảng lương của ban điều hành và thù lao kiểm toán." },
+          { key: "B", text: "Thông tin về bản chất của chi phí, bao gồm chi phí khấu hao tài sản cố định, phân bổ tài sản vô hình và chi phí lợi ích nhân viên." },
+          { key: "C", text: "Tỷ lệ phần trăm chi phí bán hàng trên doanh thu của các đối thủ cạnh tranh trong ngành." },
+          { key: "D", text: "Dự toán ngân sách chi phí quản lý doanh nghiệp cho năm tài chính tiếp theo." }
         ],
         correct: "B",
-        explanation: "Phát hành trái phiếu để nhận trực tiếp tài sản cố định là hoạt động đầu tư và tài chính phi tiền tệ trọng yếu. Giao dịch không làm phát sinh luồng tiền vào/ra nên không đưa vào 3 phần dòng tiền mà trình bày ở Thuyết minh BCTC."
+        explanation: "Phương pháp phân loại chi phí theo chức năng (Giá vốn/Chi phí dịch vụ, Chi phí bán hàng, Chi phí quản lý) hữu ích nhưng che khuất bản chất chi phí. Do đó, IFRS yêu cầu doanh nghiệp phải thuyết minh bổ sung thông tin về bản chất chi phí, đặc biệt là chi phí khấu hao, chi phí phân bổ và chi phí nhân công (lợi ích nhân viên)."
       },
       {
         id: 11,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Một hàng hóa hoặc dịch vụ trong hợp đồng là nghĩa vụ thực hiện riêng biệt khi nào?",
+        section: "Chương 4 · Hoạt động không tiếp tục & Phân bổ thuế trong kỳ",
+        question: "Trong năm 2024, Công ty Schindler AG đạt lợi nhuận trước thuế từ hoạt động kinh doanh sẽ tiếp tục là 250.000 EUR. Đồng thời, công ty quyết định thanh lý một mảng kinh doanh chính (đáp ứng điều kiện Hoạt động không tiếp tục) và phát sinh khoản lỗ trước thuế từ bộ phận này là 100.000 EUR. Giả sử thuế suất TNDN là 30%, chỉ tiêu \"Thu nhập từ hoạt động kinh doanh sẽ tiếp tục\" và \"Thu nhập thuần\" (Net Income) của Schindler AG lần lượt là:",
         table: null,
         options: [
-          { key: "A", text: "Có hợp đồng ký giấy và đã thu trước ít nhất 50% tiền." },
-          { key: "B", text: "Khách hàng tự hưởng lợi từ hàng hóa/dịch vụ đó (hoặc cùng nguồn lực sẵn có) và cam kết này tách biệt được với phần còn lại của hợp đồng." },
-          { key: "C", text: "Có giá bán niêm yết riêng và giao cùng lúc với hàng khác." },
-          { key: "D", text: "Đã giao quyền sở hữu pháp lý và không có bảo hành." }
+          { key: "A", text: "175.000 EUR và 75.000 EUR." },
+          { key: "B", text: "175.000 EUR và 105.000 EUR." },
+          { key: "C", text: "250.000 EUR và 105.000 EUR." },
+          { key: "D", text: "150.000 EUR và 105.000 EUR." }
         ],
         correct: "B",
-        explanation: "Theo IFRS 15, hàng hóa/dịch vụ được coi là tách biệt (distinct) khi thỏa mãn đồng thời 2 tiêu chí: (1) Khách hàng có thể tự hưởng lợi ích từ bản thân nó hoặc kết hợp với các nguồn lực sẵn có; và (2) Cam kết chuyển giao tách biệt với các cam kết khác trong bối cảnh hợp đồng."
+        explanation: "Áp dụng nguyên tắc phân bổ thuế trong kỳ (\"let the tax follow the income\"):\n• Thuế TNDN của hoạt động tiếp tục = 250.000 × 30% = 75.000 EUR ⇒ Thu nhập từ HĐ tiếp tục = 250.000 − 75.000 = 175.000 EUR.\n• Lỗ từ hoạt động không tiếp tục được trình bày sau thuế = 100.000 − (100.000 × 30%) = 70.000 EUR.\n• Thu nhập thuần = 175.000 − 70.000 = 105.000 EUR."
       },
       {
         id: 12,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Phương pháp số dư còn lại để ước tính giá bán độc lập được dùng khi nào?",
+        section: "Chương 4 · Tính Lãi trên cổ phiếu (EPS)",
+        question: "Năm 2024, Công ty Lancer báo cáo Thu nhập thuần đạt 480.000 USD. Đầu năm công ty có 100.000 cổ phiếu thường đang lưu hành; đến ngày 01/07/2024, công ty phát hành thêm 40.000 cổ phiếu thường thu tiền. Trong năm, Lancer công bố chia cổ tức cho cổ phiếu ưu đãi là 60.000 USD và cổ tức cho cổ phiếu thường là 90.000 USD. Lãi trên cổ phiếu (EPS) của Lancer năm 2024 là:",
         table: null,
         options: [
-          { key: "A", text: "Muốn đẩy doanh thu cao nhất vào năm đầu." },
-          { key: "B", text: "Lấy tổng giá hợp đồng trừ giá bán độc lập quan sát được của các phần khác, áp dụng khi giá bán phần còn lại biến động lớn hoặc chưa từng bán riêng." },
-          { key: "C", text: "Không ước tính được chi phí thực hiện." },
-          { key: "D", text: "Hợp đồng chỉ có một nghĩa vụ kéo dài nhiều năm." }
+          { key: "A", text: "2,75 USD/cổ phiếu." },
+          { key: "B", text: "3,00 USD/cổ phiếu." },
+          { key: "C", text: "3,50 USD/cổ phiếu." },
+          { key: "D", text: "4,00 USD/cổ phiếu." }
         ],
-        correct: "B",
-        explanation: "Phương pháp số dư còn lại (Residual approach) xác định giá bán độc lập bằng cách lấy tổng giá giao dịch trừ đi tổng giá bán độc lập có thể quan sát được của các hàng hóa/dịch vụ khác, dùng khi giá bán của hàng hóa đó biến động rất rộng hoặc chưa từng được bán độc lập."
+        correct: "C",
+        explanation: "Công thức EPS = (Thu nhập thuần − Cổ tức CP ưu đãi) / Số lượng CP thường bình quân lưu hành:\n• Tử số = 480.000 − 60.000 = 420.000 USD (lưu ý: không trừ cổ tức CP thường 90.000 USD).\n• Số lượng CP thường bình quân = 100.000 × (12/12) + 40.000 × (6/12) = 120.000 cổ phiếu.\n• EPS = 420.000 / 120.000 = 3,50 USD/cổ phiếu."
       },
       {
         id: 13,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Tại 31/12/2026 có: (1) tiền gửi kỳ hạn 2 tháng 500 triệu; (2) tiền gửi kỳ hạn 6 tháng 800 triệu; (3) séc khách hàng ghi ngày 15/01/2027 trị giá 200 triệu; (4) tiền ký quỹ gắn với khoản vay dài hạn 300 triệu. Chỉ tiêu tiền và tương đương tiền là:",
+        section: "Chương 4 · Lợi nhuận giữ lại & Điều chỉnh sai sót kỳ trước",
+        question: "Đầu năm 2023 (trước khi phát hành BCTC năm 2022), Công ty Choi phát hiện một sai sót trọng yếu trị giá 50.000 KRW (sau thuế) khiến Hàng tồn kho cuối năm 2021 bị ghi nhận cao hơn thực tế (phóng đại). Biết rằng sai sót này chưa được phát hiện khi lập BCTC năm 2021. Nếu điều chỉnh hồi tố vào Báo cáo lợi nhuận giữ lại năm 2022, số dư Lợi nhuận giữ lại đầu kỳ (01/01/2022) cần được xử lý như thế nào?",
         table: null,
         options: [
-          { key: "A", text: "500 triệu đồng." },
-          { key: "B", text: "700 triệu đồng." },
-          { key: "C", text: "800 triệu đồng." },
-          { key: "D", text: "1.000 triệu đồng." }
+          { key: "A", text: "Điều chỉnh tăng thêm 50.000 KRW vì hàng tồn kho là tài sản." },
+          { key: "B", text: "Điều chỉnh giảm đi 50.000 KRW vì HTK cuối năm 2021 bị phóng đại đã làm giá vốn thấp đi và thu nhập thuần năm 2021 bị cao hơn thực tế." },
+          { key: "C", text: "Không điều chỉnh số dư đầu kỳ mà ghi thẳng vào Chi phí khác trên Báo cáo thu nhập năm 2022." },
+          { key: "D", text: "Điều chỉnh giảm 50.000 KRW vào mục Thu nhập toàn diện khác lũy kế (AOCI)." }
         ],
-        correct: "A",
-        explanation: "Chỉ khoản tiền gửi kỳ hạn 2 tháng (≤ 3 tháng) trị giá 500 triệu đồng đủ điều kiện là tương đương tiền. Tiền gửi 6 tháng là đầu tư tài chính ngắn hạn; séc ghi ngày 15/01/2027 (séc lùi ngày) là khoản phải thu; tiền ký quỹ gắn với nợ vay dài hạn là tài sản dài hạn khác."
+        correct: "B",
+        explanation: "Khi HTK cuối năm 2021 bị phóng đại 50.000 KRW ⇒ Giá vốn hàng bán năm 2021 bị ghi thấp đi 50.000 KRW ⇒ Thu nhập thuần năm 2021 (và Lợi nhuận giữ lại chuyển sang đầu năm 2022) bị thổi phồng 50.000 KRW. Do đó, trên Báo cáo lợi nhuận giữ lại năm 2022, phải điều chỉnh GIẢM 50.000 KRW vào số dư Lợi nhuận giữ lại ngày 01/01/2022."
       },
       {
         id: 14,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Về chiết khấu thanh toán và hàng bán trả lại, nhận định nào sau đây ĐÚNG?",
+        section: "Chương 4 · Thu nhập toàn diện (OCI) & Cổ đông không kiểm soát",
+        question: "Công ty Gill SpA có Thu nhập thuần trong năm là 110.000 EUR và Khoản lãi chưa thực hiện từ công cụ tài chính thuộc Thu nhập toàn diện khác (OCI, sau thuế) là 30.000 EUR. Nếu Gill SpA áp dụng cách trình bày \"Một báo cáo duy nhất\" (One Statement Approach), nhận định nào sau đây đúng?",
         table: null,
         options: [
-          { key: "A", text: "Khách trả đúng hạn chiết khấu thì lợi nhuận thuần giữa phương pháp tổng và phương pháp thuần khác nhau." },
-          { key: "B", text: "Theo phương pháp thuần, khách trả trễ hạn thì phần chiết khấu khách không hưởng ghi nhận là thu nhập khác." },
-          { key: "C", text: "Ước tính hàng bán trả lại ghi giảm thẳng khoản phải thu ngay khi bán." },
-          { key: "D", text: "Chiết khấu thương mại theo dõi trên tài khoản riêng như chiết khấu thanh toán." }
+          { key: "A", text: "Thu nhập thuần 110.000 EUR trở thành một dòng tổng phụ trước phần Thu nhập toàn diện khác, và tổng Thu nhập toàn diện cuối cùng là 140.000 EUR." },
+          { key: "B", text: "Khoản lãi 30.000 EUR được cộng gộp vào phần Thu nhập khác trên Báo cáo thu nhập để tính Thu nhập thuần là 140.000 EUR." },
+          { key: "C", text: "Công ty được miễn lập Báo cáo thay đổi vốn chủ sở hữu vì mọi thông tin đã nằm trên báo cáo duy nhất." },
+          { key: "D", text: "Số dư lũy kế của khoản mục 30.000 EUR này không được trình bày trên Báo cáo tình hình tài chính." }
         ],
-        correct: "B",
-        explanation: "Theo phương pháp thuần (Net method), doanh thu ban đầu ghi nhận theo giá đã trừ chiết khấu thanh toán. Nếu khách hàng thanh toán sau thời hạn chiết khấu, phần tiền thu thêm (chiết khấu khách bị mất) được ghi có vào Thu nhập khác (Sales Discounts Forfeited)."
+        correct: "A",
+        explanation: "Theo One Statement Approach, Báo cáo thu nhập toàn diện trình bày Thu nhập thuần (110.000 EUR) như một dòng tổng phụ (subtotal), ngay bên dưới là Thu nhập toàn diện khác (30.000 EUR) để ra Tổng thu nhập toàn diện (140.000 EUR). Lưu ý dù dùng 1 hay 2 báo cáo, doanh nghiệp vẫn bắt buộc lập Báo cáo thay đổi vốn chủ sở hữu và trình bày OCI lũy kế trong phần Vốn chủ sở hữu của Báo cáo tình hình tài chính."
       },
       {
         id: 15,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Thu hồi lại khoản nợ đã xóa sổ ở kỳ trước (theo phương pháp lập dự phòng) tác động thế nào?",
+        section: "Chương 5 · Phân loại Tài sản & Nợ phải trả trên Bảng cân đối kế toán",
+        question: "Khoản mục nào sau đây phải được phân loại vào nhóm \"Đầu tư dài hạn\" (Non-current Investments) thay vì \"Bất động sản, nhà xưởng và thiết bị\" (PPE) trên Báo cáo tình hình tài chính của một doanh nghiệp sản xuất?",
         table: null,
         options: [
-          { key: "A", text: "Tăng tổng tài sản và tăng lợi nhuận thuần kỳ này." },
-          { key: "B", text: "Không đổi tổng tài sản thuần và không ảnh hưởng lợi nhuận thuần kỳ này." },
-          { key: "C", text: "Giảm chi phí nợ khó đòi và tăng phải thu." },
-          { key: "D", text: "Tăng doanh thu bán hàng và tiền mặt." }
+          { key: "A", text: "Mảnh đất doanh nghiệp mua để xây dựng nhà máy mới đang trong quá trình san lấp mặt bằng." },
+          { key: "B", text: "Mảnh đất doanh nghiệp mua giữ để chờ tăng giá (đầu cơ), không sử dụng trong hoạt động kinh doanh thông thường." },
+          { key: "C", text: "Hệ thống dây chuyền máy móc vừa nhập khẩu về lắp đặt tại phân xưởng sản xuất." },
+          { key: "D", text: "Mỏ khoáng sản doanh nghiệp đang khai thác để phục vụ nguyên liệu đầu vào." }
         ],
         correct: "B",
-        explanation: "Khi thu hồi nợ đã xóa sổ, kế toán ghi 2 bút toán: (1) Nợ Phải thu KH / Có Dự phòng nợ khó đòi; (2) Nợ Tiền / Có Phải thu KH. Tiền tăng đúng bằng Dự phòng tăng (làm giảm Phải thu thuần), nên tổng tài sản thuần không đổi và không tác động đến báo cáo kết quả kinh doanh."
+        explanation: "PPE là tài sản hữu hình dài hạn được sử dụng trong hoạt động kinh doanh thông thường của doanh nghiệp. Tài sản hữu hình không sử dụng cho hoạt động kinh doanh (như đất giữ để đầu cơ / bất động sản đầu tư) phải phân loại vào nhóm Đầu tư dài hạn."
       },
       {
         id: 16,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Ngày 31/12/2026 có: lô mua giao tại điểm đi đã giao vận tải ngày 29/12; lô bán giao tại điểm đến xuất kho ngày 30/12, dự kiến tới kho khách ngày 03/01/2027. Hàng tồn kho của công ty gồm:",
+        section: "Chương 5 · Vốn chủ sở hữu & Nguyên tắc bù trừ (Offsetting)",
+        question: "Theo IAS 1 về nguyên tắc trình bày Báo cáo tình hình tài chính, trường hợp nào sau đây được phép thực hiện và KHÔNG bị coi là vi phạm nguyên tắc cấm bù trừ (Offsetting)?",
         table: null,
         options: [
-          { key: "A", text: "Chỉ lô mua." },
-          { key: "B", text: "Chỉ lô bán." },
-          { key: "C", text: "Cả hai lô." },
-          { key: "D", text: "Không tính lô nào vì đang đi đường." }
+          { key: "A", text: "Bù trừ số dư khoản phải thu khách hàng A với khoản phải trả người bán B để trình bày một số thuần trên phần Tài sản." },
+          { key: "B", text: "Trình bày khoản mục Hàng tồn kho theo giá trị thuần sau khi đã trừ đi khoản Dự phòng giảm giá hàng tồn kho xuống NRV." },
+          { key: "C", text: "Bù trừ khoản tiền gửi bị hạn chế cho quỹ thanh toán trái phiếu với khoản trái phiếu phải trả đến hạn." },
+          { key: "D", text: "Trừ trực tiếp khoản Cổ phiếu quỹ vào tổng Nợ phải trả dài hạn để giảm tỷ lệ đòn bẩy." }
         ],
-        correct: "C",
-        explanation: "Lô mua theo điều kiện giao tại điểm đi (FOB Shipping Point) đã chuyển quyền sở hữu sang công ty từ ngày 29/12. Lô bán theo điều kiện giao tại điểm đến (FOB Destination) đến 03/01/2027 mới tới kho khách nên tại 31/12 vẫn thuộc quyền sở hữu của công ty. Do đó tính cả hai lô."
+        correct: "B",
+        explanation: "IAS 1 cấm bù trừ giữa tài sản và nợ phải trả, hoặc thu nhập và chi phí. Tuy nhiên, việc đo lường và trình bày tài sản sau khi trừ các khoản dự phòng giảm giá (tài khoản điều chỉnh giảm như Dự phòng nợ phải thu khó đòi, Dự phòng giảm giá HTK) là hoàn toàn phù hợp và không bị coi là bù trừ."
       },
       {
         id: 17,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khi giá mua tăng liên tục, so sánh nhập trước – xuất trước (FIFO) và bình quân gia quyền, câu nào ĐÚNG?",
+        section: "Chương 5 · Phân loại dòng tiền & Giao dịch không bằng tiền",
+        question: "Trong năm, Công ty Nestor thực hiện các giao dịch: (1) Phát hành trái phiếu mệnh giá 50.000 EUR để trực tiếp đổi lấy một thiết bị sản xuất; (2) Chi tiền mua đất trị giá 70.000 EUR; (3) Thanh toán tiền gốc trái phiếu đến hạn 50.000 EUR. Các giao dịch trên được trình bày như thế nào trên Báo cáo lưu chuyển tiền tệ (hoặc Thuyết minh)?",
         table: null,
         options: [
-          { key: "A", text: "FIFO có hàng tồn kho cuối kỳ thấp hơn nên giá vốn cao hơn." },
-          { key: "B", text: "Bình quân gia quyền có lợi nhuận trước thuế thấp hơn nên tiền nộp thuế TNDN ít hơn FIFO." },
-          { key: "C", text: "FIFO cho kết quả khác nhau giữa kê khai thường xuyên và kiểm kê định kỳ." },
-          { key: "D", text: "Khai thiếu hàng tồn kho cuối 2026 là 50 triệu làm lợi nhuận 2027 bị khai thiếu 50 triệu." }
+          { key: "A", text: "Giao dịch (1) ghi +50.000 ở HĐTC và −50.000 ở HĐĐT; (2) vào HĐĐT; (3) vào HĐTC." },
+          { key: "B", text: "Giao dịch (1) không trình bày trên Báo cáo lưu chuyển tiền tệ mà công bố ở Thuyết minh BCTC; (2) vào HĐĐT (−70.000); (3) vào HĐTC (−50.000)." },
+          { key: "C", text: "Giao dịch (1) và (2) đều vào HĐĐT; giao dịch (3) vào HĐKD." },
+          { key: "D", text: "Cả 3 giao dịch đều không làm thay đổi tiền thuần nên chỉ cần thuyết minh ở cuối báo cáo." }
         ],
         correct: "B",
-        explanation: "Trong thời kỳ lạm phát (giá mua tăng liên tục), FIFO xuất lô cũ giá rẻ trước nên giá vốn thấp và lợi nhuận cao; Bình quân gia quyền có giá vốn cao hơn FIFO nên lợi nhuận trước thuế thấp hơn, giúp doanh nghiệp nộp thuế TNDN ít hơn."
+        explanation: "Phát hành nợ (trái phiếu) để trực tiếp mua tài sản là giao dịch đầu tư và tài chính không bằng tiền trọng yếu (Significant Non-cash Investing and Financing Activity) ⇒ KHÔNG đưa vào dòng tiền trên Báo cáo lưu chuyển tiền tệ mà công bố ở Bản thuyết minh BCTC. Mua đất bằng tiền là dòng tiền ra HĐĐT (−70.000), trả nợ gốc trái phiếu là dòng tiền ra HĐTC (−50.000)."
       },
       {
         id: 18,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Khi định giá hàng tồn kho theo giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được, điều nào ĐÚNG?",
+        section: "Chương 5 · Lập BCLCTT theo phương pháp gián tiếp",
+        question: "Công ty An Khang có số liệu năm 2024 như sau (đơn vị: triệu đồng): Thu nhập thuần: 500; Chi phí khấu hao TSCĐ: 80; Lỗ do thanh lý thiết bị: 15; Khoản phải thu khách hàng tăng: 60; Hàng tồn kho giảm: 25; Khoản phải trả người bán giảm: 30. Lưu chuyển tiền thuần từ hoạt động kinh doanh theo phương pháp gián tiếp là:",
         table: null,
         options: [
-          { key: "A", text: "Giá trị thuần có thể thực hiện được trừ thêm tỷ suất lợi nhuận gộp thông thường." },
-          { key: "B", text: "Tính theo nhóm luôn cho giá trị thấp hơn tính từng mặt hàng." },
-          { key: "C", text: "Nếu giá trị thuần có thể thực hiện được tăng lại sau khi đã ghi giảm, được hoàn nhập tối đa bằng số đã ghi giảm trước đó." },
-          { key: "D", text: "Được bù trừ lỗ của mặt hàng này với lãi của mặt hàng khác." }
+          { key: "A", text: "480 triệu đồng." },
+          { key: "B", text: "500 triệu đồng." },
+          { key: "C", text: "530 triệu đồng." },
+          { key: "D", text: "660 triệu đồng." }
         ],
         correct: "C",
-        explanation: "Theo IAS 2, khi nguyên nhân dẫn đến việc ghi giảm giá trị hàng tồn kho không còn nữa hoặc giá trị thuần có thể thực hiện được (NRV) tăng lên, doanh nghiệp được hoàn nhập số dự phòng nhưng tối đa không vượt quá số đã ghi giảm ban đầu (không ghi tăng vượt giá gốc)."
+        explanation: "Điều chỉnh từ Thu nhập thuần (dồn tích) sang Tiền thuần từ HĐKD:\n• Thu nhập thuần: +500\n• Cộng chi phí không bằng tiền (Khấu hao): +80\n• Cộng khoản lỗ thanh lý TSCĐ (đã trừ khi tính LN thuần nhưng thuộc HĐĐT): +15\n• Trừ tăng Phải thu khách hàng: −60\n• Cộng giảm Hàng tồn kho: +25\n• Trừ giảm Phải trả người bán: −30\n⇒ Lưu chuyển tiền thuần từ HĐKD = 500 + 80 + 15 − 60 + 25 − 30 = 530 triệu đồng."
       },
       {
         id: 19,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Nếu tỷ lệ cộng thêm trên giá vốn là 25%, tỷ suất lợi nhuận gộp trên giá bán bằng bao nhiêu?",
+        section: "Chương 5 · Phân tích BCLCTT — Dòng tiền tự do (Free Cash Flow)",
+        question: "Trích dữ liệu của Công ty Nestor SA năm 2024 (đơn vị: EUR): Tiền thuần tạo ra từ hoạt động kinh doanh là 420.000; Chi mua sắm TSCĐ (Capital expenditures) là 180.000; Tiền thu từ thanh lý máy móc cũ là 30.000; Cổ tức đã trả bằng tiền là 40.000; Chi trả nợ gốc vay ngân hàng là 50.000. Giá trị Dòng tiền tự do (Free Cash Flow) của Nestor SA là:",
         table: null,
         options: [
-          { key: "A", text: "25%." },
-          { key: "B", text: "20%." },
-          { key: "C", text: "125%." },
-          { key: "D", text: "15%." }
+          { key: "A", text: "200.000 EUR." },
+          { key: "B", text: "230.000 EUR." },
+          { key: "C", text: "240.000 EUR." },
+          { key: "D", text: "150.000 EUR." }
         ],
-        correct: "B",
-        explanation: "Công thức chuyển đổi: Tỷ suất lợi nhuận gộp trên giá bán = Tỷ lệ cộng thêm trên giá vốn / (1 + Tỷ lệ cộng thêm trên giá vốn) = 0,25 / (1 + 0,25) = 0,25 / 1,25 = 20%."
+        correct: "A",
+        explanation: "Dòng tiền tự do (Free Cash Flow) đo lường lượng tiền tùy ý doanh nghiệp có sẵn sau khi duy trì năng lực sản xuất và chi trả cổ tức:\nFree Cash Flow = Tiền thuần từ HĐKD − Chi đầu tư TSCĐ (CapEx) − Cổ tức đã trả = 420.000 − 180.000 − 40.000 = 200.000 EUR (không cộng tiền thu thanh lý hay trừ trả nợ gốc vay theo định nghĩa chuẩn trong giáo trình)."
       },
       {
         id: 20,
-        section: "Phần I: Lý thuyết ngắn gọn",
-        question: "Trong phương pháp bán lẻ thông thường (giá thấp hơn), cách tính tỷ lệ giá gốc xử lý tăng giá và giảm giá thuần thế nào?",
+        section: "Chương 5 · Thuyết minh BCTC & Kỹ thuật công bố thông tin",
+        question: "Trên Báo cáo tình hình tài chính, ngay tại dòng \"Tiền gửi tại quỹ hoàn trả trái phiếu (xem Nợ ngắn hạn)\" doanh nghiệp ghi chú dẫn chiếu sang dòng \"Trái phiếu phải trả đáo hạn năm 2025 (xem Tài sản ngắn hạn)\". Đây là minh họa cho kỹ thuật công bố thông tin nào?",
         table: null,
         options: [
-          { key: "A", text: "Cộng cả tăng giá thuần và giảm giá thuần vào mẫu số." },
-          { key: "B", text: "Cộng tăng giá thuần, không trừ giảm giá thuần ở mẫu số." },
-          { key: "C", text: "Không tính cả tăng giá thuần và giảm giá thuần." },
-          { key: "D", text: "Trừ thiếu hụt trong định mức ở mẫu số trước khi tính tỷ lệ." }
+          { key: "A", text: "Công bố trong ngoặc đơn (Parenthetical explanation)." },
+          { key: "B", text: "Các mục tham khảo chéo (Cross-Reference items)." },
+          { key: "C", text: "Bù trừ tài sản và nợ phải trả (Offsetting)." },
+          { key: "D", text: "Phân tích tuổi nợ tài chính (Maturity analysis)." }
         ],
         correct: "B",
-        explanation: "Phương pháp bán lẻ thông thường (Conventional Retail Method) nhằm xấp xỉ nguyên tắc giá thấp hơn giá gốc và NRV nên khi tính tỷ lệ giá gốc (Cost-to-retail ratio), ta cộng tăng giá thuần vào mẫu số nhưng KHÔNG trừ giảm giá thuần (giảm giá thuần chỉ trừ sau đó để tìm hàng tồn kho cuối kỳ theo giá bán lẻ)."
+        explanation: "Kỹ thuật tham khảo chéo (Cross-Reference) chỉ rõ mối quan hệ trực tiếp giữa một khoản mục tài sản và một khoản mục nợ phải trả liên quan trên Báo cáo tình hình tài chính mà không thực hiện bù trừ số liệu."
       },
       {
         id: 21,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ bảng chỉ tiêu của Tập đoàn Alpha năm 2026, hãy tìm lần lượt: (1) Thu nhập/chi phí khác thuần; (2) Chi phí tài chính; (3) Lãi/lỗ sau thuế hoạt động không tiếp tục; (4) Thu nhập toàn diện khác.",
-        table: {
-          headers: ["Chỉ tiêu", "Số liệu (triệu đồng)"],
-          rows: [
-            ["Doanh thu thuần", "2.500"],
-            ["Lợi nhuận gộp", "950"],
-            ["Chi phí bán hàng và quản lý", "520"],
-            ["Thu nhập từ hoạt động kinh doanh", "460"],
-            ["Thu nhập trước thuế TNDN", "410"],
-            ["Thu nhập từ hoạt động kinh doanh sẽ tiếp tục", "328"],
-            ["Thu nhập thuần", "298"],
-            ["Thu nhập tổng hợp", "338"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 1 — Xác định hợp đồng với khách hàng",
+        question: "Ngày 01/03/2024, Công ty Margo ký thỏa thuận bán một lô hàng (giá vốn 3.000 USD) cho khách hàng Soon Yoon với giá 5.000 USD, dự kiến giao hàng ngày 31/07/2024 và thu tiền ngày 31/08/2024. Điều khoản thỏa thuận cho phép mỗi bên có quyền đơn phương chấm dứt hợp đồng bất kỳ lúc nào trước khi giao hàng mà không phải bồi thường. Theo IFRS 15, tại ngày 01/03/2024, Margo nên xử lý kế toán như thế nào?",
+        table: null,
         options: [
-          { key: "A", text: "(1) Thu nhập khác thuần +30; (2) Chi phí tài chính 50; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác +40." },
-          { key: "B", text: "(1) Chi phí khác thuần -30; (2) Chi phí tài chính 50; (3) Lãi hoạt động không tiếp tục +30; (4) Thu nhập toàn diện khác +40." },
-          { key: "C", text: "(1) Thu nhập khác thuần +30; (2) Chi phí tài chính 82; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác -40." },
-          { key: "D", text: "(1) Thu nhập khác thuần +50; (2) Chi phí tài chính 30; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác +40." }
+          { key: "A", text: "Ghi nhận ngay Doanh thu 5.000 USD và Khoản phải thu 5.000 USD vì hai bên đã ký văn bản." },
+          { key: "B", text: "Chưa ghi nhận hợp đồng (không ghi bút toán nào) vì thỏa thuận chưa tạo ra quyền và nghĩa vụ có hiệu lực thi hành." },
+          { key: "C", text: "Ghi nhận Tài sản hợp đồng 3.000 USD tương ứng giá vốn lô hàng." },
+          { key: "D", text: "Ghi nhận Doanh thu hoãn lại 5.000 USD và Giá vốn hàng bán 3.000 USD." }
         ],
-        correct: "A",
-        explanation: "• (1) Thu nhập từ HĐKD = Lợi nhuận gộp (950) - CP BH&QL (520) + Thu nhập/CP khác thuần = 460 ⇒ Thu nhập khác thuần = 460 - 430 = +30 triệu đồng.\n• (2) Thu nhập trước thuế = Thu nhập từ HĐKD (460) - Chi phí tài chính = 410 ⇒ Chi phí tài chính = 460 - 410 = 50 triệu đồng.\n• (3) Thu nhập thuần (298) = Thu nhập từ HĐ tiếp tục (328) + Lãi/lỗ HĐ không tiếp tục ⇒ Lỗ hoạt động không tiếp tục = 298 - 328 = -30 triệu đồng.\n• (4) Thu nhập tổng hợp (338) = Thu nhập thuần (298) + Thu nhập toàn diện khác ⇒ OCI = 338 - 298 = +40 triệu đồng."
+        correct: "B",
+        explanation: "Theo Bước 1 của IFRS 15, một hợp đồng chỉ tồn tại để hạch toán kế toán khi tạo ra các quyền và nghĩa vụ có hiệu lực thực thi. Khi cả hai bên có quyền đơn phương chấm dứt hợp đồng hoàn toàn chưa thực hiện mà không phải bồi thường, hợp đồng chưa có hiệu lực ràng buộc nên Margo không ghi nhận gì tại ngày 01/03 (chỉ ghi nhận khi thực tế chuyển giao hàng hóa vào 31/07)."
       },
       {
         id: 22,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Dựa vào dữ liệu năm 2026 của Công ty Beta (thuế suất 20%), tính lãi trên cổ phiếu (EPS) của thu nhập thuần.",
-        table: {
-          headers: ["Khoản mục", "Giá trị"],
-          rows: [
-            ["Lợi nhuận trước thuế hoạt động tiếp tục", "800 triệu đồng"],
-            ["Lỗ hoạt động trước thuế mảng bao bì ngừng kinh doanh", "120 triệu đồng"],
-            ["Lỗ bán thanh lý tài sản mảng bao bì (trước thuế)", "80 triệu đồng"],
-            ["Cổ tức cổ phiếu ưu đãi công bố trong năm", "40 triệu đồng"],
-            ["Số lượng cổ phiếu phổ thông bình quân lưu hành", "100.000 cổ phiếu"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 2 — Xác định nghĩa vụ thực hiện riêng biệt",
+        question: "Công ty SoftTech ký hợp đồng với Lopez trị giá 600.000 USD để cung cấp: (1) Giấy phép sử dụng phần mềm quản lý khách hàng và (2) Dịch vụ tư vấn tùy chỉnh sâu mã nguồn phần mềm để tích hợp vào hệ thống công nghệ thông tin đặc thù của Lopez. Phần mềm không thể vận hành nếu thiếu quá trình tùy chỉnh đáng kể này. Theo IFRS 15, SoftTech phải xác định có bao nhiêu nghĩa vụ thực hiện (performance obligations) trong hợp đồng?",
+        table: null,
         options: [
-          { key: "A", text: "4.800 đồng/cổ phiếu." },
-          { key: "B", text: "4.400 đồng/cổ phiếu." },
-          { key: "C", text: "6.000 đồng/cổ phiếu." },
-          { key: "D", text: "4.720 đồng/cổ phiếu." }
+          { key: "A", text: "2 nghĩa vụ thực hiện riêng biệt: cấp phép phần mềm và dịch vụ tư vấn tùy chỉnh." },
+          { key: "B", text: "1 nghĩa vụ thực hiện duy nhất vì giấy phép phần mềm và dịch vụ tùy chỉnh phụ thuộc lẫn nhau, kết hợp thành một sản phẩm tích hợp." },
+          { key: "C", text: "3 nghĩa vụ thực hiện: phần mềm gốc, dịch vụ tùy chỉnh và bảo trì phần mềm." },
+          { key: "D", text: "Không xác định được nghĩa vụ thực hiện cho đến khi khách hàng thanh toán đủ 600.000 USD." }
         ],
         correct: "B",
-        explanation: "• Lợi nhuận sau thuế từ hoạt động tiếp tục = 800 × (1 - 20%) = 640 triệu đồng.\n• Tổng lỗ trước thuế hoạt động không tiếp tục = 120 + 80 = 200 triệu đồng ⇒ Lỗ sau thuế = 200 × (1 - 20%) = 160 triệu đồng.\n• Thu nhập thuần (Net Income) = 640 - 160 = 480 triệu đồng.\n• EPS thu nhập thuần = (Thu nhập thuần - Cổ tức ưu đãi) / Số CP phổ thông bình quân = (480.000.000 - 40.000.000) / 100.000 = 4.400 đồng/cổ phiếu."
+        explanation: "Theo Tình huống 4 (Chương 7 - Bước 2), dù phần mềm và dịch vụ tư vấn về lý thuyết có thể tách rời, nhưng trong bối cảnh hợp đồng này chúng phụ thuộc và gắn kết chặt chẽ nhằm tạo ra một sản phẩm kết hợp được tùy chỉnh đáng kể cho khách hàng. Do đó, chúng được gộp thành MỘT nghĩa vụ thực hiện duy nhất."
       },
       {
         id: 23,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Công ty Gamma phát hiện hàng tồn kho cuối 2025 bị khai cao 100 triệu đồng (trước thuế, thuế suất 20%). Từ bảng số liệu dưới đây, tính lợi nhuận giữ lại và lũy kế thu nhập toàn diện khác tại 31/12/2026.",
-        table: {
-          headers: ["Chỉ tiêu", "Số tiền (triệu đồng)"],
-          rows: [
-            ["Lợi nhuận giữ lại ngày 01/01/2026", "1.200"],
-            ["Lũy kế thu nhập toàn diện khác ngày 01/01/2026", "150"],
-            ["Thu nhập thuần năm 2026", "450"],
-            ["Cổ tức bằng tiền mặt năm 2026", "120"],
-            ["Cổ tức bằng cổ phiếu năm 2026", "80"],
-            ["Lãi chưa thực hiện chứng khoán ghi vào thu nhập toàn diện khác (sau thuế)", "60"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 4 — Phân bổ giá giao dịch",
+        question: "Ngày 01/02/2024, nhà mạng FPT ký hợp đồng gói cước 12 tháng với khách hàng Ted, thu trọn gói 180.000 đồng/tháng (tổng giá giao dịch 2.160.000 đồng), tặng kèm ngay 1 modem Wi-Fi khi lắp đặt. Biết rằng FPT bán riêng lẻ modem Wi-Fi với giá 300.000 đồng và cung cấp riêng dịch vụ mạng (nếu khách đã có modem) với giá 170.000 đồng/tháng (2.040.000 đồng/12 tháng). Khi bàn giao modem Wi-Fi cho Ted, FPT ghi nhận doanh thu phân bổ cho modem là bao nhiêu (làm tròn đến hàng đơn vị)?",
+        table: null,
         options: [
-          { key: "A", text: "Lợi nhuận giữ lại: 1.370 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." },
-          { key: "B", text: "Lợi nhuận giữ lại: 1.530 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." },
-          { key: "C", text: "Lợi nhuận giữ lại: 1.350 triệu đồng; Lũy kế thu nhập toàn diện khác: 150 triệu đồng." },
-          { key: "D", text: "Lợi nhuận giữ lại: 1.450 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." }
+          { key: "A", text: "300.000 đồng." },
+          { key: "B", text: "276.923 đồng." },
+          { key: "C", text: "180.000 đồng." },
+          { key: "D", text: "257.143 đồng." }
         ],
-        correct: "A",
-        explanation: "• Hàng tồn kho cuối 2025 khai cao 100 triệu làm lợi nhuận 2025 khai cao sau thuế = 100 × (1 - 20%) = 80 triệu đồng ⇒ Điều chỉnh hồi tố giảm Lợi nhuận giữ lại 01/01/2026 = 1.200 - 80 = 1.120 triệu đồng.\n• Lợi nhuận giữ lại 31/12/2026 = 1.120 + Thu nhập thuần (450) - Cổ tức tiền mặt (120) - Cổ tức cổ phiếu (80) = 1.370 triệu đồng.\n• Lũy kế thu nhập toàn diện khác 31/12/2026 = 150 + 60 = 210 triệu đồng."
+        correct: "B",
+        explanation: "Áp dụng Bước 4 IFRS 15 (phân bổ theo tỷ lệ giá bán độc lập):\n• Tổng giá bán độc lập = 300.000 (modem) + 2.040.000 (12 tháng mạng) = 2.340.000 đồng.\n• Tỷ trọng modem = 300.000 / 2.340.000 ≈ 12,8205%.\n• Doanh thu phân bổ cho modem = 2.160.000 × (300.000 / 2.340.000) = 276.923 đồng (phần dịch vụ mạng là 1.883.077 đồng, ghi nhận dần trong 12 tháng)."
       },
       {
         id: 24,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ bảng cân đối thử điều chỉnh của Công ty Delta tại 31/12/2026, tính tổng tài sản ngắn hạn và tổng nợ phải trả ngắn hạn.",
-        table: {
-          headers: ["Khoản mục", "Số dư (triệu đồng)"],
-          rows: [
-            ["Tiền mặt và tiền gửi không kỳ hạn", "320"],
-            ["Tiền gửi tiết kiệm kỳ hạn 3 tháng", "180"],
-            ["Tiền ký quỹ thanh toán trái phiếu đáo hạn tháng 6/2027", "250"],
-            ["Phải thu khách hàng", "600"],
-            ["Dự phòng nợ phải thu khó đòi", "45"],
-            ["Hàng tồn kho (giá gốc 720; giá trị thuần có thể thực hiện được 690)", "720"],
-            ["Bảo hiểm trả trước 24 tháng kể từ 01/01/2027", "120"],
-            ["Phải trả người bán", "410"],
-            ["Người mua trả tiền trước", "90"],
-            ["Trái phiếu phải trả đáo hạn tháng 6/2027", "500"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 4 — Ước tính giá bán độc lập",
+        question: "Khi một hàng hóa hoặc dịch vụ trong hợp đồng không có giá bán độc lập quan sát được trực tiếp, phương pháp nào sau đây KHÔNG thuộc 3 phương pháp ước tính giá bán độc lập được IFRS 15 hướng dẫn?",
+        table: null,
         options: [
-          { key: "A", text: "Tài sản ngắn hạn: 2.055 triệu đồng; Nợ phải trả ngắn hạn: 1.000 triệu đồng." },
-          { key: "B", text: "Tài sản ngắn hạn: 2.115 triệu đồng; Nợ phải trả ngắn hạn: 1.000 triệu đồng." },
-          { key: "C", text: "Tài sản ngắn hạn: 1.805 triệu đồng; Nợ phải trả ngắn hạn: 500 triệu đồng." },
-          { key: "D", text: "Tài sản ngắn hạn: 2.085 triệu đồng; Nợ phải trả ngắn hạn: 910 triệu đồng." }
+          { key: "A", text: "Phương pháp đánh giá thị trường có điều chỉnh (Adjusted market assessment)." },
+          { key: "B", text: "Phương pháp chi phí dự kiến cộng lợi nhuận biên (Expected cost plus a margin)." },
+          { key: "C", text: "Phương pháp số dư còn lại (Residual approach)." },
+          { key: "D", text: "Phương pháp giá trị thuần có thể thực hiện được cộng chiết khấu (NRV plus discount)." }
         ],
-        correct: "A",
-        explanation: "• Tài sản ngắn hạn gồm:\n  - Tiền & tương đương tiền: 320 + 180 = 500 triệu.\n  - Tiền ký quỹ thanh toán trái phiếu đáo hạn T6/2027 (trong vòng 12 tháng): 250 triệu.\n  - Phải thu thuần: 600 - 45 = 555 triệu.\n  - Hàng tồn kho (giá thấp hơn giữa 720 và 690): 690 triệu.\n  - Bảo hiểm trả trước phần ngắn hạn 12 tháng năm 2027: 120 × (12/24) = 60 triệu.\n  ⇒ Tổng Tài sản ngắn hạn = 500 + 250 + 555 + 690 + 60 = 2.055 triệu đồng.\n• Nợ phải trả ngắn hạn = Phải trả người bán (410) + Người mua trả tiền trước (90) + Trái phiếu đáo hạn T6/2027 (500) = 1.000 triệu đồng."
+        correct: "D",
+        explanation: "Theo IFRS 15 (Bước 4), khi không quan sát được trực tiếp giá bán độc lập, doanh nghiệp sử dụng một trong ba phương pháp ước tính: (1) Đánh giá thị trường có điều chỉnh, (2) Chi phí dự kiến cộng lợi nhuận biên phù hợp, và (3) Phương pháp số dư còn lại (chỉ dùng trong điều kiện giá bán biến động cao hoặc chưa xác định)."
       },
       {
         id: 25,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Dựa vào dữ liệu năm 2026 của Công ty Epsilon (thiết bị thanh lý có nguyên giá 150 triệu, khấu hao lũy kế 90 triệu), tính lưu chuyển tiền thuần từ hoạt động kinh doanh và tiền thu từ thanh lý thiết bị.",
-        table: {
-          headers: ["Chỉ tiêu", "Số tiền (triệu đồng)"],
-          rows: [
-            ["Thu nhập thuần", "520"],
-            ["Chi phí khấu hao TSCĐ", "85"],
-            ["Phân bổ bằng sáng chế", "15"],
-            ["Lãi thanh lý thiết bị", "22"],
-            ["Phải thu khách hàng tăng", "48"],
-            ["Hàng tồn kho giảm", "32"],
-            ["Phải trả người bán giảm", "19"],
-            ["Chi phí phải trả tăng", "11"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 5 — Thời điểm vs Khoảng thời gian",
+        question: "Theo Bước 5 của IFRS 15, doanh nghiệp được phép ghi nhận doanh thu \"trong một khoảng thời gian\" (over time) nếu thỏa mãn ÍT NHẤT MỘT trong các tiêu chí nào sau đây?",
+        table: null,
         options: [
-          { key: "A", text: "Lưu chuyển tiền thuần từ HĐKD: 574 triệu đồng; Tiền thu thanh lý thiết bị: 82 triệu đồng." },
-          { key: "B", text: "Lưu chuyển tiền thuần từ HĐKD: 618 triệu đồng; Tiền thu thanh lý thiết bị: 38 triệu đồng." },
-          { key: "C", text: "Lưu chuyển tiền thuần từ HĐKD: 574 triệu đồng; Tiền thu thanh lý thiết bị: 38 triệu đồng." },
-          { key: "D", text: "Lưu chuyển tiền thuần từ HĐKD: 596 triệu đồng; Tiền thu thanh lý thiết bị: 82 triệu đồng." }
+          { key: "A", text: "Khách hàng đã ký biên bản đặt hàng và đặt cọc trước ít nhất 50% giá trị hợp đồng." },
+          { key: "B", text: "Thời gian sản xuất sản phẩm kéo dài trên 12 tháng kể từ ngày ký hợp đồng." },
+          { key: "C", text: "Khách hàng đồng thời nhận và tiêu thụ các lợi ích ngay khi doanh nghiệp thực hiện nghĩa vụ (ví dụ: dịch vụ vệ sinh, bảo vệ hàng tháng)." },
+          { key: "D", text: "Doanh nghiệp đã chuyển giao quyền sở hữu vật chất của lô hàng tiêu chuẩn sang kho của khách hàng." }
         ],
-        correct: "A",
-        explanation: "• Lưu chuyển tiền thuần từ HĐKD (phương pháp gián tiếp):\n  = 520 + 85 (khấu hao) + 15 (phân bổ) - 22 (lãi thanh lý) - 48 (PTKH tăng) + 32 (HTK giảm) - 19 (PTNB giảm) + 11 (CP phải trả tăng) = 574 triệu đồng.\n• Giá trị còn lại thiết bị thanh lý = Nguyên giá (150) - Khấu hao lũy kế (90) = 60 triệu đồng.\n• Tiền thu thanh lý thiết bị = Giá trị còn lại (60) + Lãi thanh lý (22) = 82 triệu đồng."
+        correct: "C",
+        explanation: "IFRS 15 quy định 3 tiêu chí ghi nhận doanh thu theo thời gian (chỉ cần thỏa 1): (1) Khách hàng nhận và tiêu thụ lợi ích ngay khi người bán thực hiện; (2) Khách hàng kiểm soát tài sản ngay khi nó được tạo ra/nâng cấp; hoặc (3) Tài sản không có công dụng thay thế khác cho người bán và người bán có quyền đòi thanh toán cho phần đã hoàn thành. Phương án D là dấu hiệu ghi nhận tại một thời điểm (point in time)."
       },
       {
         id: 26,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ số liệu năm 2026 của Công ty Zeta, tính dòng tiền tự do và tỷ số đảm bảo nợ ngắn hạn bằng tiền.",
-        table: {
-          headers: ["Chỉ tiêu", "Giá trị (tỷ đồng)"],
-          rows: [
-            ["Lưu chuyển tiền thuần từ hoạt động kinh doanh", "180"],
-            ["Chi mua sắm TSCĐ", "95"],
-            ["Tiền thu thanh lý TSCĐ cũ", "15"],
-            ["Chi trả cổ tức bằng tiền mặt", "25"],
-            ["Phát hành cổ phiếu thu tiền", "50"],
-            ["Nợ ngắn hạn đầu năm / cuối năm", "140 / 160"],
-            ["Tổng nợ phải trả đầu năm / cuối năm", "420 / 480"]
-          ]
-        },
+        section: "Chương 7 · IFRS 15 Bước 5 — Phương pháp Cost-to-Cost",
+        question: "Công ty Xây dựng Nam Việt ký hợp đồng xây dựng một nhà xưởng chuyên biệt cho khách hàng (đủ điều kiện ghi nhận doanh thu theo thời gian) với tổng giá trị hợp đồng 10 tỷ đồng. Kết thúc năm thứ nhất, chi phí thực tế đã phát sinh là 3,2 tỷ đồng và chi phí ước tính cần thiết để hoàn thành phần còn lại là 4,8 tỷ đồng. Theo phương pháp chi phí trên chi phí (cost-to-cost), doanh thu ghi nhận trong năm thứ nhất là:",
+        table: null,
         options: [
-          { key: "A", text: "Dòng tiền tự do: 60 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,20 lần." },
-          { key: "B", text: "Dòng tiền tự do: 75 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,125 lần." },
-          { key: "C", text: "Dòng tiền tự do: 85 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,20 lần." },
-          { key: "D", text: "Dòng tiền tự do: 60 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 0,40 lần." }
+          { key: "A", text: "3,2 tỷ đồng." },
+          { key: "B", text: "4,0 tỷ đồng." },
+          { key: "C", text: "4,8 tỷ đồng." },
+          { key: "D", text: "6,0 tỷ đồng." }
         ],
-        correct: "A",
-        explanation: "• Dòng tiền tự do (Free Cash Flow) = Lưu chuyển tiền thuần từ HĐKD - Chi đầu tư TSCĐ (CapEx) - Cổ tức tiền mặt = 180 - 95 - 25 = 60 tỷ đồng.\n• Tỷ số đảm bảo nợ ngắn hạn bằng tiền (Current Cash Debt Coverage) = Lưu chuyển tiền thuần từ HĐKD / Nợ ngắn hạn bình quân = 180 / [(140 + 160) / 2] = 180 / 150 = 1,20 lần."
+        correct: "B",
+        explanation: "Theo phương pháp cost-to-cost:\n• Tổng chi phí ước tính của hợp đồng = 3,2 tỷ (đã phát sinh) + 4,8 tỷ (ước tính còn lại) = 8,0 tỷ đồng.\n• Tỷ lệ hoàn thành hết năm 1 = 3,2 / 8,0 = 40%.\n• Doanh thu ghi nhận năm 1 = 40% × 10 tỷ = 4,0 tỷ đồng (Lợi nhuận gộp năm 1 = 4,0 − 3,2 = 0,8 tỷ đồng)."
       },
       {
         id: 27,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Hợp đồng ký ngày 01/10/2026 cung cấp gói internet 12 tháng kèm router bàn giao ngay 01/10/2026. Tính tổng doanh thu ghi nhận năm 2026 (kết thúc 31/12/2026).",
-        table: {
-          headers: ["Hạng mục", "Chi tiết"],
-          rows: [
-            ["Giá hợp đồng trọn gói (12 tháng + router)", "24.000.000 đồng"],
-            ["Giá bán độc lập của router", "4.000.000 đồng"],
-            ["Giá bán độc lập dịch vụ đường truyền", "2.000.000 đồng/tháng"],
-            ["Thời gian dịch vụ phát sinh trong năm 2026", "3 tháng (T10–T12/2026)"]
-          ]
-        },
+        section: "Chương 8 · Phân loại Tiền, Tương đương tiền & Thấu chi",
+        question: "Tại ngày 31/12/2024, Công ty Hoàng Long có các khoản mục sau: (1) Tiền mặt tại quỹ và tiền gửi không kỳ hạn: 500 triệu; (2) Thương phiếu đầu tư ngắn hạn có kỳ hạn gốc 2 tháng: 200 triệu; (3) Tiền gửi ngân hàng bị phong tỏa để đảm bảo mở rộng nhà máy trong năm 2026: 300 triệu; (4) Số dư thấu chi tại Ngân hàng VCB (công ty không có tài khoản khác tại VCB): 40 triệu. Chỉ tiêu \"Tiền và tương đương tiền\" trên Báo cáo tình hình tài chính ngày 31/12/2024 là:",
+        table: null,
         options: [
-          { key: "A", text: "8.571.429 đồng." },
-          { key: "B", text: "6.000.000 đồng." },
-          { key: "C", text: "9.000.000 đồng." },
-          { key: "D", text: "24.000.000 đồng." }
+          { key: "A", text: "700 triệu đồng." },
+          { key: "B", text: "660 triệu đồng." },
+          { key: "C", text: "1.000 triệu đồng." },
+          { key: "D", text: "960 triệu đồng." }
         ],
         correct: "A",
-        explanation: "• Tổng giá bán độc lập = Router (4.000.000) + Đường truyền 12 tháng (2.000.000 × 12 = 24.000.000) = 28.000.000 đồng.\n• Phân bổ giá giao dịch (24.000.000đ):\n  - Doanh thu Router (ghi nhận ngay 01/10/2026): 24.000.000 × (4 / 28) = 3.428.571 đồng.\n  - Giá trị phân bổ gói đường truyền 12 tháng: 24.000.000 × (24 / 28) = 20.571.429 đồng.\n  - Doanh thu đường truyền 3 tháng năm 2026: 20.571.429 × (3 / 12) = 5.142.857 đồng.\n• Tổng doanh thu năm 2026 = 3.428.571 + 5.142.857 = 8.571.429 đồng."
+        explanation: "• Tiền mặt & tiền gửi không kỳ hạn (500 triệu) + Thương phiếu đáo hạn trong 3 tháng (200 triệu) = 700 triệu đồng thuộc Tiền và tương đương tiền.\n• Tiền bị hạn chế (300 triệu) giữ để mở rộng nhà máy năm 2026 không sẵn sàng sử dụng cho mục đích kinh doanh thông thường ⇒ phân loại riêng thành Tài sản dài hạn (hoặc Tiền bị hạn chế).\n• Thấu chi (40 triệu) tại ngân hàng không có thỏa thuận bù trừ với tài khoản khác ⇒ trình bày là Nợ ngắn hạn."
       },
       {
         id: 28,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Hợp đồng ký ngày 01/11/2026 bán máy kèm lắp đặt và đào tạo 6 tháng (lắp đặt và đào tạo độc lập). Đến 31/12/2026 đã giao máy, xong lắp đặt và chạy đào tạo 2 tháng. Tính doanh thu năm 2026.",
-        table: {
-          headers: ["Hạng mục", "Giá bán độc lập (triệu đồng)"],
-          rows: [
-            ["Hệ thống máy tự động hóa", "1.700"],
-            ["Dịch vụ lắp đặt", "100"],
-            ["Khóa đào tạo 6 tháng", "200"],
-            ["Tổng giá bán độc lập", "2.000"],
-            ["Giá hợp đồng trọn gói", "1.800"]
-          ]
-        },
+        section: "Chương 8 · Chiết khấu thanh toán — Phương pháp thuần (Net Method)",
+        question: "Ngày 01/05, Công ty A bán chịu lô hàng giá hóa đơn 10.000 EUR với điều kiện thanh toán 2/10, n/30 và kế toán áp dụng Phương pháp thuần (Net Method). Ngày 08/05, khách hàng thanh toán cho phần hàng có giá hóa đơn 4.000 EUR; đến ngày 25/05 khách hàng thanh toán nốt 6.000 EUR còn lại. Số tiền thu ngày 08/05 và số tiền ghi Có tài khoản \"Chiết khấu bán hàng bị mất\" (Sales Discounts Forfeited) ngày 25/05 lần lượt là:",
+        table: null,
         options: [
-          { key: "A", text: "1.680 triệu đồng." },
-          { key: "B", text: "1.620 triệu đồng." },
-          { key: "C", text: "1.800 triệu đồng." },
-          { key: "D", text: "1.530 triệu đồng." }
+          { key: "A", text: "4.000 EUR và 80 EUR." },
+          { key: "B", text: "3.920 EUR và 120 EUR." },
+          { key: "C", text: "3.920 EUR và 200 EUR." },
+          { key: "D", text: "4.000 EUR và 120 EUR." }
         ],
-        correct: "A",
-        explanation: "• Tỷ lệ phân bổ giá hợp đồng = 1.800 / 2.000 = 90%:\n  - Hệ thống máy (đã giao xong 100%): 1.700 × 90% = 1.530 triệu đồng.\n  - Dịch vụ lắp đặt (đã hoàn thành 100%): 100 × 90% = 90 triệu đồng.\n  - Khóa đào tạo 6 tháng = 200 × 90% = 180 triệu đồng ⇒ Doanh thu 2 tháng năm 2026 = 180 × (2 / 6) = 60 triệu đồng.\n• Tổng doanh thu ghi nhận năm 2026 = 1.530 + 90 + 60 = 1.680 triệu đồng."
+        correct: "B",
+        explanation: "Theo Phương pháp thuần:\n• Ngày 01/05 ghi Nợ Phải thu KH 9.800 / Có Doanh thu 9.800 (đã trừ 2%).\n• Ngày 08/05 (trong thời hạn 10 ngày được hưởng 2%): Tiền thu = 4.000 × 98% = 3.920 EUR.\n• Ngày 25/05 (quá hạn 10 ngày): Khách trả đủ 6.000 EUR trong khi giá trị thuần trên sổ của khoản phải thu phần này là 6.000 × 98% = 5.880 EUR ⇒ Ghi Có Sales Discounts Forfeited = 6.000 − 5.880 = 120 EUR."
       },
       {
         id: 29,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Hợp đồng xây dựng nhà xưởng giá cố định 10.000 triệu đồng trong 2 năm (2026–2027), tính theo tỷ lệ chi phí. Tính doanh thu và lợi nhuận gộp riêng năm 2027.",
-        table: {
-          headers: ["Chỉ tiêu", "Năm 2026 (triệu đồng)", "Năm 2027 (triệu đồng)"],
-          rows: [
-            ["Chi phí thực tế phát sinh trong năm", "3.200", "5.100"],
-            ["Chi phí ước tính còn lại để hoàn thành", "4.800", "0 (hoàn thành bàn giao)"]
-          ]
-        },
+        section: "Chương 8 · Ước tính Dự phòng nợ phải thu khó đòi",
+        question: "Tại ngày 31/12/2024 trước khi lập bút toán điều chỉnh, Công ty Duncan có số dư tài khoản Phải thu khách hàng là 200.000 USD và tài khoản Dự phòng nợ phải thu khó đòi đang có SỐ DƯ NỢ là 1.500 USD. Dựa trên bảng tính tuổi nợ, công ty ước tính 5% tổng số dư phải thu cuối năm sẽ không thu hồi được. Bút toán điều chỉnh Chi phí nợ khó đòi ngày 31/12/2024 ghi nhận số tiền là:",
+        table: null,
         options: [
-          { key: "A", text: "Doanh thu: 6.000 triệu đồng; Lợi nhuận gộp: 900 triệu đồng." },
-          { key: "B", text: "Doanh thu: 6.000 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." },
-          { key: "C", text: "Doanh thu: 6.800 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." },
-          { key: "D", text: "Doanh thu: 10.000 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." }
+          { key: "A", text: "8.500 USD." },
+          { key: "B", text: "10.000 USD." },
+          { key: "C", text: "11.500 USD." },
+          { key: "D", text: "13.000 USD." }
         ],
-        correct: "A",
-        explanation: "• Năm 2026: Tổng chi phí ước tính = 3.200 + 4.800 = 8.000 triệu ⇒ Tỷ lệ hoàn thành = 3.200 / 8.000 = 40% ⇒ Doanh thu 2026 = 10.000 × 40% = 4.000 triệu đồng.\n• Năm 2027: Hoàn thành 100% hợp đồng ⇒ Doanh thu riêng năm 2027 = 10.000 - 4.000 = 6.000 triệu đồng.\n• Lợi nhuận gộp riêng năm 2027 = Doanh thu 2027 (6.000) - Chi phí thực tế 2027 (5.100) = 900 triệu đồng."
+        correct: "C",
+        explanation: "Số dư Có mong muốn của TK Dự phòng nợ phải thu khó đòi cuối kỳ = 5% × 200.000 = 10.000 USD.\nVì TK Dự phòng trước điều chỉnh đang có SỐ DƯ NỢ 1.500 USD (do nợ xóa sổ trong kỳ lớn hơn số dự phòng đã lập), nên số cần trích lập bổ sung = 10.000 + 1.500 = 11.500 USD (Nợ Chi phí nợ khó đòi 11.500 / Có Dự phòng nợ khó đòi 11.500)."
       },
       {
         id: 30,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Theo dõi chuỗi nghiệp vụ bán hàng của Công ty Lambda trong tháng 3/2026. Tính số tiền thu ngày 14/03/2026 và doanh thu thuần.",
-        table: {
-          headers: ["Thời điểm", "Nội dung nghiệp vụ"],
-          rows: [
-            ["05/03/2026", "Bán lô hàng giá niêm yết 500 triệu, chiết khấu thương mại 10%, điều khoản 2/10, n/30"],
-            ["08/03/2026", "Khách trả lại hàng lỗi có giá niêm yết 50 triệu"],
-            ["14/03/2026", "Khách thanh toán toàn bộ số tiền còn nợ"]
-          ]
-        },
+        section: "Chương 8 · Xóa sổ nợ khó đòi & Giá trị có thể thực hiện được",
+        question: "Công ty Brown Furniture áp dụng phương pháp lập dự phòng nợ phải thu khó đòi. Ngày 01/03, Giám đốc tài chính phê duyệt xóa sổ khoản nợ 1.000 GBP của khách hàng Randall vì không thể thu hồi. Nghiệp vụ xóa sổ này ảnh hưởng như thế nào đến \"Giá trị có thể thực hiện được bằng tiền\" (Cash Realizable Value) của Khoản phải thu và Chi phí nợ khó đòi trong kỳ?",
+        table: null,
         options: [
-          { key: "A", text: "Tiền thu được: 396,9 triệu đồng; Doanh thu thuần: 396,9 triệu đồng." },
-          { key: "B", text: "Tiền thu được: 405,0 triệu đồng; Doanh thu thuần: 405,0 triệu đồng." },
-          { key: "C", text: "Tiền thu được: 396,0 triệu đồng; Doanh thu thuần: 405,0 triệu đồng." },
-          { key: "D", text: "Tiền thu được: 441,0 triệu đồng; Doanh thu thuần: 441,0 triệu đồng." }
+          { key: "A", text: "Làm giảm Giá trị có thể thực hiện được 1.000 GBP và tăng Chi phí nợ khó đòi 1.000 GBP." },
+          { key: "B", text: "Không làm thay đổi Giá trị có thể thực hiện được của Khoản phải thu và không ảnh hưởng đến Chi phí nợ khó đòi." },
+          { key: "C", text: "Làm giảm Giá trị có thể thực hiện được 1.000 GBP nhưng không ảnh hưởng đến Chi phí nợ khó đòi." },
+          { key: "D", text: "Làm tăng Giá trị có thể thực hiện được 1.000 GBP do số dư Dự phòng giảm xuống." }
         ],
-        correct: "A",
-        explanation: "• Ngày 05/03: Giá bán sau chiết khấu thương mại 10% = 500 × 90% = 450 triệu đồng.\n• Ngày 08/03: Hàng trả lại tính theo giá đã trừ chiết khấu thương mại = 50 × 90% = 45 triệu đồng ⇒ Số nợ còn lại = 450 - 45 = 405 triệu đồng.\n• Ngày 14/03 (trong vòng 10 ngày kể từ 05/03 nên được hưởng chiết khấu thanh toán 2%): Chiết khấu thanh toán = 405 × 2% = 8,1 triệu đồng.\n• Tiền thu được = 405 - 8,1 = 396,9 triệu đồng; Doanh thu thuần = 450 - 45 - 8,1 = 396,9 triệu đồng."
+        correct: "B",
+        explanation: "Bút toán xóa sổ nợ đã lập dự phòng là: Nợ Dự phòng nợ khó đòi 1.000 / Có Phải thu khách hàng 1.000. Cả số dư gộp Phải thu KH và số dư Dự phòng cùng giảm đi 1.000 GBP nên hiệu số (Giá trị có thể thực hiện được bằng tiền) hoàn toàn không đổi, đồng thời chi phí đã được ghi nhận ở kỳ lập dự phòng trước đó nên không tác động Chi phí nợ khó đòi kỳ này."
       },
       {
         id: 31,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Tại 31/12/2026, tài khoản dự phòng nợ khó đòi của Công ty Kappa đang dư nợ 12 triệu đồng. Tính chi phí nợ khó đòi năm 2026 và giá trị thuần có thể thực hiện được của khoản phải thu.",
-        table: {
-          headers: ["Nhóm tuổi nợ", "Số dư phải thu (triệu đồng)", "Tỷ lệ khó đòi"],
-          rows: [
-            ["Chưa đến hạn", "1.000", "1%"],
-            ["Quá hạn 1–30 ngày", "300", "4%"],
-            ["Quá hạn 31–60 ngày", "150", "10%"],
-            ["Quá hạn trên 60 ngày", "50", "30%"],
-            ["Tổng cộng", "1.500", "-"]
-          ]
-        },
+        section: "Chương 8 · Thương phiếu phải thu không lãi suất (Lãi suất thực)",
+        question: "Ngày 01/01/2023, Công ty Jeremiah cho vay và nhận một thương phiếu không lãi suất mệnh giá 10.000 USD, kỳ hạn 3 năm. Lãi suất thị trường cho thương phiếu có rủi ro tương tự là 9%/năm, do đó giá trị hiện tại của thương phiếu tại ngày phát hành là 7.721,80 USD. Theo phương pháp lãi suất thực, Doanh thu tiền lãi (Interest Revenue) và Giá trị ghi sổ của thương phiếu cuối năm thứ nhất (31/12/2023) lần lượt là:",
+        table: null,
         options: [
-          { key: "A", text: "Chi phí nợ khó đòi: 64 triệu đồng; Giá trị thuần của phải thu: 1.448 triệu đồng." },
-          { key: "B", text: "Chi phí nợ khó đòi: 52 triệu đồng; Giá trị thuần của phải thu: 1.448 triệu đồng." },
-          { key: "C", text: "Chi phí nợ khó đòi: 40 triệu đồng; Giá trị thuần của phải thu: 1.460 triệu đồng." },
-          { key: "D", text: "Chi phí nợ khó đòi: 64 triệu đồng; Giá trị thuần của phải thu: 1.436 triệu đồng." }
+          { key: "A", text: "900,00 USD và 8.621,80 USD." },
+          { key: "B", text: "694,96 USD và 8.416,76 USD." },
+          { key: "C", text: "759,40 USD và 8.481,20 USD." },
+          { key: "D", text: "0 USD và 7.721,80 USD." }
         ],
-        correct: "A",
-        explanation: "• Số dư Có Dự phòng nợ khó đòi cần có cuối kỳ = (1.000 × 1%) + (300 × 4%) + (150 × 10%) + (50 × 30%) = 10 + 12 + 15 + 15 = 52 triệu đồng.\n• Vì tài khoản Dự phòng đang Dư Nợ 12 triệu nên Chi phí nợ khó đòi trích lập trong năm = 52 + 12 = 64 triệu đồng.\n• Giá trị thuần có thể thực hiện được của khoản phải thu = 1.500 - 52 = 1.448 triệu đồng."
+        correct: "B",
+        explanation: "Theo Bảng phân bổ chiết khấu theo lãi suất thực (Illustration 7.9 & 7.10):\n• Doanh thu tiền lãi Năm 1 = Giá trị ghi sổ đầu năm × Lãi suất thực = 7.721,80 × 9% = 694,96 USD.\n• Vì là thương phiếu không lãi suất (tiền lãi thu hàng năm = 0), toàn bộ phần lãi thực được cộng vào giá trị ghi sổ: 7.721,80 + 694,96 = 8.416,76 USD."
       },
       {
         id: 32,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Ngày 01/01/2026 nhận thương phiếu không lãi suất mệnh giá 1.000 triệu đồng, đáo hạn sau 3 năm (31/12/2028), lãi suất thị trường 8%/năm (hệ số hiện giá đơn kỳ hạn 3 năm lãi suất 8% là 0,79383). Tính doanh thu lãi năm 2027 và giá trị ghi sổ ngày 31/12/2027.",
-        table: {
-          headers: ["Thời điểm / Kỳ", "Cách tính / Cơ sở (triệu đồng)"],
-          rows: [
-            ["Giá trị ban đầu 01/01/2026", "1.000 × 0,79383 = 793,83"],
-            ["Lãi năm 2026", "793,83 × 8% = 63,51"],
-            ["Giá trị ghi sổ 31/12/2026", "793,83 + 63,51 = 857,34"],
-            ["Lãi năm 2027 & Giá trị ghi sổ 31/12/2027", "Tính tiếp theo lãi suất 8%"]
-          ]
-        },
+        section: "Chương 9 · Xác định quyền kiểm soát hàng tồn kho cuối kỳ",
+        question: "Vào ngày kiểm kê cuối năm 31/12/2024, tại kho của Công ty Thương mại Bình Minh có số hàng hóa trị giá 800 triệu đồng. Ngoài ra, có các giao dịch sau chưa được xử lý vào số kiểm kê: (1) Lô hàng giá gốc 120 triệu đồng Bình Minh đang gửi ký gửi tại Đại lý Tân Tiến chưa bán được; (2) Lô hàng giá gốc 90 triệu đồng Bình Minh đang nhận giữ bán ký gửi cho Nhà sản xuất X; (3) Lô hàng giá gốc 150 triệu đồng Bình Minh mua của nhà cung cấp theo điều kiện FOB Điểm đi (FOB Shipping Point), hàng đã lên tàu ngày 29/12 và đến ngày 03/01/2025 mới về kho Bình Minh. Giá trị Hàng tồn kho đúng trên BCTC ngày 31/12/2024 của Bình Minh là:",
+        table: null,
         options: [
-          { key: "A", text: "Doanh thu lãi năm 2027: 68,59 triệu đồng; Giá trị ghi sổ 31/12/2027: 925,93 triệu đồng." },
-          { key: "B", text: "Doanh thu lãi năm 2027: 63,51 triệu đồng; Giá trị ghi sổ 31/12/2027: 857,34 triệu đồng." },
-          { key: "C", text: "Doanh thu lãi năm 2027: 80,00 triệu đồng; Giá trị ghi sổ 31/12/2027: 925,93 triệu đồng." },
-          { key: "D", text: "Doanh thu lãi năm 2027: 68,59 triệu đồng; Giá trị ghi sổ 31/12/2027: 857,34 triệu đồng." }
+          { key: "A", text: "800 triệu đồng." },
+          { key: "B", text: "980 triệu đồng." },
+          { key: "C", text: "920 triệu đồng." },
+          { key: "D", text: "860 triệu đồng." }
         ],
-        correct: "A",
-        explanation: "• Áp dụng phương pháp lãi suất thực tế:\n  - Doanh thu lãi năm 2027 = Giá trị ghi sổ đầu năm 2027 (857,34) × 8% = 68,5872 ≈ 68,59 triệu đồng.\n  - Giá trị ghi sổ tại 31/12/2027 = 857,34 + 68,59 = 925,93 triệu đồng."
+        correct: "B",
+        explanation: "• Hàng trong kho 800 triệu: trừ đi 90 triệu hàng nhận ký gửi hộ Nhà sản xuất X (không thuộc sở hữu của Bình Minh) ⇒ hàng thuộc sở hữu tại kho = 710 triệu.\n• Cộng 120 triệu hàng Bình Minh gửi đi ký gửi tại Tân Tiến chưa bán (vẫn thuộc tài sản của Bình Minh).\n• Cộng 150 triệu hàng mua theo điều kiện FOB Điểm đi (quyền kiểm soát đã chuyển sang Bình Minh khi hàng giao cho bên vận chuyển ngày 29/12).\n⇒ Tổng HTK đúng = 710 + 120 + 150 = 980 triệu đồng."
       },
       {
         id: 33,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Ngày 01/01/2026 nhận thương phiếu mệnh giá 500 triệu đồng, 3 năm, lãi danh nghĩa 6%/năm trả cuối năm, lãi thị trường 9%/năm (hệ số hiện giá đơn 3 năm 9% là 0,77218; chuỗi niên kim cố định 3 năm 9% là 2,53129). Tính giá trị ghi sổ ban đầu và chiết khấu phân bổ năm 2026.",
-        table: {
-          headers: ["Thông số", "Giá trị"],
-          rows: [
-            ["Mệnh giá thương phiếu", "500 triệu đồng"],
-            ["Lãi danh nghĩa / Tiền lãi nhận mỗi năm", "6%/năm (30 triệu đồng/năm)"],
-            ["Lãi suất thị trường", "9%/năm"],
-            ["Hệ số hiện giá đơn / Chuỗi niên kim (3 năm, 9%)", "0,77218 / 2,53129"]
-          ]
-        },
+        section: "Chương 9 · Bán hàng có thỏa thuận mua lại & Giá gốc HTK",
+        question: "Công ty Hill Enterprises ký hợp đồng bán một lô hàng tồn kho cho Công ty Chase với giá 200 triệu đồng, đồng thời cam kết sẽ mua lại chính lô hàng này sau 6 tháng với giá 212 triệu đồng. Chase sử dụng lô hàng này để thế chấp vay vốn ngân hàng. Theo IFRS, Hill Enterprises phải xử lý giao dịch này như thế nào?",
+        table: null,
         options: [
-          { key: "A", text: "Giá trị ghi sổ ban đầu: 462,03 triệu đồng; Phân bổ chiết khấu năm 2026: 11,58 triệu đồng." },
-          { key: "B", text: "Giá trị ghi sổ ban đầu: 462,03 triệu đồng; Phân bổ chiết khấu năm 2026: 41,58 triệu đồng." },
-          { key: "C", text: "Giá trị ghi sổ ban đầu: 500,00 triệu đồng; Phân bổ chiết khấu năm 2026: 15,00 triệu đồng." },
-          { key: "D", text: "Giá trị ghi sổ ban đầu: 477,03 triệu đồng; Phân bổ chiết khấu năm 2026: 12,93 triệu đồng." }
+          { key: "A", text: "Ghi nhận doanh thu 200 triệu đồng và xóa lô hàng khỏi sổ sách vì quyền sở hữu pháp lý đã chuyển cho Chase." },
+          { key: "B", text: "Vẫn giữ lô hàng tồn kho trên sổ sách của Hill Enterprises và ghi nhận số tiền 200 triệu đồng như một khoản nợ phải trả (hoạt động tín dụng/vay)." },
+          { key: "C", text: "Ghi nhận khoản lỗ dự kiến 12 triệu đồng ngay tại ngày ký hợp đồng." },
+          { key: "D", text: "Phân loại lô hàng sang mục Đầu tư tài chính dài hạn." }
         ],
-        correct: "A",
-        explanation: "• Giá trị hiện tại (Giá trị ghi sổ ban đầu 01/01/2026) = PV(Mệnh giá) + PV(Lãi định kỳ) = (500 × 0,77218) + (30 × 2,53129) = 386,09 + 75,9387 = 462,0287 ≈ 462,03 triệu đồng.\n• Doanh thu lãi năm 2026 = 462,03 × 9% = 41,58 triệu đồng.\n• Tiền lãi nhận được cuối năm 2026 = 500 × 6% = 30 triệu đồng.\n• Chiết khấu phân bổ năm 2026 = 41,58 - 30 = 11,58 triệu đồng."
+        correct: "B",
+        explanation: "Đây là giao dịch \"Bán hàng có thỏa thuận mua lại\" (Product Financing Arrangement). Dù quyền sở hữu pháp lý có thể đã chuyển giao, nhưng xét về bản chất kinh tế đây là hoạt động cấp tín dụng/tài trợ vốn và Hill Enterprises vẫn nắm quyền kiểm soát rủi ro và lợi ích của lô hàng. Vì vậy, Hill tiếp tục ghi nhận hàng tồn kho và hạch toán khoản tiền nhận được là nợ vay (chênh lệch 12 triệu là chi phí lãi)."
       },
       {
         id: 34,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ số liệu kiểm kê và chứng từ tại 31/12/2026 của Công ty Xi, tính giá trị hàng tồn kho đúng cuối kỳ.",
-        table: {
-          headers: ["Khoản mục", "Giá trị (triệu đồng)", "Tình trạng"],
-          rows: [
-            ["Kiểm kê vật chất tại kho", "850", "Đã cộng vào số kiểm kê"],
-            ["Hàng nhận ký gửi giữ hộ", "60", "Đang nằm trong kho"],
-            ["Hàng gửi đại lý bán hộ chưa bán được", "90 (giá bán 120)", "Chưa bán"],
-            ["Hàng mua giao tại điểm đến", "75", "Tới cảng 02/01/2027"],
-            ["Hàng bán giao tại điểm đi", "40", "Giao vận tải 30/12/2026"]
-          ]
-        },
+        section: "Chương 9 · Phương pháp tính giá HTK — Bình quân liên hoàn vs FIFO",
+        question: "Công ty Call-Mart hạch toán hàng tồn kho theo phương pháp Kê khai thường xuyên. Trong tháng 3 có tình hình nhập – xuất hàng hóa như sau: Ngày 02/03 tồn đầu kỳ 200 đơn vị @ 4,00 EUR; Ngày 15/03 nhập 600 đơn vị @ 4,40 EUR; Ngày 19/03 xuất bán 400 đơn vị; Ngày 30/03 nhập 200 đơn vị @ 4,75 EUR. Nếu công ty áp dụng phương pháp Bình quân liên hoàn (Moving-Average), giá trị Hàng tồn kho cuối kỳ ngày 31/03 là:",
+        table: null,
         options: [
-          { key: "A", text: "880 triệu đồng." },
-          { key: "B", text: "910 triệu đồng." },
-          { key: "C", text: "955 triệu đồng." },
-          { key: "D", text: "820 triệu đồng." }
+          { key: "A", text: "2.634 EUR." },
+          { key: "B", text: "2.670 EUR." },
+          { key: "C", text: "2.710 EUR." },
+          { key: "D", text: "2.580 EUR." }
         ],
-        correct: "A",
-        explanation: "• Bắt đầu từ số kiểm kê tại kho: 850 triệu đồng.\n• Trừ hàng nhận ký gửi giữ hộ (không thuộc quyền sở hữu): -60 triệu đồng.\n• Cộng hàng gửi đại lý chưa bán được (tính theo giá gốc): +90 triệu đồng.\n• Hàng mua FOB Destination tới cảng 02/01/2027: chưa thuộc quyền sở hữu tại 31/12 ⇒ 0.\n• Hàng bán FOB Shipping Point đã giao vận tải 30/12/2026: đã chuyển giao quyền sở hữu cho khách ⇒ 0.\n• Giá trị hàng tồn kho đúng = 850 - 60 + 90 = 880 triệu đồng."
+        correct: "B",
+        explanation: "Tính theo phương pháp Bình quân liên hoàn (tính lại đơn giá bình quân sau mỗi lần nhập):\n• Ngày 15/03 sau nhập: Số lượng = 200 + 600 = 800 đv; Tổng giá = 200×4,00 + 600×4,40 = 800 + 2.640 = 3.440 EUR ⇒ Đơn giá BQ = 3.440 / 800 = 4,30 EUR/đv.\n• Ngày 19/03 xuất 400 đv: GVHB = 400 × 4,30 = 1.720 EUR; Tồn lại = 400 đv × 4,30 = 1.720 EUR.\n• Ngày 30/03 nhập 200 đv @ 4,75 = 950 EUR ⇒ Tổng HTK cuối kỳ = 1.720 + 950 = 2.670 EUR (600 đv @ 4,45 EUR). (Lưu ý: 2.634 EUR là kết quả của Bình quân gia quyền cuối kỳ; 2.710 EUR là kết quả của FIFO)."
       },
       {
         id: 35,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ bảng nhập – xuất tháng 5/2026 của Công ty Omicron (kê khai thường xuyên), tìm chênh lệch hàng tồn kho cuối kỳ giữa nhập trước – xuất trước (FIFO) và bình quân liên hoàn.",
-        table: {
-          headers: ["Ngày", "Nghiệp vụ", "Số lượng", "Đơn giá"],
-          rows: [
-            ["01/05", "Tồn đầu kỳ", "200", "100.000đ"],
-            ["10/05", "Nhập kho", "300", "110.000đ"],
-            ["15/05", "Xuất bán", "350", "-"],
-            ["22/05", "Nhập kho", "250", "120.000đ"],
-            ["28/05", "Xuất bán", "200", "-"]
-          ]
-        },
+        section: "Chương 9 · So sánh tác động tài chính giữa FIFO và Bình quân",
+        question: "Trong điều kiện giá cả hàng hóa đầu vào có xu hướng TĂNG liên tục qua các kỳ (lạm phát), so với phương pháp FIFO, việc áp dụng phương pháp Bình quân gia quyền sẽ dẫn đến hệ quả nào sau đây trên Báo cáo tài chính (giả sử các yếu tố khác không đổi và thuế suất TNDN dương)?",
+        table: null,
         options: [
-          { key: "A", text: "Nhập trước – xuất trước cao hơn bình quân liên hoàn 1.050.000 đồng." },
-          { key: "B", text: "Nhập trước – xuất trước thấp hơn bình quân liên hoàn 1.050.000 đồng." },
-          { key: "C", text: "Nhập trước – xuất trước cao hơn bình quân liên hoàn 2.100.000 đồng." },
-          { key: "D", text: "Hai phương pháp cho giá trị hàng tồn kho cuối kỳ bằng nhau." }
+          { key: "A", text: "Giá trị hàng tồn kho cuối kỳ cao hơn và Lợi nhuận gộp cao hơn." },
+          { key: "B", text: "Giá vốn hàng bán cao hơn, thuế TNDN phải nộp thấp hơn và số dư tiền mặt cuối năm cao hơn." },
+          { key: "C", text: "Thu nhập thuần cao hơn nhưng dòng tiền từ hoạt động kinh doanh thấp hơn." },
+          { key: "D", text: "Không có sự khác biệt về dòng tiền thuế vì kế toán hàng tồn kho không ảnh hưởng đến tiền mặt." }
         ],
-        correct: "A",
-        explanation: "• Số lượng tồn cuối kỳ = 200 + 300 - 350 + 250 - 200 = 200 đơn vị.\n• Theo FIFO: 200 đơn vị tồn cuối thuộc lô nhập sau cùng (22/05) đơn giá 120.000đ ⇒ HTK cuối kỳ = 200 × 120.000 = 24.000.000 đồng.\n• Theo Bình quân liên hoàn:\n  - Sau nhập 10/05: 500 đv, tổng giá trị = (200×100.000) + (300×110.000) = 53.000.000đ ⇒ Đơn giá BQ = 106.000đ.\n  - Sau xuất 15/05 (350 đv): còn 150 đv × 106.000 = 15.900.000đ.\n  - Sau nhập 22/05 (250 đv × 120.000 = 30.000.000đ): tổng 400 đv trị giá 45.900.000đ ⇒ Đơn giá BQ = 114.750đ.\n  - Sau xuất 28/05 (200 đv): còn 200 đv × 114.750 = 22.950.000 đồng.\n• Chênh lệch: FIFO cao hơn bình quân liên hoàn = 24.000.000 - 22.950.000 = 1.050.000 đồng."
+        correct: "B",
+        explanation: "Khi giá đầu vào tăng, FIFO xuất những lô hàng giá rẻ cũ trước nên GVHB thấp, HTK cuối kỳ cao, Lợi nhuận trước thuế cao và nộp nhiều thuế hơn. Ngược lại, Bình quân gia quyền cho GVHB cao hơn, Lợi nhuận trước thuế thấp hơn ⇒ Thuế TNDN phải nộp thấp hơn ⇒ Tiết kiệm tiền nộp thuế, làm số dư tiền mặt cuối năm cao hơn (như Minh họa 8.13 Chương 9)."
       },
       {
         id: 36,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Công ty Pi có hai sai sót hàng tồn kho chưa điều chỉnh (bỏ qua thuế). Tính lợi nhuận thuần đúng năm 2025 và năm 2026.",
-        table: {
-          headers: ["Năm", "Lợi nhuận thuần đã báo cáo", "Sai sót hàng tồn kho cuối năm"],
-          rows: [
-            ["2025", "600 triệu đồng", "Khai thiếu 40 triệu đồng"],
-            ["2026", "750 triệu đồng", "Khai thừa 25 triệu đồng"]
-          ]
-        },
+        section: "Chương 9 · Ảnh hưởng của sai sót hàng tồn kho đến BCTC",
+        question: "Cuối năm 2024 (kế toán theo phương pháp Kiểm kê định kỳ), nhân viên kho bỏ sót không kiểm đếm một lô hàng mới mua đang nằm trên bến bãi trị giá 100 triệu đồng; đồng thời bộ phận kế toán cũng chưa nhận được hóa đơn nên bỏ sót chưa ghi nhận nghiệp vụ Mua hàng và Khoản phải trả người bán cho chính lô hàng 100 triệu đồng này. Sai sót kép này ảnh hưởng như thế nào đến Báo cáo tài chính năm 2024?",
+        table: null,
         options: [
-          { key: "A", text: "Năm 2025: 640 triệu đồng; Năm 2026: 685 triệu đồng." },
-          { key: "B", text: "Năm 2025: 560 triệu đồng; Năm 2026: 815 triệu đồng." },
-          { key: "C", text: "Năm 2025: 640 triệu đồng; Năm 2026: 765 triệu đồng." },
-          { key: "D", text: "Năm 2025: 560 triệu đồng; Năm 2026: 725 triệu đồng." }
+          { key: "A", text: "Giá vốn hàng bán bị phóng đại 100 triệu đồng và Thu nhập thuần bị giảm 100 triệu đồng." },
+          { key: "B", text: "Giá vốn hàng bán và Thu nhập thuần KHÔNG bị ảnh hưởng; nhưng Hàng tồn kho và Phải trả người bán bị ghi thiếu, còn Hệ số thanh toán hiện hành (Current Ratio) bị phóng đại (nếu ban đầu > 1)." },
+          { key: "C", text: "Thu nhập thuần không bị ảnh hưởng, nhưng Vốn lưu động (Working Capital) bị ghi thiếu 100 triệu đồng." },
+          { key: "D", text: "Lợi nhuận giữ lại cuối năm 2024 bị ghi thiếu 100 triệu đồng và tự cân bằng vào năm 2025." }
         ],
-        correct: "A",
-        explanation: "• Năm 2025: HTK cuối 2025 khai thiếu 40 triệu ⇒ Giá vốn 2025 khai thừa 40 triệu ⇒ Lợi nhuận 2025 bị khai thiếu 40 triệu ⇒ Lợi nhuận đúng 2025 = 600 + 40 = 640 triệu đồng.\n• Năm 2026: HTK đầu 2026 (chính là cuối 2025) khai thiếu 40 triệu làm lợi nhuận 2026 bị khai thừa 40 triệu; đồng thời HTK cuối 2026 khai thừa 25 triệu làm lợi nhuận 2026 bị khai thừa thêm 25 triệu ⇒ Lợi nhuận đúng 2026 = 750 - 40 - 25 = 685 triệu đồng."
+        correct: "B",
+        explanation: "Trong công thức GVHB = HTK đầu kỳ + Mua hàng − HTK cuối kỳ, việc ghi thiếu cả Mua hàng (−100tr) và HTK cuối kỳ (−100tr) tự bù trừ lẫn nhau nên GVHB, Thu nhập thuần và Lợi nhuận giữ lại KHÔNG đổi. Trên Bảng cân đối kế toán, Tài sản ngắn hạn và Nợ ngắn hạn đều giảm cùng một lượng 100tr ⇒ Vốn lưu động không đổi, nhưng tỷ số TSNH/NNH (Current Ratio, khi > 1) sẽ bị tăng giả tạo (Overstated) — chuẩn slide trang 41 Chương 9."
       },
       {
         id: 37,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Dự phòng giảm giá hàng tồn kho đầu 2026 của Công ty Rho dư có 18 triệu đồng. Áp dụng giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được từng mặt hàng, tính giá trị hàng tồn kho và tác động tới lợi nhuận 2026.",
-        table: {
-          headers: ["Mặt hàng", "Giá gốc (triệu đồng)", "Giá bán ước tính", "Chi phí bán ước tính"],
-          rows: [
-            ["E1", "200", "230", "15"],
-            ["E2", "300", "310", "35"],
-            ["G1", "150", "180", "10"],
-            ["G2", "250", "255", "20"]
-          ]
-        },
+        section: "Chương 10 · Nguyên tắc LCNRV — Tính Giá trị thuần có thể thực hiện được",
+        question: "Công ty Remmers sản xuất bàn làm việc mẫu B. Tại ngày 31/12/2024, sản phẩm B có dữ liệu như sau: Giá gốc (FIFO) là 450 EUR; Giá bán theo danh mục năm 2024 (có hiệu lực đến hết 30/11/2024) là 480 EUR; Giá bán theo danh mục năm 2025 (đã có hiệu lực từ ngày 01/12/2024) là 540 EUR; Chi phí ước tính để hoàn thành và bán là 110 EUR. Theo nguyên tắc LCNRV (giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được), sản phẩm B phải được trình bày trên Báo cáo tình hình tài chính ngày 31/12/2024 với giá trị là:",
+        table: null,
         options: [
-          { key: "A", text: "Giá trị HTK: 860 triệu đồng; Lợi nhuận năm 2026 giảm 22 triệu đồng." },
-          { key: "B", text: "Giá trị HTK: 875 triệu đồng; Lợi nhuận năm 2026 giảm 7 triệu đồng." },
-          { key: "C", text: "Giá trị HTK: 860 triệu đồng; Lợi nhuận năm 2026 giảm 40 triệu đồng." },
-          { key: "D", text: "Giá trị HTK: 880 triệu đồng; Lợi nhuận năm 2026 giảm 2 triệu đồng." }
+          { key: "A", text: "370 EUR." },
+          { key: "B", text: "430 EUR." },
+          { key: "C", text: "450 EUR." },
+          { key: "D", text: "540 EUR." }
         ],
-        correct: "A",
-        explanation: "• Tính NRV (= Giá bán ước tính - Chi phí bán ước tính) và chọn Min(Giá gốc, NRV):\n  - E1: Giá gốc = 200; NRV = 230 - 15 = 215 ⇒ Chọn 200.\n  - E2: Giá gốc = 300; NRV = 310 - 35 = 275 ⇒ Chọn 275 (giảm 25).\n  - G1: Giá gốc = 150; NRV = 180 - 10 = 170 ⇒ Chọn 150.\n  - G2: Giá gốc = 250; NRV = 255 - 20 = 235 ⇒ Chọn 235 (giảm 15).\n• Tổng giá trị HTK cuối kỳ = 200 + 275 + 150 + 235 = 860 triệu đồng (Tổng giá gốc = 900 triệu).\n• Dự phòng cuối kỳ cần lập = 900 - 860 = 40 triệu. Đầu kỳ đã có sẵn 18 triệu ⇒ Trích lập thêm 40 - 18 = 22 triệu đồng làm lợi nhuận năm 2026 giảm 22 triệu đồng."
+        correct: "B",
+        explanation: "Tại ngày lập báo cáo 31/12/2024, bảng giá đang có hiệu lực là danh mục năm 2025 (540 EUR).\n• Giá trị thuần có thể thực hiện được (NRV) = Giá bán ước tính − Chi phí ước tính để hoàn thành và bán = 540 − 110 = 430 EUR.\n• So sánh Giá gốc (450 EUR) và NRV (430 EUR) ⇒ Chọn giá thấp hơn là 430 EUR (ghi giảm 20 EUR)."
       },
       {
         id: 38,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ số liệu từ 01/01/2026 đến 15/06/2026 của Công ty Sigma (tỷ lệ cộng thêm trên giá vốn 25%), tính giá trị tổn thất hàng tồn kho do hỏa hoạn.",
-        table: {
-          headers: ["Khoản mục", "Số tiền (triệu đồng)"],
-          rows: [
-            ["Hàng tồn kho 01/01/2026", "300"],
-            ["Hàng mua gộp / Trả lại / Chiết khấu mua", "1.400 / 50 / 30"],
-            ["Chi phí vận chuyển hàng mua", "40"],
-            ["Doanh thu gộp / Hàng bán trả lại / Chiết khấu bán", "1.800 / 100 / 20"],
-            ["Hàng còn nguyên vẹn (giá gốc) / Thu hồi hàng hỏng", "80 / 25"]
-          ]
-        },
+        section: "Chương 10 · Hoàn nhập Dự phòng giảm giá hàng tồn kho (LCNRV)",
+        question: "Ngày 31/12/2023, lô hàng tồn kho của Công ty Ricardo có giá gốc 82.000 EUR nhưng giá trị thuần có thể thực hiện được (NRV) chỉ còn 70.000 EUR, nên công ty đã lập Dự phòng giảm giá hàng tồn kho 12.000 EUR (theo phương pháp lỗ). Đến ngày 31/12/2024, lô hàng này vẫn chưa bán được và điều kiện thị trường thuận lợi giúp NRV của lô hàng tăng lên 85.000 EUR. Tại ngày 31/12/2024, Ricardo thực hiện bút toán hoàn nhập dự phòng tối đa bao nhiêu và giá trị thuần lô hàng trên BCTC là bao nhiêu?",
+        table: null,
         options: [
-          { key: "A", text: "195 triệu đồng." },
-          { key: "B", text: "211 triệu đồng." },
-          { key: "C", text: "280 triệu đồng." },
-          { key: "D", text: "300 triệu đồng." }
+          { key: "A", text: "Hoàn nhập 15.000 EUR; giá trị HTK trên BCTC là 85.000 EUR." },
+          { key: "B", text: "Hoàn nhập 12.000 EUR; giá trị HTK trên BCTC là 82.000 EUR." },
+          { key: "C", text: "Hoàn nhập 3.000 EUR; giá trị HTK trên BCTC là 73.000 EUR." },
+          { key: "D", text: "Không được phép hoàn nhập dự phòng giảm giá HTK theo quy định của IFRS." }
         ],
-        correct: "A",
-        explanation: "• Hàng mua thuần = 1.400 - 50 - 30 + 40 = 1.360 triệu đồng ⇒ Tổng hàng sẵn sàng để bán = 300 + 1.360 = 1.660 triệu đồng.\n• Doanh thu thuần (lưu ý chiết khấu thanh toán không trừ khi ước tính theo phương pháp lãi gộp) = 1.800 - 100 = 1.700 triệu đồng.\n• Tỷ suất lãi gộp trên giá bán = 25% / (1 + 25%) = 20% ⇒ Giá vốn hàng bán ước tính = 1.700 × (1 - 20%) = 1.360 triệu đồng.\n• Hàng tồn kho ước tính tại ngày cháy = 1.660 - 1.360 = 300 triệu đồng.\n• Tổn thất thực tế do hỏa hoạn = 300 - 80 (hàng nguyên vẹn) - 25 (giá trị thu hồi hàng hỏng) = 195 triệu đồng."
+        correct: "B",
+        explanation: "Theo IAS 2, hàng tồn kho được phép hoàn nhập tổn thất khi NRV tăng trở lại, nhưng mức hoàn nhập tối đa chỉ được bằng số đã ghi giảm ban đầu (12.000 EUR) để đưa giá trị ghi sổ trở về tối đa bằng Giá gốc (82.000 EUR), tuyệt đối không được ghi tăng vượt quá Giá gốc lên 85.000 EUR."
       },
       {
         id: 39,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Từ bảng số liệu quý 3/2026 của Công ty Tau, tính hàng tồn kho cuối kỳ theo giá gốc theo phương pháp bán lẻ thông thường và phương pháp giá gốc (làm tròn 2 chữ số thập phân).",
-        table: {
-          headers: ["Khoản mục", "Giá gốc (triệu đồng)", "Giá bán lẻ (triệu đồng)"],
-          rows: [
-            ["Tồn đầu kỳ", "120", "200"],
-            ["Mua vào thuần trong kỳ", "930", "1.400"],
-            ["Tăng giá / Hủy tăng giá", "-", "180 / 30"],
-            ["Giảm giá / Hủy giảm giá", "-", "140 / 20"],
-            ["Doanh thu bán hàng thuần", "-", "1.300"]
-          ]
-        },
+        section: "Chương 10 · Phương pháp Lợi nhuận gộp (Gross Profit Method)",
+        question: "Công ty Astaire sử dụng Phương pháp lợi nhuận gộp để ước tính giá trị hàng tồn kho ngày 31/05 cho báo cáo nội bộ hàng tháng. Số liệu tháng 5 (đơn vị: EUR): HTK đầu kỳ 01/05 là 160.000; Hàng mua gộp là 640.000; Chiết khấu hàng mua là 12.000; Chi phí vận chuyển hàng mua (Freight-in) là 30.000; Doanh thu bán hàng là 1.000.000; Hàng bán bị trả lại là 70.000. Giả sử tỷ suất lợi nhuận gộp là 25% TRÊN GIÁ VỐN. Giá trị Hàng tồn kho ước tính tại ngày 31/05 là:",
+        table: null,
         options: [
-          { key: "A", text: "Phương pháp bán lẻ thông thường: 198,00 triệu đồng; Phương pháp giá gốc: 212,59 triệu đồng." },
-          { key: "B", text: "Phương pháp bán lẻ thông thường: 212,59 triệu đồng; Phương pháp giá gốc: 198,00 triệu đồng." },
-          { key: "C", text: "Phương pháp bán lẻ thông thường: 198,00 triệu đồng; Phương pháp giá gốc: 184,80 triệu đồng." },
-          { key: "D", text: "Phương pháp bán lẻ thông thường: 225,00 triệu đồng; Phương pháp giá gốc: 212,59 triệu đồng." }
+          { key: "A", text: "120.500 EUR." },
+          { key: "B", text: "74.000 EUR." },
+          { key: "C", text: "186.000 EUR." },
+          { key: "D", text: "94.000 EUR." }
         ],
-        correct: "A",
-        explanation: "• Tổng giá gốc sẵn có = 120 + 930 = 1.050 triệu đồng.\n• Tăng giá thuần = 180 - 30 = 150 triệu; Giảm giá thuần = 140 - 20 = 120 triệu.\n• Giá bán lẻ sẵn có trước giảm giá = 200 + 1.400 + 150 = 1.750 triệu; Sau giảm giá thuần = 1.750 - 120 = 1.630 triệu.\n• HTK cuối kỳ theo giá bán lẻ = 1.630 - Doanh thu thuần (1.300) = 330 triệu đồng.\n• Phương pháp bán lẻ thông thường: Tỷ lệ giá gốc = 1.050 / 1.750 = 60% ⇒ HTK cuối kỳ = 330 × 60% = 198,00 triệu đồng.\n• Phương pháp giá gốc: Tỷ lệ giá gốc = 1.050 / 1.630 ≈ 64,4172% ⇒ HTK cuối kỳ = 330 × (1.050 / 1.630) = 212,588 ≈ 212,59 triệu đồng."
+        correct: "B",
+        explanation: "• Hàng hóa sẵn sàng để bán (giá gốc) = 160.000 + 640.000 − 12.000 + 30.000 = 818.000 EUR.\n• Doanh thu thuần = 1.000.000 − 70.000 = 930.000 EUR.\n• Quy đổi tỷ suất LNG 25% trên giá vốn sang tỷ suất trên doanh thu: 25% / (100% + 25%) = 20% trên doanh thu.\n• Lợi nhuận gộp ước tính = 20% × 930.000 = 186.000 EUR ⇒ Giá vốn hàng bán ước tính = 930.000 − 186.000 = 744.000 EUR.\n• HTK cuối kỳ ước tính = 818.000 − 744.000 = 74.000 EUR. (Lưu ý bẫy 120.500 EUR nếu tính nhầm 25% trên doanh thu)."
       },
       {
         id: 40,
-        section: "Phần II: Bảng số liệu & Tính toán",
-        question: "Áp dụng phương pháp bán lẻ thông thường cho dữ liệu năm 2026 của chuỗi Upsilon, tính giá trị hàng tồn kho cuối kỳ theo giá gốc.",
-        table: {
-          headers: ["Khoản mục", "Giá gốc (triệu đồng)", "Giá bán lẻ (triệu đồng)"],
-          rows: [
-            ["Tồn đầu kỳ", "210", "300"],
-            ["Hàng mua gộp", "1.850", "2.800"],
-            ["Hàng mua trả lại / Chiết khấu mua", "-50 / -30", "-80 / -"],
-            ["Chi phí vận chuyển hàng mua", "60", "-"],
-            ["Tăng giá thuần / Giảm giá thuần", "-", "+180 / -100"],
-            ["Thiếu hụt định mức / Giảm giá nhân viên", "-", "40 / 60"],
-            ["Doanh thu thuần", "-", "2.500"]
-          ]
-        },
+        section: "Chương 10 · Phân tích hàng tồn kho (Vòng quay & Số ngày bán)",
+        question: "Trong báo cáo thường niên năm 2024, Tập đoàn Tate & Lyle công bố Hàng tồn kho đầu năm là 419 triệu GBP, Hàng tồn kho cuối năm là 434 triệu GBP và Giá vốn hàng bán trong năm là 1.621 triệu GBP. Sử dụng quy ước 365 ngày/năm, Vòng quay hàng tồn kho và Số ngày trung bình để bán hàng tồn kho (làm tròn) lần lượt là:",
+        table: null,
         options: [
-          { key: "A", text: "318,75 triệu đồng." },
-          { key: "B", text: "328,95 triệu đồng." },
-          { key: "C", text: "344,25 triệu đồng." },
-          { key: "D", text: "382,50 triệu đồng." }
+          { key: "A", text: "3,74 vòng và 98 ngày." },
+          { key: "B", text: "3,80 vòng và 96 ngày." },
+          { key: "C", text: "3,87 vòng và 94 ngày." },
+          { key: "D", text: "4,20 vòng và 87 ngày." }
         ],
-        correct: "A",
-        explanation: "• Tổng giá gốc hàng sẵn sàng để bán = 210 + 1.850 - 50 - 30 + 60 = 2.040 triệu đồng.\n• Tổng giá bán lẻ hàng sẵn sàng để bán (cộng tăng giá thuần, chưa trừ giảm giá thuần) = 300 + 2.800 - 80 + 180 = 3.200 triệu đồng.\n• Tỷ lệ giá gốc (Cost-to-retail ratio) = 2.040 / 3.200 = 63,75%.\n• Hàng tồn kho cuối kỳ theo giá bán lẻ = 3.200 - 100 (giảm giá thuần) - 40 (thiếu hụt định mức) - 60 (giảm giá nhân viên) - 2.500 (doanh thu thuần) = 500 triệu đồng.\n• Giá trị hàng tồn kho cuối kỳ theo giá gốc = 500 × 63,75% = 318,75 triệu đồng."
+        correct: "B",
+        explanation: "• Hàng tồn kho bình quân = (419 + 434) / 2 = 426,5 triệu GBP.\n• Vòng quay hàng tồn kho = Giá vốn hàng bán / HTK bình quân = 1.621 / 426,5 = 3,80 vòng.\n• Số ngày trung bình để bán HTK = 365 / 3,80 ≈ 96 ngày."
       }
     ];
 
     // =========================================================================
-    // DANH SÁCH CÁC BỘ ĐỀ CÓ SẴN (CHỈ DUY NHẤT 1 ĐỀ CHÍNH THỨC 40 CÂU)
+    // NGÂN HÀNG 40 CÂU HỎI KẾ TOÁN TÀI CHÍNH QUỐC TẾ - MÃ ĐỀ 02
+    // =========================================================================
+    const QUESTION_BANK_DE02 = [
+      {
+        id: 1,
+        section: "Chương 1 · Giới hạn của BCTC cho mục đích chung",
+        question: "Nhận định nào sau đây KHÔNG đúng về Báo cáo tài chính cho mục đích chung theo IFRS?",
+        table: null,
+        options: [
+          { key: "A", text: "Được thiết kế để đáp ứng mọi yêu cầu thông tin riêng của cơ quan thuế." },
+          { key: "B", text: "Phản ánh đơn vị kinh tế tách biệt với tài sản cá nhân của chủ sở hữu." },
+          { key: "C", text: "Cân bằng giữa tính hữu ích của thông tin và chi phí lập báo cáo." },
+          { key: "D", text: "Giả định người đọc có kiến thức hợp lý về kinh doanh và kế toán." }
+        ],
+        correct: "A",
+        explanation: "BCTC cho mục đích chung hướng tới nhà đầu tư, người cho vay và chủ nợ khác — không thể đáp ứng mọi yêu cầu chuyên biệt riêng của cơ quan thuế hay quản trị nội bộ."
+      },
+      {
+        id: 2,
+        section: "Chương 1 · Cấu trúc tổ chức lập quy IFRS",
+        question: "Phát biểu nào sau đây đúng về vai trò của các tổ chức trong hệ thống chuẩn mực quốc tế?",
+        table: null,
+        options: [
+          { key: "A", text: "IFRS Foundation trực tiếp soạn thảo và ban hành các chuẩn mực IFRS." },
+          { key: "B", text: "IOSCO không ban hành chuẩn mực mà khuyến khích dùng IFRS cho niêm yết xuyên quốc gia." },
+          { key: "C", text: "IASB có quyền cưỡng chế pháp lý buộc mọi quốc gia phải áp dụng IFRS." },
+          { key: "D", text: "Hội đồng tư vấn IFRS biểu quyết thông qua các bản Giải thích chuẩn mực." }
+        ],
+        correct: "B",
+        explanation: "IASB là cơ quan ban hành IFRS; IFRS Interpretations Committee ban hành Giải thích; IFRS Foundation giám sát/tài trợ; IOSCO khuyến khích dùng IFRS trên thị trường vốn quốc tế."
+      },
+      {
+        id: 3,
+        section: "Chương 1 · Thách thức của BCTC hiện đại",
+        question: "Việc BCTC thường không ghi nhận giá trị đội ngũ nhân sự giỏi hay thương hiệu tự tạo phản ánh hạn chế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Hạn chế ghi nhận tài sản mềm (soft assets) và thước đo phi tài chính." },
+          { key: "B", text: "Xung đột giữa cơ sở dồn tích và báo cáo lưu chuyển tiền tệ." },
+          { key: "C", text: "Sự can thiệp chính trị vào nguyên tắc giá gốc." },
+          { key: "D", text: "Thiếu ngôn ngữ báo cáo kinh doanh mở rộng (XBRL)." }
+        ],
+        correct: "A",
+        explanation: "Một trong các thách thức lớn của BCTC hiện đại là không phản ánh đầy đủ tài sản mềm (nhân lực, công nghệ nội bộ, thương hiệu tự tạo) và các chỉ số phi tài chính."
+      },
+      {
+        id: 4,
+        section: "Chương 2 · Trọng yếu định tính & Tính trung lập",
+        question: "Công ty giảm chi phí nợ xấu một khoản bằng 2% lợi nhuận ròng để biến kết quả từ \"giảm nhẹ\" thành \"tăng trưởng\". Khoản điều chỉnh này:",
+        table: null,
+        options: [
+          { key: "A", text: "Không trọng yếu vì tỷ lệ 2% nằm dưới ngưỡng 5% thông thường." },
+          { key: "B", text: "Hợp lệ nếu thuyết minh thay đổi ước tính trong chính sách kế toán." },
+          { key: "C", text: "Là trọng yếu vì làm đảo ngược xu hướng lợi nhuận và vi phạm tính trung lập." },
+          { key: "D", text: "Chỉ vi phạm giả định Hoạt động liên tục, không ảnh hưởng tính thích hợp." }
+        ],
+        correct: "C",
+        explanation: "Tính trọng yếu xét cả bản chất lẫn bối cảnh (BE 2.11). Dù chỉ 2%, việc đảo ngược xu hướng lợi nhuận để đánh lừa nhà đầu tư là trọng yếu và vi phạm tính trung lập."
+      },
+      {
+        id: 5,
+        section: "Chương 2 · Trọng yếu & Ràng buộc Chi phí – Lợi ích",
+        question: "Chính sách hạch toán thẳng vào chi phí mọi thiết bị văn phòng dưới 2.500 EUR dù dùng trên 1 năm dựa trên cơ sở nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Nguyên tắc phù hợp và Tính trung lập." },
+          { key: "B", text: "Giả định Kỳ kế toán và Tính có thể kiểm chứng." },
+          { key: "C", text: "Đặc điểm Không sai sót và Giá trị hợp lý." },
+          { key: "D", text: "Tính trọng yếu và Ràng buộc Chi phí – Lợi ích." }
+        ],
+        correct: "D",
+        explanation: "Đưa các công cụ giá trị nhỏ vào chi phí ngay là thực hành hợp lý nhờ Tính trọng yếu và Ràng buộc Chi phí – Lợi ích (chi phí theo dõi khấu hao lớn hơn lợi ích thông tin)."
+      },
+      {
+        id: 6,
+        section: "Chương 2 · Hệ thống đặc điểm chất lượng thông tin",
+        question: "Đặc điểm nào đòi hỏi các bên độc lập áp dụng cùng phương pháp đo lường đều cho ra kết quả có sự đồng thuận cao?",
+        table: null,
+        options: [
+          { key: "A", text: "Tính trung lập (Neutrality)." },
+          { key: "B", text: "Giá trị xác nhận (Confirmatory value)." },
+          { key: "C", text: "Có thể so sánh (Comparability)." },
+          { key: "D", text: "Có thể kiểm chứng (Verifiability)." }
+        ],
+        correct: "D",
+        explanation: "Có thể kiểm chứng (Verifiability) xảy ra khi các quan sát viên độc lập, am hiểu sử dụng cùng phương pháp đo lường đều đạt được sự đồng thuận."
+      },
+      {
+        id: 7,
+        section: "Chương 2 · Phân biệt Chi phí và Phân phối cho chủ sở hữu",
+        question: "Giao dịch nào làm giảm đồng thời Tài sản và Vốn chủ sở hữu nhưng KHÔNG phải là \"Chi phí\" theo CF 2018?",
+        table: null,
+        options: [
+          { key: "A", text: "Trích khấu hao thiết bị văn phòng đang sử dụng." },
+          { key: "B", text: "Ghi nhận lỗ do giảm giá trị hợp lý chứng khoán kinh doanh." },
+          { key: "C", text: "Chi tiền mặt trả cổ tức đã công bố cho cổ đông." },
+          { key: "D", text: "Chi tiền bồi thường thiệt hại do thua kiện khách hàng." }
+        ],
+        correct: "C",
+        explanation: "Theo CF 2018, Chi phí loại trừ các khoản phân phối cho chủ sở hữu. Trả cổ tức bằng tiền làm giảm tiền và giảm lợi nhuận giữ lại nhưng là phân phối cho chủ sở hữu."
+      },
+      {
+        id: 8,
+        section: "Chương 2 · Nguyên tắc ghi nhận chi phí (Phù hợp)",
+        question: "Ngày 01/04/2024, doanh nghiệp trả trước tiền bảo hiểm cháy nổ cho 24 tháng (từ 01/04/2024 đến 31/03/2026) là 48 triệu đồng. Chi phí bảo hiểm ghi nhận năm 2024 và số dư Bảo hiểm trả trước ngày 31/12/2024 lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "18 triệu đồng và 30 triệu đồng." },
+          { key: "B", text: "24 triệu đồng và 24 triệu đồng." },
+          { key: "C", text: "48 triệu đồng và 0 triệu đồng." },
+          { key: "D", text: "16 triệu đồng và 32 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Năm 2024 đã sử dụng 9 tháng (01/04–31/12): Chi phí bảo hiểm 2024 = 48 × (9/24) = 18 triệu đồng.\n• Phần chưa hết hạn còn 15 tháng: Tài sản trả trước ngày 31/12/2024 = 48 − 18 = 30 triệu đồng."
+      },
+      {
+        id: 9,
+        section: "Chương 4 · Lợi ích cổ đông không kiểm soát (NCI)",
+        question: "Trên Báo cáo thu nhập hợp nhất theo IFRS, phần Lợi ích cổ đông không kiểm soát (NCI) được trình bày như thế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Là dòng phân bổ nằm ngay dưới chỉ tiêu Thu nhập thuần hợp nhất." },
+          { key: "B", text: "Trừ vào mục Chi phí khác trước khi tính Thu nhập từ HĐKD." },
+          { key: "C", text: "Trình bày trong phần Chi phí tài chính trước Thuế TNDN." },
+          { key: "D", text: "Đưa vào Báo cáo thu nhập toàn diện khác (OCI)." }
+        ],
+        correct: "A",
+        explanation: "NCI không phải chi phí. Báo cáo thu nhập hợp nhất vẫn tính đầy đủ Thu nhập thuần hợp nhất, rồi bên dưới mới phân bổ cho Cổ đông công ty mẹ và NCI."
+      },
+      {
+        id: 10,
+        section: "Chương 4 · Điều chỉnh hồi tố sai sót kỳ trước",
+        question: "Hàng tồn kho cuối năm 2023 bị ghi phóng đại 50 triệu đồng (sau thuế). Trên Báo cáo lợi nhuận giữ lại năm 2024, số dư đầu kỳ 01/01/2024 được điều chỉnh ra sao?",
+        table: null,
+        options: [
+          { key: "A", text: "Điều chỉnh tăng 50 triệu đồng." },
+          { key: "B", text: "Điều chỉnh giảm 50 triệu đồng." },
+          { key: "C", text: "Ghi vào Chi phí khác của năm 2024." },
+          { key: "D", text: "Điều chỉnh giảm 50 triệu đồng vào AOCI." }
+        ],
+        correct: "B",
+        explanation: "HTK cuối 2023 bị phóng đại ⇒ GVHB 2023 bị ghi thiếu ⇒ Thu nhập thuần 2023 (và LN giữ lại đầu năm 2024) bị phóng đại 50 triệu đồng ⇒ Phải điều chỉnh GIẢM 50 triệu đồng vào số dư đầu kỳ."
+      },
+      {
+        id: 11,
+        section: "Chương 4 · Kết cấu Báo cáo thu nhập IFRS (Vị trí Other Income/Expense)",
+        question: "Số liệu năm 2024 của Công ty Hải Đăng (triệu đồng): Doanh thu gộp 1.250; Hàng bán trả lại 50; Chiết khấu bán hàng 20; Giá vốn 720; CP bán hàng 160; CP quản lý 110; Lãi thanh lý TSCĐ 35; Lỗ chứng khoán kinh doanh 15; CP lãi vay 25; Thuế TNDN 20%. \"Thu nhập từ HĐKD\" và \"Thu nhập thuần\" lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "190 triệu đồng và 148 triệu đồng." },
+          { key: "B", text: "190 triệu đồng và 164 triệu đồng." },
+          { key: "C", text: "210 triệu đồng và 164 triệu đồng." },
+          { key: "D", text: "210 triệu đồng và 148 triệu đồng." }
+        ],
+        correct: "D",
+        explanation: "• Doanh thu thuần = 1.250 − 50 − 20 = 1.180; Lợi nhuận gộp = 1.180 − 720 = 460.\n• Theo IFRS, Thu nhập/CP khác (+35 − 15 = +20) nằm TRÊN Thu nhập từ HĐKD ⇒ Income from Operations = 460 − 160 − 110 + 20 = 210 triệu đồng.\n• LN trước thuế = 210 − 25 (lãi vay) = 185 ⇒ Thu nhập thuần = 185 × 80% = 148 triệu đồng."
+      },
+      {
+        id: 12,
+        section: "Chương 4 · Hoạt động không tiếp tục & Lá chắn thuế",
+        question: "Năm 2024, Tập đoàn Vạn Phát có LN trước thuế từ HĐ tiếp tục là 600.000 USD. Bộ phận ngừng hoạt động (đủ điều kiện Hoạt động không tiếp tục) lỗ vận hành trước thuế 80.000 USD nhưng thanh lý tài sản lãi trước thuế 40.000 USD. Thuế suất 25%. Chỉ tiêu \"Hoạt động không tiếp tục\" (sau thuế) và \"Thu nhập thuần\" lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "Lỗ 40.000 USD và 410.000 USD." },
+          { key: "B", text: "Lỗ 30.000 USD và 420.000 USD." },
+          { key: "C", text: "Lỗ 60.000 USD và 390.000 USD." },
+          { key: "D", text: "Lỗ 30.000 USD và 450.000 USD." }
+        ],
+        correct: "B",
+        explanation: "• HĐ tiếp tục sau thuế = 600.000 × 75% = 450.000 USD.\n• HĐ không tiếp tục trước thuế = −80.000 + 40.000 = −40.000 USD ⇒ Sau thuế = −40.000 × 75% = −30.000 USD.\n• Thu nhập thuần = 450.000 − 30.000 = 420.000 USD."
+      },
+      {
+        id: 13,
+        section: "Chương 4 · EPS có phát hành mới và mua lại cổ phiếu quỹ",
+        question: "Công ty Kiên Cường có 120.000 CP thường đầu năm 2024; ngày 01/05 phát hành thêm 60.000 CP; ngày 01/09 mua lại 30.000 CP quỹ. Thu nhập thuần 525.000 USD; cổ tức CP ưu đãi 75.000 USD; cổ tức CP thường 60.000 USD. EPS năm 2024 là:",
+        table: null,
+        options: [
+          { key: "A", text: "2,50 USD/cổ phiếu." },
+          { key: "B", text: "2,60 USD/cổ phiếu." },
+          { key: "C", text: "3,00 USD/cổ phiếu." },
+          { key: "D", text: "3,50 USD/cổ phiếu." }
+        ],
+        correct: "C",
+        explanation: "• CP bình quân = 120.000×(4/12) + 180.000×(4/12) + 150.000×(4/12) = 150.000 CP.\n• Tử số = 525.000 − 75.000 = 450.000 USD ⇒ EPS = 450.000 / 150.000 = 3,00 USD/cổ phiếu."
+      },
+      {
+        id: 14,
+        section: "Chương 4 · Báo cáo thay đổi Vốn chủ sở hữu",
+        question: "Đầu năm 2024, Gill SpA có Vốn cổ phần 300.000 EUR, LN giữ lại 150.000 EUR, AOCI 40.000 EUR. Trong năm: Thu nhập thuần 120.000 EUR; cổ tức tiền mặt 30.000 EUR; cổ tức cổ phiếu 25.000 EUR; lãi OCI (sau thuế) 15.000 EUR. LN giữ lại cuối kỳ và Tổng VCSH cuối kỳ lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "215.000 EUR và 570.000 EUR." },
+          { key: "B", text: "240.000 EUR và 595.000 EUR." },
+          { key: "C", text: "215.000 EUR và 595.000 EUR." },
+          { key: "D", text: "215.000 EUR và 580.000 EUR." }
+        ],
+        correct: "C",
+        explanation: "• LN giữ lại cuối kỳ = 150.000 + 120.000 − 30.000 − 25.000 = 215.000 EUR.\n• Cổ tức cổ phiếu (+25.000 vào Vốn cổ phần) không đổi Tổng VCSH ⇒ Tổng VCSH cuối kỳ = (300.000 + 25.000) + 215.000 + (40.000 + 15.000) = 595.000 EUR."
+      },
+      {
+        id: 15,
+        section: "Chương 5 · Phân loại Nợ ngắn hạn theo IAS 1",
+        question: "Khoản vay đáo hạn ngày 31/03/2025 được doanh nghiệp ký gia hạn thêm 3 năm vào ngày 15/01/2025 (trước ngày phát hành BCTC 2024). Trên BCTC ngày 31/12/2024, khoản vay này là:",
+        table: null,
+        options: [
+          { key: "A", text: "Nợ dài hạn vì đã chắc chắn gia hạn trước khi phát hành BCTC." },
+          { key: "B", text: "Nợ ngắn hạn vì tại 31/12/2024 chưa có quyền hoãn trả ít nhất 12 tháng." },
+          { key: "C", text: "Nợ dài hạn nếu phân bổ đều lãi vay cho giai đoạn 2025–2028." },
+          { key: "D", text: "Bù trừ với tiền gửi có kỳ hạn tại cùng ngân hàng cho vay." }
+        ],
+        correct: "B",
+        explanation: "Theo IAS 1, tại ngày kết thúc kỳ báo cáo (31/12/2024) doanh nghiệp chưa có quyền hoãn thanh toán ít nhất 12 tháng; việc ký gia hạn ngày 15/01/2025 diễn ra sau ngày lập báo cáo nên khoản vay vẫn là Nợ ngắn hạn."
+      },
+      {
+        id: 16,
+        section: "Chương 5 · Nguyên tắc cấm bù trừ (Offsetting)",
+        question: "Trường hợp nào sau đây ĐƯỢC PHÉP thực hiện và không vi phạm nguyên tắc cấm bù trừ của IAS 1?",
+        table: null,
+        options: [
+          { key: "A", text: "Bù trừ Phải thu khách hàng và Phải trả người bán của cùng một đối tác khi chưa có thỏa thuận." },
+          { key: "B", text: "Bù trừ Tiền gửi quỹ thanh toán trái phiếu với Trái phiếu phải trả." },
+          { key: "C", text: "Trình bày Hàng tồn kho theo số thuần sau khi trừ Dự phòng giảm giá HTK." },
+          { key: "D", text: "Trừ trực tiếp số dư Cổ phiếu quỹ vào tổng Nợ phải trả." }
+        ],
+        correct: "C",
+        explanation: "Trình bày tài sản theo giá trị thuần sau khi trừ tài khoản điều chỉnh giảm (Dự phòng giảm giá HTK, Dự phòng nợ khó đòi) là đo lường tài sản hợp lệ, không phải bù trừ."
+      },
+      {
+        id: 17,
+        section: "Chương 5 · Xác định tổng Tài sản dài hạn",
+        question: "Ngày 31/12/2024, Công ty Thành Công có (tỷ đồng): Bằng sáng chế 4,0; Tiền gửi quỹ đặc biệt mở rộng nhà máy năm 2027 là 2,0; Thương phiếu đầu tư kỳ hạn gốc 6 tháng (đáo hạn 31/03/2025) là 1,5; Chi phí thuê văn phòng trả trước cho giai đoạn từ năm 2026 trở đi là 0,8. Tổng Tài sản dài hạn là:",
+        table: null,
+        options: [
+          { key: "A", text: "6,8 tỷ đồng." },
+          { key: "B", text: "6,0 tỷ đồng." },
+          { key: "C", text: "4,8 tỷ đồng." },
+          { key: "D", text: "8,3 tỷ đồng." }
+        ],
+        correct: "A",
+        explanation: "Tài sản dài hạn = Bằng sáng chế (4,0) + Quỹ mở rộng nhà máy 2027 (2,0) + Trả trước dài hạn từ 2026 (0,8) = 6,8 tỷ đồng. Thương phiếu đáo hạn 31/03/2025 (1,5) là Tài sản ngắn hạn."
+      },
+      {
+        id: 18,
+        section: "Chương 5 · BCLCTT Gián tiếp (Phân bổ TS vô hình & Lãi bán TSCĐ)",
+        question: "Số liệu 2024 của Công ty Bảo Minh (triệu đồng): Thu nhập thuần 400; Khấu hao TSCĐ hữu hình 70; Phân bổ TS vô hình 20; Lãi bán thiết bị 15; Phải thu khách hàng giảm 25; Hàng tồn kho tăng 40; Phải trả người bán tăng 10. Lưu chuyển tiền thuần từ HĐKD là:",
+        table: null,
+        options: [
+          { key: "A", text: "430 triệu đồng." },
+          { key: "B", text: "470 triệu đồng." },
+          { key: "C", text: "480 triệu đồng." },
+          { key: "D", text: "500 triệu đồng." }
+        ],
+        correct: "B",
+        explanation: "Tiền thuần từ HĐKD = 400 + 70 + 20 − 15 + 25 − 40 + 10 = 470 triệu đồng."
+      },
+      {
+        id: 19,
+        section: "Chương 5 · Lưu chuyển tiền thuần HĐĐT và HĐTC",
+        question: "Năm 2024, Công ty Đông Á phát sinh (tỷ đồng): Chi mua thiết bị sản xuất 12; Thu bán đất cũ 8; Vay ngân hàng thu tiền 15; Trả cổ tức bằng tiền mặt (theo quy ước giáo trình IFRS) 3; Chuyển đổi trái phiếu thành cổ phiếu 10. Lưu chuyển tiền thuần từ Hoạt động đầu tư và Hoạt động tài chính lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "−4 tỷ và +22 tỷ." },
+          { key: "B", text: "−4 tỷ và +15 tỷ." },
+          { key: "C", text: "+8 tỷ và +12 tỷ." },
+          { key: "D", text: "−4 tỷ và +12 tỷ." }
+        ],
+        correct: "D",
+        explanation: "• HĐĐT = −12 (mua thiết bị) + 8 (bán đất) = −4 tỷ đồng.\n• HĐTC = +15 (vay ngân hàng) − 3 (trả cổ tức theo quy ước giáo trình) = +12 tỷ đồng.\n• Chuyển đổi trái phiếu thành cổ phiếu (10 tỷ) là giao dịch phi tiền tệ, không đưa lên BCLCTT."
+      },
+      {
+        id: 20,
+        section: "Chương 5 · Tỷ số bảo đảm nợ ngắn hạn bằng tiền",
+        question: "Công ty Delta có Tiền thuần từ HĐKD năm 2024 là 180 tỷ đồng; Nợ ngắn hạn đầu năm và cuối năm lần lượt là 140 tỷ và 160 tỷ đồng; Tổng nợ bình quân là 450 tỷ đồng. Tỷ số bảo đảm nợ ngắn hạn bằng tiền (Current Cash Debt Coverage) là:",
+        table: null,
+        options: [
+          { key: "A", text: "1,13 lần." },
+          { key: "B", text: "0,40 lần." },
+          { key: "C", text: "1,29 lần." },
+          { key: "D", text: "1,20 lần." }
+        ],
+        correct: "D",
+        explanation: "• Nợ ngắn hạn bình quân = (140 + 160) / 2 = 150 tỷ đồng.\n• Current Cash Debt Coverage = 180 / 150 = 1,20 lần (Bẫy: 0,40 là Cash Debt Coverage; 1,13 chia cuối kỳ; 1,29 chia đầu kỳ)."
+      },
+      {
+        id: 21,
+        section: "Chương 7 · IFRS 15 Bước 1 — Giao hàng thực tế khi hợp đồng có quyền hủy ngang",
+        question: "Hợp đồng cho phép hai bên tự hủy không bồi thường trước khi giao hàng; nhưng đến ngày 31/07, người bán ĐÃ giao hàng và chuyển quyền kiểm soát (thu tiền ngày 31/08). Doanh thu được ghi nhận khi nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Tại ngày ký hợp đồng ban đầu." },
+          { key: "B", text: "Tại ngày 31/07 khi hoàn tất giao hàng." },
+          { key: "C", text: "Tại ngày 31/08 khi thu đủ tiền." },
+          { key: "D", text: "Không được ghi nhận doanh thu vì từng có quyền hủy ngang." }
+        ],
+        correct: "B",
+        explanation: "Tình huống Margo (slide 13 Ch.7): Không ghi nhận tại ngày ký khi còn quyền hủy ngang, nhưng vào 31/07 khi đã thực tế giao hàng và chuyển quyền kiểm soát thì quyền đòi tiền phát sinh và ghi nhận doanh thu."
+      },
+      {
+        id: 22,
+        section: "Chương 7 · IFRS 15 Bước 2 — Tách nghĩa vụ thực hiện",
+        question: "Hãng xe bán ô tô kèm 6 tháng dịch vụ hỗ trợ hành trình (có bán riêng lẻ trên thị trường) và quyền chọn gia hạn sau 6 tháng theo giá niêm yết thông thường. Có mấy nghĩa vụ thực hiện trong hợp đồng?",
+        table: null,
+        options: [
+          { key: "A", text: "1 nghĩa vụ thực hiện." },
+          { key: "B", text: "3 nghĩa vụ thực hiện." },
+          { key: "C", text: "2 nghĩa vụ thực hiện." },
+          { key: "D", text: "1 nghĩa vụ gộp thực hiện trong 6 tháng." }
+        ],
+        correct: "C",
+        explanation: "Tình huống Tata Motors (slide 15 Ch.7): Ô tô và 6 tháng hỗ trợ hành trình là 2 nghĩa vụ thực hiện riêng biệt; quyền chọn gia hạn theo giá thông thường không phải ưu đãi trọng yếu."
+      },
+      {
+        id: 23,
+        section: "Chương 7 · IFRS 15 Bước 5 — Giữ quyền sở hữu pháp lý bảo đảm thanh toán",
+        question: "Bên bán đã bàn giao máy cho bên mua sử dụng, chỉ tạm giữ giấy tờ sở hữu pháp lý nhằm bảo đảm bên mua trả nốt tiền. Theo IFRS 15, việc ghi nhận doanh thu xử lý ra sao?",
+        table: null,
+        options: [
+          { key: "A", text: "Hoãn ghi nhận cho đến khi sang tên xong giấy tờ." },
+          { key: "B", text: "Chỉ ghi nhận doanh thu tương ứng phần tiền đã thu." },
+          { key: "C", text: "Hạch toán như hợp đồng cho thuê hoạt động." },
+          { key: "D", text: "Vẫn ghi nhận doanh thu vì quyền kiểm soát thực tế đã chuyển giao." }
+        ],
+        correct: "D",
+        explanation: "Khi quyền sử dụng, hưởng lợi và rủi ro đã sang bên mua, việc bên bán giữ giấy tờ pháp lý chỉ để bảo đảm thanh toán không ngăn cản việc ghi nhận doanh thu."
+      },
+      {
+        id: 24,
+        section: "Chương 7 · IFRS 15 Bước 4 & 5 — Phân bổ và Ghi nhận theo kỳ",
+        question: "Ngày 01/11/2024, Handler bán gói 2.000.000 USD gồm: thiết bị (giá độc lập 2.000.000 USD), lắp đặt (20.000 USD) và đào tạo 12 tháng (50.000 USD, từ 01/11/2024). Thiết bị và lắp đặt xong ngay 01/11/2024. Tổng doanh thu Handler ghi nhận năm 2024 là (làm tròn):",
+        table: null,
+        options: [
+          { key: "A", text: "1.932.367 USD." },
+          { key: "B", text: "1.951.691 USD." },
+          { key: "C", text: "1.959.742 USD." },
+          { key: "D", text: "2.000.000 USD." }
+        ],
+        correct: "C",
+        explanation: "Tổng giá độc lập = 2.070.000 USD.\n• Thiết bị + Lắp đặt = 2.000.000 × (2.020.000 / 2.070.000) = 1.951.690,82 USD.\n• Đào tạo (2/12 tháng năm 2024) = 2.000.000 × (50.000 / 2.070.000) × (2/12) = 8.051,53 USD.\n⇒ Tổng doanh thu 2024 = 1.959.742 USD."
+      },
+      {
+        id: 25,
+        section: "Chương 7 · IFRS 15 Bước 5 — Thay đổi ước tính chi phí hợp đồng",
+        question: "Hợp đồng xây dựng trị giá 12 tỷ đồng (cost-to-cost). Năm 1 phát sinh 3,0 tỷ và ước tính cần thêm 7,0 tỷ để xong. Sang năm 2, phát sinh thêm 5,8 tỷ và tổng chi phí ước tính mới toàn dự án tăng lên 11,0 tỷ. Doanh thu ghi nhận RIÊNG năm 2 là:",
+        table: null,
+        options: [
+          { key: "A", text: "5,40 tỷ đồng." },
+          { key: "B", text: "6,33 tỷ đồng." },
+          { key: "C", text: "9,60 tỷ đồng." },
+          { key: "D", text: "6,00 tỷ đồng." }
+        ],
+        correct: "D",
+        explanation: "• Năm 1: 3,0 / 10,0 = 30% ⇒ DT Năm 1 = 3,6 tỷ.\n• Lũy kế hết Năm 2: (3,0 + 5,8) / 11,0 = 8,8 / 11,0 = 80% ⇒ DT lũy kế = 80% × 12 = 9,6 tỷ.\n⇒ DT riêng Năm 2 = 9,6 − 3,6 = 6,00 tỷ đồng."
+      },
+      {
+        id: 26,
+        section: "Chương 7 · IFRS 15 Bước 3 — Khoản thanh toán biến đổi (Giá trị kỳ vọng)",
+        question: "Nhà thầu ký hợp đồng xây dựng giá cố định 10 tỷ đồng, thưởng thêm 2 tỷ đồng nếu xong đúng hạn. Nhà thầu ước tính xác suất xong đúng hạn là 60% và trễ hạn là 40%. Theo phương pháp Giá trị kỳ vọng (Expected Value), Giá giao dịch của hợp đồng là:",
+        table: null,
+        options: [
+          { key: "A", text: "10,0 tỷ đồng." },
+          { key: "B", text: "10,8 tỷ đồng." },
+          { key: "C", text: "11,2 tỷ đồng." },
+          { key: "D", text: "12,0 tỷ đồng." }
+        ],
+        correct: "C",
+        explanation: "Theo phương pháp Giá trị kỳ vọng: Giá giao dịch = 60% × (10 + 2) + 40% × 10 = 7,2 + 4,0 = 11,2 tỷ đồng. (Bẫy: 12,0 tỷ là phương pháp Số tiền có khả năng xảy ra cao nhất - Most Likely Amount)."
+      },
+      {
+        id: 27,
+        section: "Chương 8 · Phân loại Tiền & Khoản mục liên quan",
+        question: "Trong các khoản mục sau, khoản mục nào ĐƯỢC phép báo cáo là \"Tiền\" trên Báo cáo tình hình tài chính?",
+        table: null,
+        options: [
+          { key: "A", text: "Séc khách hàng ghi ngày hiệu lực sang tháng sau." },
+          { key: "B", text: "Quỹ tiền mặt chi tiêu lặt vặt (Petty cash)." },
+          { key: "C", text: "Tem thư tồn quỹ dùng cho văn phòng." },
+          { key: "D", text: "Tiền tạm ứng công tác phí cho nhân viên." }
+        ],
+        correct: "B",
+        explanation: "Petty cash là Tiền. Séc ghi ngày tương lai và tạm ứng nhân viên là Khoản phải thu; Tem thư tồn quỹ là Chi phí trả trước."
+      },
+      {
+        id: 28,
+        section: "Chương 8 · Thu hồi nợ đã xóa sổ (Recovery)",
+        question: "Khi thu hồi được tiền mặt từ một khoản nợ 1.000 GBP đã xóa sổ trước đó (theo phương pháp dự phòng), tác động ròng của sự kiện này là:",
+        table: null,
+        options: [
+          { key: "A", text: "Tiền tăng 1.000, Dự phòng nợ khó đòi tăng 1.000, Lợi nhuận thuần không đổi." },
+          { key: "B", text: "Tiền tăng 1.000, Doanh thu khác tăng 1.000, Phải thu thuần không đổi." },
+          { key: "C", text: "Tiền tăng 1.000, Chi phí nợ khó đòi giảm 1.000, Dự phòng không đổi." },
+          { key: "D", text: "Tiền tăng 1.000, Phải thu gộp tăng 1.000, Dự phòng giảm 1.000." }
+        ],
+        correct: "A",
+        explanation: "Bút toán gộp khi thu hồi nợ đã xóa sổ là Nợ Tiền 1.000 / Có Dự phòng nợ khó đòi 1.000. Tiền tăng, Dự phòng tăng (làm Phải thu thuần giảm) và không ảnh hưởng Báo cáo thu nhập."
+      },
+      {
+        id: 29,
+        section: "Chương 8 · Bảng tính tuổi nợ (Số dư Có trước điều chỉnh)",
+        question: "Ngày 31/12/2024, Phải thu khách hàng của Wilcox là 150.000 USD: Chưa quá hạn 100.000 USD (2% khó đòi); Quá hạn 1–60 ngày 40.000 USD (10%); Quá hạn >60 ngày 10.000 USD (40%). Trước điều chỉnh, TK Dự phòng có SỐ DƯ CÓ 1.800 USD. Chi phí nợ khó đòi năm 2024 và Giá trị thuần phải thu lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "10.000 USD và 140.000 USD." },
+          { key: "B", text: "8.200 USD và 141.800 USD." },
+          { key: "C", text: "8.200 USD và 140.000 USD." },
+          { key: "D", text: "11.800 USD và 138.200 USD." }
+        ],
+        correct: "C",
+        explanation: "• Dự phòng yêu cầu = 100.000×2% + 40.000×10% + 10.000×40% = 10.000 USD.\n• Chi phí nợ khó đòi = 10.000 − 1.800 = 8.200 USD.\n• Giá trị thuần phải thu = 150.000 − 10.000 = 140.000 USD."
+      },
+      {
+        id: 30,
+        section: "Chương 8 · Hàng bán trả lại & Giảm giá (Return Liability)",
+        question: "Ngày 04/01, Max bán chịu lô hàng 5.000 USD và ước tính 400 USD sẽ trả lại (ghi Doanh thu 4.600 USD và Nợ hoàn trả 400 USD). Ngày 16/01, Max đồng ý giảm giá 300 USD do lỗi nhẹ (khách giữ hàng). Hết hạn khiếu nại ngày 31/01, khách trả nốt tiền. Điều chỉnh Doanh thu tại ngày 31/01 và số tiền thực thu từ khách hàng lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "Không điều chỉnh và 4.700 USD." },
+          { key: "B", text: "Tăng 100 USD và 4.600 USD." },
+          { key: "C", text: "Giảm 300 USD và 4.600 USD." },
+          { key: "D", text: "Tăng 100 USD và 4.700 USD." }
+        ],
+        correct: "D",
+        explanation: "• Ngày 16/01 giảm giá 300 USD: Nợ Nợ phải trả hoàn trả 300 / Có Phải thu KH 300 (còn Nợ hoàn trả 100 USD; Phải thu còn 4.700 USD).\n• Ngày 31/01 hết hạn: tất toán phần dư Nợ hoàn trả 100 / Có Doanh thu 100 (tăng Doanh thu 100 USD) và thu tiền Phải thu còn lại 4.700 USD."
+      },
+      {
+        id: 31,
+        section: "Chương 8 · Thương phiếu chịu lãi thấp hơn lãi suất thị trường",
+        question: "Ngày 01/01/2024, Morgan nhận thương phiếu mệnh giá 10.000 EUR, kỳ hạn 3 năm, lãi danh nghĩa 10%/năm (trả cuối năm), lãi suất thị trường 12%/năm nên giá trị hiện tại là 9.520 EUR. Cuối năm 2024, Doanh thu tiền lãi và Giá trị ghi sổ của thương phiếu lần lượt là (làm tròn):",
+        table: null,
+        options: [
+          { key: "A", text: "1.000 EUR và 9.520 EUR." },
+          { key: "B", text: "1.142 EUR và 9.378 EUR." },
+          { key: "C", text: "1.200 EUR và 9.720 EUR." },
+          { key: "D", text: "1.142 EUR và 9.662 EUR." }
+        ],
+        correct: "D",
+        explanation: "• Doanh thu tiền lãi = 9.520 × 12% = 1.142 EUR.\n• Tiền lãi thực thu = 10.000 × 10% = 1.000 EUR ⇒ Phân bổ tăng giá trị ghi sổ = 142 EUR.\n• GTGS cuối năm = 9.520 + 142 = 9.662 EUR."
+      },
+      {
+        id: 32,
+        section: "Chương 9 · Điều chỉnh thiếu hụt kiểm kê (KKTX)",
+        question: "Cuối kỳ theo Kê khai thường xuyên, sổ sách HTK là 4.000 USD nhưng kiểm kê thực tế chỉ còn 3.800 USD. Bút toán điều chỉnh nào đúng?",
+        table: null,
+        options: [
+          { key: "A", text: "Nợ HTK 200 / Có Thừa thiếu HTK 200." },
+          { key: "B", text: "Nợ Thừa thiếu HTK (Chi phí) 200 / Có HTK 200." },
+          { key: "C", text: "Không điều chỉnh vì KKTX lấy theo sổ chi tiết." },
+          { key: "D", text: "Nợ Doanh thu 200 / Có Phải thu khách hàng 200." }
+        ],
+        correct: "B",
+        explanation: "Khi thực tế thấp hơn sổ sách KKTX, kế toán ghi giảm HTK 200 USD qua bút toán: Nợ Thừa thiếu HTK 200 / Có Hàng tồn kho 200."
+      },
+      {
+        id: 33,
+        section: "Chương 9 · Ảnh hưởng tự cân bằng của sai sót HTK qua 2 năm",
+        question: "HTK cuối năm 2023 bị ghi thiếu 10.000 HKD (năm 2024 kiểm kê đúng, bỏ qua thuế). Sai sót này ảnh hưởng thế nào đến Thu nhập thuần năm 2023, năm 2024 và tổng cả 2 năm?",
+        table: null,
+        options: [
+          { key: "A", text: "Năm 2023 ghi thiếu 10.000; Năm 2024 phóng đại 10.000; Tổng 2 năm không đổi." },
+          { key: "B", text: "Năm 2023 phóng đại 10.000; Năm 2024 ghi thiếu 10.000; Tổng 2 năm không đổi." },
+          { key: "C", text: "Năm 2023 ghi thiếu 10.000; Năm 2024 đúng; Tổng 2 năm ghi thiếu 10.000." },
+          { key: "D", text: "Cả năm 2023 và 2024 đều bị ghi thiếu 10.000 HKD." }
+        ],
+        correct: "A",
+        explanation: "HTK cuối 2023 thiếu 10.000 ⇒ GVHB 2023 cao ⇒ LN 2023 thiếu 10.000. Sang 2024, HTK đầu kỳ thiếu 10.000 ⇒ GVHB 2024 thấp ⇒ LN 2024 phóng đại 10.000. Tổng 2 năm tự cân bằng."
+      },
+      {
+        id: 34,
+        section: "Chương 9 · Bán hàng tỷ lệ trả lại cao (HTK ước tính trả lại)",
+        question: "Công ty Xuất bản bán 1.000 cuốn sách giá bán 100.000 đồng/cuốn (giá vốn 60.000 đồng/cuốn), ước tính 25% sách sẽ bị trả lại. Khi giao 1.000 cuốn, Doanh thu thuần và Tài sản \"HTK ước tính bị trả lại\" được ghi nhận lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "100.000.000 đồng và 0 đồng." },
+          { key: "B", text: "75.000.000 đồng và 25.000.000 đồng." },
+          { key: "C", text: "75.000.000 đồng và 15.000.000 đồng." },
+          { key: "D", text: "75.000.000 đồng và 45.000.000 đồng." }
+        ],
+        correct: "C",
+        explanation: "• Doanh thu = 75% × (1.000 × 100.000) = 75.000.000 đồng.\n• Tài sản HTK ước tính bị trả lại (theo giá vốn) = 25% × (1.000 × 60.000) = 15.000.000 đồng."
+      },
+      {
+        id: 35,
+        section: "Chương 9 · Giá gốc HTK theo Phương pháp thuần (Net Method)",
+        question: "Gia Huy mua lô hàng giá niêm yết 50.000 USD, chiết khấu thương mại 10%, điều kiện 2/10, n/30. Chi phí vận chuyển về kho 2.000 USD; chi phí lưu kho bảo quản sau nhập 1.000 USD. Áp dụng Phương pháp thuần và thanh toán vào ngày thứ 20, Giá gốc lô hàng là:",
+        table: null,
+        options: [
+          { key: "A", text: "46.100 USD." },
+          { key: "B", text: "47.000 USD." },
+          { key: "C", text: "47.100 USD." },
+          { key: "D", text: "48.000 USD." }
+        ],
+        correct: "A",
+        explanation: "• Giá sau CK thương mại = 45.000 USD ⇒ Theo PP thuần đã trừ 2% CK thanh toán = 45.000 × 98% = 44.100 USD.\n• Cộng vận chuyển về kho (+2.000) = 46.100 USD. Chiết khấu bị mất do trả trễ (900 USD) và phí lưu kho sau nhập (1.000 USD) không tính vào giá gốc."
+      },
+      {
+        id: 36,
+        section: "Chương 9 · Bình quân liên hoàn (KKTX)",
+        question: "Công ty Alpha áp dụng Bình quân liên hoàn (KKTX): 01/04 tồn 100 đv @ 10 USD; 05/04 nhập 200 đv @ 13 USD; 10/04 xuất bán 250 đv; 20/04 nhập 200 đv @ 15 USD; 25/04 xuất bán 100 đv. Tổng Giá vốn hàng bán tháng 4 là:",
+        table: null,
+        options: [
+          { key: "A", text: "4.350 USD." },
+          { key: "B", text: "4.440 USD." },
+          { key: "C", text: "4.500 USD." },
+          { key: "D", text: "4.620 USD." }
+        ],
+        correct: "B",
+        explanation: "• Ngày 05/04: BQ = (1.000 + 2.600) / 300 = 12,00 USD ⇒ 10/04 xuất 250 đv × 12 = 3.000 USD (tồn 50 đv @ 12 = 600 USD).\n• Ngày 20/04: BQ mới = (600 + 3.000) / 250 = 14,40 USD ⇒ 25/04 xuất 100 đv × 14,40 = 1.440 USD.\n⇒ Tổng GVHB = 3.000 + 1.440 = 4.440 USD."
+      },
+      {
+        id: 37,
+        section: "Chương 10 · Phương pháp Giá vốn vs Phương pháp Lỗ (LCNRV)",
+        question: "Khi ghi giảm giá trị hàng tồn kho xuống NRV, so với Phương pháp Lỗ, Phương pháp Giá vốn hàng bán ảnh hưởng thế nào đến BCTC?",
+        table: null,
+        options: [
+          { key: "A", text: "Lợi nhuận gộp thấp hơn, nhưng Thu nhập thuần vẫn bằng nhau." },
+          { key: "B", text: "Lợi nhuận gộp cao hơn và Thu nhập thuần cao hơn." },
+          { key: "C", text: "Lợi nhuận gộp bằng nhau, chỉ khác nhau ở Chi phí quản lý." },
+          { key: "D", text: "Không được phép sử dụng tài khoản Dự phòng giảm giá HTK." }
+        ],
+        correct: "A",
+        explanation: "PP Giá vốn cộng khoản giảm giá vào GVHB nên Lợi nhuận gộp thấp hơn PP Lỗ, nhưng khoản Lỗ ở PP Lỗ cũng trừ vào lợi nhuận trước thuế nên Thu nhập thuần hai phương pháp bằng nhau."
+      },
+      {
+        id: 38,
+        section: "Chương 10 · Yêu cầu công bố thông tin HTK",
+        question: "Thông tin nào sau đây KHÔNG bắt buộc phải thuyết minh về Hàng tồn kho trên BCTC theo chuẩn mực kế toán?",
+        table: null,
+        options: [
+          { key: "A", text: "Phân loại chi tiết: nguyên vật liệu, sản phẩm dở dang, thành phẩm." },
+          { key: "B", text: "Giá trị hàng tồn kho đang cầm cố bảo đảm nợ phải trả." },
+          { key: "C", text: "Phương pháp tính giá gốc hàng tồn kho đã sử dụng." },
+          { key: "D", text: "Giá bán niêm yết dự kiến cho từng mặt hàng trong năm tới." }
+        ],
+        correct: "D",
+        explanation: "IFRS bắt buộc công bố phân loại HTK, giá trị HTK cầm cố và phương pháp tính giá; không yêu cầu công bố giá bán dự kiến năm tới của từng mặt hàng."
+      },
+      {
+        id: 39,
+        section: "Chương 10 · LCNRV theo Từng mặt hàng vs Nhóm hàng chính",
+        question: "Công ty Jinn-Feng có 2 nhóm HTK (nghìn JPY): Đông lạnh gồm Rau bina (Gốc 80; NRV 120) và Đậu cắt (Gốc 50; NRV 40); Đóng hộp gồm Đậu Hà Lan (Gốc 90; NRV 72) và Hỗn hợp rau (Gốc 95; NRV 92). Giá trị HTK theo LCNRV tính theo \"Từng mặt hàng\" và \"Từng nhóm chính\" lần lượt là:",
+        table: null,
+        options: [
+          { key: "A", text: "284 nghìn JPY và 294 nghìn JPY." },
+          { key: "B", text: "284 nghìn JPY và 315 nghìn JPY." },
+          { key: "C", text: "294 nghìn JPY và 315 nghìn JPY." },
+          { key: "D", text: "284 nghìn JPY và 304 nghìn JPY." }
+        ],
+        correct: "A",
+        explanation: "• Từng mặt hàng = 80 + 40 + 72 + 92 = 284 nghìn JPY.\n• Từng nhóm: Đông lạnh min(130, 160) = 130; Đóng hộp min(185, 164) = 164 ⇒ Tổng = 294 nghìn JPY."
+      },
+      {
+        id: 40,
+        section: "Chương 10 · PP Lợi nhuận gộp — Ước tính tổn thất hỏa hoạn",
+        question: "Kho hàng của Phương Nam bị cháy ngày 15/06, chỉ cứu được lô hàng nguyên vẹn có giá bán 25.000 USD. Số liệu đến 15/06 (USD): HTK đầu kỳ 80.000; Mua gộp 310.000; Hàng mua trả lại 15.000; Vận chuyển hàng mua 10.000; Doanh thu 420.000; Hàng bán trả lại 30.000. Tỷ suất LNG là 25% TRÊN GIÁ VỐN. Tổn thất HTK theo giá gốc là:",
+        table: null,
+        options: [
+          { key: "A", text: "48.000 USD." },
+          { key: "B", text: "53.000 USD." },
+          { key: "C", text: "72.500 USD." },
+          { key: "D", text: "73.000 USD." }
+        ],
+        correct: "B",
+        explanation: "• Sẵn sàng bán = 80.000 + 310.000 − 15.000 + 10.000 = 385.000 USD; DT thuần = 390.000 USD.\n• LNG 25% giá vốn = 20% doanh thu ⇒ GVHB = 80% × 390.000 = 312.000 USD ⇒ HTK trước cháy = 73.000 USD.\n• Quy đổi hàng cứu được về giá gốc = 80% × 25.000 = 20.000 USD ⇒ Tổn thất = 73.000 − 20.000 = 53.000 USD."
+      }
+    ];
+
+    // =========================================================================
+    // DANH SÁCH CÁC BỘ ĐỀ CÓ SẴN
     // =========================================================================
     const PRESET_EXAMS = [
       {
-        id: "full-40",
-        title: "Đề ôn tập trắc nghiệm - Kế toán tài chính căn bản (40 câu)",
-        subtitle: "40 câu có nội dung - 40 câu có đáp án giải tham khảo",
+        id: "ifrs-40",
+        title: "Đề thi trắc nghiệm Kế toán tài chính quốc tế - Mã đề 01 (40 câu - IFRS)",
+        subtitle: "Phạm vi: Chương 1, 2, 4, 5, 7, 8, 9, 10 - 40 câu có đáp án & giải thích chi tiết",
         defaultDuration: 60,
-        questionIds: QUESTION_BANK.map(q => q.id),
+        bank: QUESTION_BANK,
+        isRandom: false,
+        isPrimary: false
+      },
+      {
+        id: "ifrs-40-de02",
+        title: "Đề thi trắc nghiệm Kế toán tài chính quốc tế - Mã đề 02 (40 câu - IFRS)",
+        subtitle: "Phạm vi: Chương 1, 2, 4, 5, 7, 8, 9, 10 - 40 câu có đáp án & giải thích chi tiết",
+        defaultDuration: 60,
+        bank: QUESTION_BANK_DE02,
         isRandom: false,
         isPrimary: true
       }
@@ -1131,8 +1522,8 @@
     const state = {
       screen: "dashboard", // dashboard | setup | attempt | summary | review | history | custom
       setup: {
-        presetId: "full-40",
-        title: "Đề ôn tập trắc nghiệm - Kế toán tài chính căn bản (40 câu)",
+        presetId: "ifrs-40",
+        title: "Đề thi trắc nghiệm Kế toán tài chính quốc tế (40 câu - IFRS)",
         mode: "exam", // exam | practice
         durationMinutes: 60,
         questionCount: 40,
@@ -1218,7 +1609,7 @@
       }
       state.screen = screen;
       if (screen === "course") {
-        openExamSetup("full-40");
+        openExamSetup("ifrs-40");
         return;
       }
       render();
@@ -1230,7 +1621,7 @@
       let sourceQuestions = [];
 
       if (preset) {
-        sourceQuestions = QUESTION_BANK.filter(q => preset.questionIds.includes(q.id));
+        sourceQuestions = [...preset.bank];
         state.setup = {
           presetId: preset.id,
           title: preset.title,
@@ -1567,7 +1958,7 @@
             <div class="mb-7">
               <div class="section-banner">Kế toán tài chính căn bản</div>
               <p class="text-[12.5px] text-gray-600 mb-2">
-                Cấu trúc đề ôn tập chuẩn: 40 câu, 60 phút. Đầy đủ câu hỏi lý thuyết và bảng số liệu tính toán kèm lời giải chi tiết.
+                Cấu trúc đề thi chuẩn: 40 câu, 60 phút. Phạm vi Chương 1, 2, 4, 5, 7, 8, 9, 10 (Intermediate Accounting - IFRS) kèm lời giải chi tiết.
               </p>
               <div class="border-t border-gray-200">
                 ${presetRows}
@@ -1655,7 +2046,7 @@
                 </li>
                 <li>
                   <div class="text-[#f26722] font-medium">Học phần</div>
-                  <div onclick="openExamSetup('full-40')" class="pl-3 mt-1 text-gray-800 hover:text-[#005566] cursor-pointer">
+                  <div onclick="openExamSetup('ifrs-40')" class="pl-3 mt-1 text-gray-800 hover:text-[#005566] cursor-pointer">
                     ↳ Kế toán tài chính căn bản
                   </div>
                 </li>
@@ -2327,7 +2718,7 @@
             </div>
 
             <div class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
-              <button type="button" onclick="openExamSetup('full-40')" class="btn-ueh-teal text-[13.5px]">
+              <button type="button" onclick="openExamSetup('${state.setup.presetId}')" class="btn-ueh-teal text-[13.5px]">
                 Làm lại đề này
               </button>
               <button type="button" onclick="navigateTo('dashboard')" class="btn-ueh-light text-[13.5px]">
