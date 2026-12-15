@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThiThử | Hệ thống luyện thi trực tuyến - Kế toán tài chính căn bản</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --ueh-teal: #005566;
+      --ueh-teal-dark: #004250;
+      --ueh-orange: #f26722;
+      --ueh-orange-hover: #d95614;
+      --bg-gray: #f2f2f2;
+      --border-gray: #dee2e6;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f4f5f7;
+      color: #212529;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Thanh viền cam trên cùng */
+    .top-orange-bar {
+      height: 4px;
+      background-color: var(--ueh-orange);
+      width: 100%;
+    }
+
+    /* Navbar UEH LMSE */
+    .ueh-navbar {
+      background-color: var(--ueh-teal);
+    }
+
+    .ueh-nav-item {
+      padding: 12px 18px;
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .ueh-nav-item:hover {
+      background-color: var(--ueh-teal-dark);
+    }
+
+    .ueh-nav-item.active {
+      background-color: var(--ueh-orange);
+      font-weight: 600;
+    }
+
+    /* Section Header kiểu Moodle LMSE */
+    .section-banner {
+      background-color: #efefef;
+      border-left: 4px solid var(--ueh-orange);
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 12px;
+    }
+
+    /* Title underline cam */
+    .page-title-underline {
+      display: inline-block;
+      padding-bottom: 6px;
+      border-bottom: 3px solid var(--ueh-orange);
+    }
+
+    /* Quiz Navigation Grid Button (giống Moodle/LMSE) */
+    .qn-btn {
+      width: 34px;
+      height: 42px;
+      border: 1px solid #adb5bd;
+      border-radius: 3px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      font-size: 12px;
+      font-weight: 600;
+      color: #212529;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .qn-btn:hover {
+      box-shadow: 0 0 0 2px rgba(0, 85, 102, 0.25);
+    }
+
+    .qn-btn.current {
+      border: 2px solid var(--ueh-orange);
+    }
+
+    .qn-btn-top {
+      width: 100%;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .qn-btn-bottom {
+      width: 100%;
+      height: 16px;
+      background-color: #ffffff;
+      border-top: 1px solid #dee2e6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: #fff;
+    }
+
+    /* Đã trả lời trong lúc làm bài */
+    .qn-btn.answered .qn-btn-bottom {
+      background-color: #6c757d;
+      border-top-color: #6c757d;
+    }
+
+    /* Đánh dấu cờ (tam giác đỏ góc trên bên phải) */
+    .qn-btn.flagged::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 10px 10px 0;
+      border-color: transparent #dc3545 transparent transparent;
+    }
+
+    /* Chế độ xem lại (Review) */
+    .qn-btn.review-correct .qn-btn-bottom {
+      background-color: #2e7d32;
+      border-top-color: #2e7d32;
+    }
+
+    .qn-btn.review-wrong .qn-btn-bottom {
+      background-color: #c62828;
+      border-top-color: #c62828;
+    }
+
+    /* Bảng số liệu trong câu hỏi */
+    .data-table {
+      width: 100%;
+      max-width: 680px;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 14px;
+      background-color: #fff;
+    }
+
+    .data-table th {
+      background-color: #f1f5f9;
+      color: #005566;
+      font-weight: 600;
+      text-align: left;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .data-table td {
+      padding: 7px 12px;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Bảng thống kê kết quả kiểu Moodle */
+    .summary-result-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .summary-result-table th {
+      width: 220px;
+      text-align: right;
+      padding: 8px 14px;
+      background-color: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .summary-result-table td {
+      text-align: left;
+      padding: 8px 14px;
+      background-color: #f9fafb;
+      border-bottom: 1px solid #e5e7eb;
+      color: #111827;
+    }
+
+    .summary-result-table tr:nth-child(even) th {
+      background-color: #e9ecef;
+    }
+
+    .summary-result-table tr:nth-child(even) td {
+      background-color: #f1f3f5;
+    }
+
+    /* Nút bấm chuẩn UEH */
+    .btn-ueh-teal {
+      background-color: var(--ueh-teal);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border: 1px solid var(--ueh-teal);
+    }
+
+    .btn-ueh-teal:hover {
+      background-color: var(--ueh-teal-dark);
+    }
+
+    .btn-ueh-orange {
+      background-color: var(--ueh-orange);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border: 1px solid var(--ueh-orange);
+    }
+
+    .btn-ueh-orange:hover {
+      background-color: var(--ueh-orange-hover);
+    }
+
+    .btn-ueh-light {
+      background-color: #e9ecef;
+      color: #212529;
+      padding: 7px 14px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #ced4da;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-ueh-light:hover {
+      background-color: #dde2e6;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh viền cam trên cùng -->
+  <div class="top-orange-bar"></div>
+
+  <!-- Header trắng -->
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-[1280px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo trái -->
+      <div class="flex items-center cursor-pointer" onclick="navigateTo('dashboard')">
+        <div class="text-[28px] font-extrabold tracking-tight leading-none select-none">
+          <span style="color: #005566;">Thi</span><span style="color: #f26722;">Thử</span>
+        </div>
+        <div class="h-8 w-[1.5px] bg-gray-400 mx-3"></div>
+        <div class="text-[13px] font-bold leading-tight" style="color: #005566;">
+          Hệ thống<br />luyện thi trực tuyến
+        </div>
+      </div>
+
+      <!-- Thông tin phải -->
+      <div class="text-right">
+        <div class="text-[13.5px] font-semibold" style="color: #f26722;">Luyện thi độc lập</div>
+        <div class="text-[11.5px] text-gray-500">Mô phỏng trải nghiệm LMSE của UEH</div>
+      </div>
+    </div>
+
+    <!-- Thanh Menu chính -->
+    <nav class="ueh-navbar">
+      <div class="max-w-[1280px] mx-auto px-4 flex flex-wrap items-center justify-between">
+        <div class="flex items-center overflow-x-auto">
+          <div id="nav-dashboard" class="ueh-nav-item active" onclick="navigateTo('dashboard')">Trang chủ</div>
+          <div id="nav-course" class="ueh-nav-item" onclick="navigateTo('course')">Học phần</div>
+          <div id="nav-custom" class="ueh-nav-item" onclick="navigateTo('custom')">Tạo đề cá nhân</div>
+          <div id="nav-history" class="ueh-nav-item" onclick="navigateTo('history')">Lịch sử luyện thi</div>
+        </div>
+        <div class="hidden sm:flex items-center text-white text-[13px] py-2 cursor-pointer opacity-90 hover:opacity-100">
+          <span>Tiếng Việt (vi)</span>
+          <span class="ml-1 text-[10px]">▾</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main id="app-container" class="flex-1 max-w-[1280px] w-full mx-auto px-4 py-4">
+    <!-- Nội dung động được render bằng JavaScript -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 mt-10 py-6 text-center text-[12px] text-gray-600">
+    <div class="max-w-[1280px] mx-auto px-4 space-y-1">
+      <div class="font-bold text-gray-700">Hệ thống Luyện thi Trắc nghiệm Học phần Kế toán Tài chính Căn bản</div>
+      <div>Khoa Kế toán – Trường Kinh doanh – Đại học Kinh tế TP. Hồ Chí Minh (UEH)</div>
+      <div class="text-gray-400">Website luyện thi độc lập mô phỏng giao diện LMSE, phục vụ mục đích ôn tập học phần.</div>
+    </div>
+  </footer>
+
+  <!-- Modal xác nhận nộp bài (giống ảnh 5) -->
+  <div id="submit-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded shadow-xl max-w-[440px] w-full p-6 border border-gray-200 animate-fadeIn">
+      <h3 class="text-[18px] font-bold text-gray-800 mb-3">Nộp bài và kết thúc?</h3>
+      <p id="submit-modal-msg" class="text-[14px] text-gray-600 mb-6 leading-relaxed">
+        Sau khi nộp, bạn không thể thay đổi bài làm.
+      </p>
+      <div class="flex items-center justify-between">
+        <button onclick="closeSubmitModal()" class="btn-ueh-light px-5">Hủy</button>
+        <button onclick="confirmSubmitExam()" class="btn-ueh-teal px-5">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal thông báo tùy chỉnh (thay thế alert) -->
+  <div id="toast-modal" class="fixed bottom-5 right-5 bg-gray-800 text-white px-4 py-3 rounded shadow-lg text-sm hidden z-50 transition-opacity"></div>
+
+  <script>
+    // =========================================================================
+    // NGÂN HÀNG 40 CÂU HỎI KẾ TOÁN TÀI CHÍNH CĂN BẢN (ĐẦY ĐỦ BẢNG SỐ LIỆU & LỜI GIẢI)
+    // =========================================================================
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Vai trò nào sau đây đúng khi nói về tổ chức ban hành chuẩn mực kế toán quốc tế?",
+        table: null,
+        options: [
+          { key: "A", text: "Tổ chức giám sát thị trường chứng khoán trực tiếp ban hành chuẩn mực bắt buộc cho mọi công ty niêm yết." },
+          { key: "B", text: "Hội đồng chuẩn mực ban hành chuẩn mực quốc tế nhưng không trực tiếp cưỡng chế pháp lý tại từng quốc gia." },
+          { key: "C", text: "Ủy ban giải thích gồm 22 thành viên trực tiếp bổ nhiệm hội đồng chuẩn mực." },
+          { key: "D", text: "Báo cáo tài chính mục đích chung ưu tiên số liệu riêng cho cơ quan thuế và quản trị nội bộ." }
+        ],
+        correct: "B",
+        explanation: "Hội đồng Chuẩn mực Kế toán Quốc tế (IASB) chịu trách nhiệm soạn thảo và ban hành các chuẩn mực IFRS, nhưng IASB không có thẩm quyền cưỡng chế pháp lý trực tiếp tại các quốc gia; quyền bắt buộc áp dụng thuộc về cơ quan lập pháp và giám sát thị trường của từng nước."
+      },
+      {
+        id: 2,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khoảng cách kỳ vọng trong báo cáo tài chính là sự chênh lệch giữa:",
+        table: null,
+        options: [
+          { key: "A", text: "Lợi nhuận kế toán và thu nhập tính thuế." },
+          { key: "B", text: "Giá trị ghi sổ tài sản thuần và giá trị vốn hóa thị trường." },
+          { key: "C", text: "Kỳ vọng của công chúng về trách nhiệm kế toán, kiểm toán với phạm vi thực tế nghề nghiệp có thể làm." },
+          { key: "D", text: "Dự báo lợi nhuận của nhà phân tích và kết quả thực tế." }
+        ],
+        correct: "C",
+        explanation: "Khoảng cách kỳ vọng (Expectations Gap) phản ánh sự khác biệt giữa những gì công chúng nghĩ kế toán viên và kiểm toán viên phải chịu trách nhiệm thực hiện so với khả năng và phạm vi thực tế mà nghề nghiệp kế toán – kiểm toán có thể đảm nhận."
+      },
+      {
+        id: 3,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Trình bày trung thực trong đặc điểm chất lượng thông tin kế toán gồm những yếu tố nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Giá trị dự đoán, giá trị xác nhận, tính trọng yếu." },
+          { key: "B", text: "Đầy đủ, trung lập, không có sai sót." },
+          { key: "C", text: "Có thể so sánh, có thể kiểm chứng, kịp thời." },
+          { key: "D", text: "Trung lập, thận trọng, nhất quán." }
+        ],
+        correct: "B",
+        explanation: "Theo Khuôn mẫu lý thuyết (Conceptual Framework), hai đặc điểm chất lượng cơ bản là Tính thích hợp (Relevance) và Trình bày trung thực (Faithful representation). Trình bày trung thực bao gồm 3 thuộc tính: Đầy đủ (Completeness), Trung lập (Neutrality) và Không có sai sót (Free from error)."
+      },
+      {
+        id: 4,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Lợi nhuận thuần năm 2026 của công ty A là 10 tỷ đồng. Trong năm có lãi thanh lý TSCĐ 3,1 tỷ và lỗ bán đầu tư 3,3 tỷ. Kế toán chỉ ghi nhận lỗ thuần 0,2 tỷ trên báo cáo thu nhập vì cho rằng chênh lệch nhỏ. Cách làm này vi phạm nguyên tắc nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Tính trọng yếu và cấm bù trừ vì từng khoản lãi, lỗ đều lớn và ảnh hưởng quyết định người đọc." },
+          { key: "B", text: "Hoạt động liên tục vì có thanh lý tài sản dài hạn." },
+          { key: "C", text: "Giá gốc vì đo lường theo giá bán." },
+          { key: "D", text: "Không vi phạm vì chênh lệch ròng chỉ chiếm 2% lợi nhuận." }
+        ],
+        correct: "A",
+        explanation: "Khoản lãi 3,1 tỷ (31% lợi nhuận) và khoản lỗ 3,3 tỷ (33% lợi nhuận) đều là các khoản mục trọng yếu riêng lẻ. Chuẩn mực kế toán cấm bù trừ các khoản thu nhập và chi phí trọng yếu khi chênh lệch thuần nhỏ che giấu quy mô thực tế của từng giao dịch."
+      },
+      {
+        id: 5,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Mua máy trả ngay 800 triệu, nếu trả chậm 12 tháng tổng thanh toán 860 triệu, chi phí lắp đặt chạy thử 40 triệu. Nguyên giá máy và khoản 60 triệu được ghi nhận thế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Nguyên giá 900 triệu; không có chi phí lãi vay." },
+          { key: "B", text: "Nguyên giá 840 triệu; 60 triệu ghi nhận là chi phí lãi vay phân bổ trong kỳ trả chậm." },
+          { key: "C", text: "Nguyên giá 800 triệu; 100 triệu tính vào chi phí quản lý." },
+          { key: "D", text: "Nguyên giá 860 triệu; 40 triệu ghi vào chi phí bán hàng." }
+        ],
+        correct: "B",
+        explanation: "Theo IAS 16, nguyên giá TSCĐ được đo lường theo giá tương đương tiền tại ngày ghi nhận (800 triệu) cộng chi phí trực tiếp để đưa tài sản vào trạng thái sẵn sàng sử dụng (40 triệu) = 840 triệu đồng. Phần chênh lệch 60 triệu (860 - 800) là chi phí lãi vay phân bổ trong suốt thời gian trả chậm."
+      },
+      {
+        id: 6,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khi trình bày chi phí hoạt động theo chức năng trên báo cáo thu nhập, doanh nghiệp cần làm gì thêm?",
+        table: null,
+        options: [
+          { key: "A", text: "Lập thêm một báo cáo thu nhập đầy đủ khác theo bản chất chi phí." },
+          { key: "B", text: "Thuyết minh thêm về bản chất chi phí như khấu hao, phân bổ tài sản vô hình và chi phí nhân viên." },
+          { key: "C", text: "Tách riêng chi phí bán hàng và quản lý thành định phí và biến phí." },
+          { key: "D", text: "Không cần thuyết minh thêm vì đã phân loại theo chức năng." }
+        ],
+        correct: "B",
+        explanation: "Theo IAS 1, doanh nghiệp phân loại chi phí theo chức năng (giá vốn hàng bán, chi phí bán hàng, chi phí quản lý) bắt buộc phải thuyết minh bổ sung thông tin về bản chất của chi phí, bao gồm chi phí khấu hao, phân bổ và chi phí lợi ích nhân viên."
+      },
+      {
+        id: 7,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khi có hoạt động không tiếp tục, khoản mục này được trình bày trên báo cáo thu nhập như thế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Gộp thuế của cả hoạt động tiếp tục và không tiếp tục vào một dòng trước lợi nhuận từ hoạt động tiếp tục." },
+          { key: "B", text: "Trình bày theo số sau thuế ở một dòng riêng ngay sau lợi nhuận từ hoạt động tiếp tục." },
+          { key: "C", text: "Luôn trình bày trước thuế và ghi nhận thuế ở năm sau." },
+          { key: "D", text: "Lỗ của hoạt động không tiếp tục không được giảm trừ thuế." }
+        ],
+        correct: "B",
+        explanation: "Theo IFRS 5, kết quả của hoạt động không tiếp tục (bao gồm lãi/lỗ hoạt động trong kỳ và lãi/lỗ thanh lý tài sản của bộ phận đó) được trình bày thành một dòng duy nhất theo giá trị sau thuế ngay bên dưới chỉ tiêu Lợi nhuận từ hoạt động tiếp tục."
+      },
+      {
+        id: 8,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Phát biểu nào sau đây SAI về thu nhập toàn diện và vốn chủ sở hữu?",
+        table: null,
+        options: [
+          { key: "A", text: "Thu nhập toàn diện gồm mọi thay đổi vốn chủ sở hữu trong kỳ trừ giao dịch với chủ sở hữu." },
+          { key: "B", text: "Lãi, lỗ chưa thực hiện thuộc thu nhập toàn diện khác được kết chuyển hết vào lợi nhuận giữ lại cuối mỗi năm." },
+          { key: "C", text: "Có thể trình bày theo dạng một báo cáo gộp hoặc hai báo cáo liên tiếp." },
+          { key: "D", text: "Lợi ích cổ đông không kiểm soát trên báo cáo hợp nhất là phần chia lợi nhuận thuần, không phải chi phí." }
+        ],
+        correct: "B",
+        explanation: "Phát biểu B sai vì các khoản mục thuộc Thu nhập toàn diện khác (OCI) được kết chuyển vào chỉ tiêu Lũy kế thu nhập toàn diện khác (AOCI) thuộc phần Vốn chủ sở hữu trên Bảng cân đối kế toán, không kết chuyển toàn bộ vào Lợi nhuận giữ lại hàng năm."
+      },
+      {
+        id: 9,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khoản nợ nào sau đây được xếp vào nợ phải trả ngắn hạn tại ngày 31/12?",
+        table: null,
+        options: [
+          { key: "A", text: "Nợ trả sau 14 tháng nhưng chu kỳ kinh doanh thông thường là 18 tháng." },
+          { key: "B", text: "Nợ mà doanh nghiệp có quyền trì hoãn thanh toán ít nhất 12 tháng sau ngày khóa sổ." },
+          { key: "C", text: "Nợ vay dài hạn bị vi phạm cam kết tại 31/12 khiến chủ nợ có quyền đòi ngay, mãi tới 15/01 năm sau mới gia hạn thêm 24 tháng." },
+          { key: "D", text: "Cả A và C." }
+        ],
+        correct: "D",
+        explanation: "Cả A và C đều là nợ ngắn hạn: (A) Nợ thanh toán trong phạm vi một chu kỳ kinh doanh thông thường (14 tháng < 18 tháng) là nợ ngắn hạn; (C) Vi phạm cam kết vay tại 31/12 làm khoản vay có thể bị đòi bất cứ lúc nào và việc gia hạn sau ngày khóa sổ (15/01) là sự kiện không điều chỉnh."
+      },
+      {
+        id: 10,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Giao dịch nào sau đây KHÔNG nằm trong 3 phần lưu chuyển tiền trên báo cáo lưu chuyển tiền tệ mà đưa ra thuyết minh?",
+        table: null,
+        options: [
+          { key: "A", text: "Chi tiền mặt 500 triệu mua cổ phiếu quỹ." },
+          { key: "B", text: "Phát hành trái phiếu chuyển đổi 5 tỷ để nhận trực tiếp một tòa nhà." },
+          { key: "C", text: "Thu hồi gốc 1 tỷ từ khoản cho vay." },
+          { key: "D", text: "Chi tiền trả cổ tức cổ phiếu phổ thông." }
+        ],
+        correct: "B",
+        explanation: "Phát hành trái phiếu để nhận trực tiếp tài sản cố định là hoạt động đầu tư và tài chính phi tiền tệ trọng yếu. Giao dịch không làm phát sinh luồng tiền vào/ra nên không đưa vào 3 phần dòng tiền mà trình bày ở Thuyết minh BCTC."
+      },
+      {
+        id: 11,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Một hàng hóa hoặc dịch vụ trong hợp đồng là nghĩa vụ thực hiện riêng biệt khi nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Có hợp đồng ký giấy và đã thu trước ít nhất 50% tiền." },
+          { key: "B", text: "Khách hàng tự hưởng lợi từ hàng hóa/dịch vụ đó (hoặc cùng nguồn lực sẵn có) và cam kết này tách biệt được với phần còn lại của hợp đồng." },
+          { key: "C", text: "Có giá bán niêm yết riêng và giao cùng lúc với hàng khác." },
+          { key: "D", text: "Đã giao quyền sở hữu pháp lý và không có bảo hành." }
+        ],
+        correct: "B",
+        explanation: "Theo IFRS 15, hàng hóa/dịch vụ được coi là tách biệt (distinct) khi thỏa mãn đồng thời 2 tiêu chí: (1) Khách hàng có thể tự hưởng lợi ích từ bản thân nó hoặc kết hợp với các nguồn lực sẵn có; và (2) Cam kết chuyển giao tách biệt với các cam kết khác trong bối cảnh hợp đồng."
+      },
+      {
+        id: 12,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Phương pháp số dư còn lại để ước tính giá bán độc lập được dùng khi nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Muốn đẩy doanh thu cao nhất vào năm đầu." },
+          { key: "B", text: "Lấy tổng giá hợp đồng trừ giá bán độc lập quan sát được của các phần khác, áp dụng khi giá bán phần còn lại biến động lớn hoặc chưa từng bán riêng." },
+          { key: "C", text: "Không ước tính được chi phí thực hiện." },
+          { key: "D", text: "Hợp đồng chỉ có một nghĩa vụ kéo dài nhiều năm." }
+        ],
+        correct: "B",
+        explanation: "Phương pháp số dư còn lại (Residual approach) xác định giá bán độc lập bằng cách lấy tổng giá giao dịch trừ đi tổng giá bán độc lập có thể quan sát được của các hàng hóa/dịch vụ khác, dùng khi giá bán của hàng hóa đó biến động rất rộng hoặc chưa từng được bán độc lập."
+      },
+      {
+        id: 13,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Tại 31/12/2026 có: (1) tiền gửi kỳ hạn 2 tháng 500 triệu; (2) tiền gửi kỳ hạn 6 tháng 800 triệu; (3) séc khách hàng ghi ngày 15/01/2027 trị giá 200 triệu; (4) tiền ký quỹ gắn với khoản vay dài hạn 300 triệu. Chỉ tiêu tiền và tương đương tiền là:",
+        table: null,
+        options: [
+          { key: "A", text: "500 triệu đồng." },
+          { key: "B", text: "700 triệu đồng." },
+          { key: "C", text: "800 triệu đồng." },
+          { key: "D", text: "1.000 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "Chỉ khoản tiền gửi kỳ hạn 2 tháng (≤ 3 tháng) trị giá 500 triệu đồng đủ điều kiện là tương đương tiền. Tiền gửi 6 tháng là đầu tư tài chính ngắn hạn; séc ghi ngày 15/01/2027 (séc lùi ngày) là khoản phải thu; tiền ký quỹ gắn với nợ vay dài hạn là tài sản dài hạn khác."
+      },
+      {
+        id: 14,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Về chiết khấu thanh toán và hàng bán trả lại, nhận định nào sau đây ĐÚNG?",
+        table: null,
+        options: [
+          { key: "A", text: "Khách trả đúng hạn chiết khấu thì lợi nhuận thuần giữa phương pháp tổng và phương pháp thuần khác nhau." },
+          { key: "B", text: "Theo phương pháp thuần, khách trả trễ hạn thì phần chiết khấu khách không hưởng ghi nhận là thu nhập khác." },
+          { key: "C", text: "Ước tính hàng bán trả lại ghi giảm thẳng khoản phải thu ngay khi bán." },
+          { key: "D", text: "Chiết khấu thương mại theo dõi trên tài khoản riêng như chiết khấu thanh toán." }
+        ],
+        correct: "B",
+        explanation: "Theo phương pháp thuần (Net method), doanh thu ban đầu ghi nhận theo giá đã trừ chiết khấu thanh toán. Nếu khách hàng thanh toán sau thời hạn chiết khấu, phần tiền thu thêm (chiết khấu khách bị mất) được ghi có vào Thu nhập khác (Sales Discounts Forfeited)."
+      },
+      {
+        id: 15,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Thu hồi lại khoản nợ đã xóa sổ ở kỳ trước (theo phương pháp lập dự phòng) tác động thế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Tăng tổng tài sản và tăng lợi nhuận thuần kỳ này." },
+          { key: "B", text: "Không đổi tổng tài sản thuần và không ảnh hưởng lợi nhuận thuần kỳ này." },
+          { key: "C", text: "Giảm chi phí nợ khó đòi và tăng phải thu." },
+          { key: "D", text: "Tăng doanh thu bán hàng và tiền mặt." }
+        ],
+        correct: "B",
+        explanation: "Khi thu hồi nợ đã xóa sổ, kế toán ghi 2 bút toán: (1) Nợ Phải thu KH / Có Dự phòng nợ khó đòi; (2) Nợ Tiền / Có Phải thu KH. Tiền tăng đúng bằng Dự phòng tăng (làm giảm Phải thu thuần), nên tổng tài sản thuần không đổi và không tác động đến báo cáo kết quả kinh doanh."
+      },
+      {
+        id: 16,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Ngày 31/12/2026 có: lô mua giao tại điểm đi đã giao vận tải ngày 29/12; lô bán giao tại điểm đến xuất kho ngày 30/12, dự kiến tới kho khách ngày 03/01/2027. Hàng tồn kho của công ty gồm:",
+        table: null,
+        options: [
+          { key: "A", text: "Chỉ lô mua." },
+          { key: "B", text: "Chỉ lô bán." },
+          { key: "C", text: "Cả hai lô." },
+          { key: "D", text: "Không tính lô nào vì đang đi đường." }
+        ],
+        correct: "C",
+        explanation: "Lô mua theo điều kiện giao tại điểm đi (FOB Shipping Point) đã chuyển quyền sở hữu sang công ty từ ngày 29/12. Lô bán theo điều kiện giao tại điểm đến (FOB Destination) đến 03/01/2027 mới tới kho khách nên tại 31/12 vẫn thuộc quyền sở hữu của công ty. Do đó tính cả hai lô."
+      },
+      {
+        id: 17,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khi giá mua tăng liên tục, so sánh nhập trước – xuất trước (FIFO) và bình quân gia quyền, câu nào ĐÚNG?",
+        table: null,
+        options: [
+          { key: "A", text: "FIFO có hàng tồn kho cuối kỳ thấp hơn nên giá vốn cao hơn." },
+          { key: "B", text: "Bình quân gia quyền có lợi nhuận trước thuế thấp hơn nên tiền nộp thuế TNDN ít hơn FIFO." },
+          { key: "C", text: "FIFO cho kết quả khác nhau giữa kê khai thường xuyên và kiểm kê định kỳ." },
+          { key: "D", text: "Khai thiếu hàng tồn kho cuối 2026 là 50 triệu làm lợi nhuận 2027 bị khai thiếu 50 triệu." }
+        ],
+        correct: "B",
+        explanation: "Trong thời kỳ lạm phát (giá mua tăng liên tục), FIFO xuất lô cũ giá rẻ trước nên giá vốn thấp và lợi nhuận cao; Bình quân gia quyền có giá vốn cao hơn FIFO nên lợi nhuận trước thuế thấp hơn, giúp doanh nghiệp nộp thuế TNDN ít hơn."
+      },
+      {
+        id: 18,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Khi định giá hàng tồn kho theo giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được, điều nào ĐÚNG?",
+        table: null,
+        options: [
+          { key: "A", text: "Giá trị thuần có thể thực hiện được trừ thêm tỷ suất lợi nhuận gộp thông thường." },
+          { key: "B", text: "Tính theo nhóm luôn cho giá trị thấp hơn tính từng mặt hàng." },
+          { key: "C", text: "Nếu giá trị thuần có thể thực hiện được tăng lại sau khi đã ghi giảm, được hoàn nhập tối đa bằng số đã ghi giảm trước đó." },
+          { key: "D", text: "Được bù trừ lỗ của mặt hàng này với lãi của mặt hàng khác." }
+        ],
+        correct: "C",
+        explanation: "Theo IAS 2, khi nguyên nhân dẫn đến việc ghi giảm giá trị hàng tồn kho không còn nữa hoặc giá trị thuần có thể thực hiện được (NRV) tăng lên, doanh nghiệp được hoàn nhập số dự phòng nhưng tối đa không vượt quá số đã ghi giảm ban đầu (không ghi tăng vượt giá gốc)."
+      },
+      {
+        id: 19,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Nếu tỷ lệ cộng thêm trên giá vốn là 25%, tỷ suất lợi nhuận gộp trên giá bán bằng bao nhiêu?",
+        table: null,
+        options: [
+          { key: "A", text: "25%." },
+          { key: "B", text: "20%." },
+          { key: "C", text: "125%." },
+          { key: "D", text: "15%." }
+        ],
+        correct: "B",
+        explanation: "Công thức chuyển đổi: Tỷ suất lợi nhuận gộp trên giá bán = Tỷ lệ cộng thêm trên giá vốn / (1 + Tỷ lệ cộng thêm trên giá vốn) = 0,25 / (1 + 0,25) = 0,25 / 1,25 = 20%."
+      },
+      {
+        id: 20,
+        section: "Phần I: Lý thuyết ngắn gọn",
+        question: "Trong phương pháp bán lẻ thông thường (giá thấp hơn), cách tính tỷ lệ giá gốc xử lý tăng giá và giảm giá thuần thế nào?",
+        table: null,
+        options: [
+          { key: "A", text: "Cộng cả tăng giá thuần và giảm giá thuần vào mẫu số." },
+          { key: "B", text: "Cộng tăng giá thuần, không trừ giảm giá thuần ở mẫu số." },
+          { key: "C", text: "Không tính cả tăng giá thuần và giảm giá thuần." },
+          { key: "D", text: "Trừ thiếu hụt trong định mức ở mẫu số trước khi tính tỷ lệ." }
+        ],
+        correct: "B",
+        explanation: "Phương pháp bán lẻ thông thường (Conventional Retail Method) nhằm xấp xỉ nguyên tắc giá thấp hơn giá gốc và NRV nên khi tính tỷ lệ giá gốc (Cost-to-retail ratio), ta cộng tăng giá thuần vào mẫu số nhưng KHÔNG trừ giảm giá thuần (giảm giá thuần chỉ trừ sau đó để tìm hàng tồn kho cuối kỳ theo giá bán lẻ)."
+      },
+      {
+        id: 21,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ bảng chỉ tiêu của Tập đoàn Alpha năm 2026, hãy tìm lần lượt: (1) Thu nhập/chi phí khác thuần; (2) Chi phí tài chính; (3) Lãi/lỗ sau thuế hoạt động không tiếp tục; (4) Thu nhập toàn diện khác.",
+        table: {
+          headers: ["Chỉ tiêu", "Số liệu (triệu đồng)"],
+          rows: [
+            ["Doanh thu thuần", "2.500"],
+            ["Lợi nhuận gộp", "950"],
+            ["Chi phí bán hàng và quản lý", "520"],
+            ["Thu nhập từ hoạt động kinh doanh", "460"],
+            ["Thu nhập trước thuế TNDN", "410"],
+            ["Thu nhập từ hoạt động kinh doanh sẽ tiếp tục", "328"],
+            ["Thu nhập thuần", "298"],
+            ["Thu nhập tổng hợp", "338"]
+          ]
+        },
+        options: [
+          { key: "A", text: "(1) Thu nhập khác thuần +30; (2) Chi phí tài chính 50; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác +40." },
+          { key: "B", text: "(1) Chi phí khác thuần -30; (2) Chi phí tài chính 50; (3) Lãi hoạt động không tiếp tục +30; (4) Thu nhập toàn diện khác +40." },
+          { key: "C", text: "(1) Thu nhập khác thuần +30; (2) Chi phí tài chính 82; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác -40." },
+          { key: "D", text: "(1) Thu nhập khác thuần +50; (2) Chi phí tài chính 30; (3) Lỗ hoạt động không tiếp tục -30; (4) Thu nhập toàn diện khác +40." }
+        ],
+        correct: "A",
+        explanation: "• (1) Thu nhập từ HĐKD = Lợi nhuận gộp (950) - CP BH&QL (520) + Thu nhập/CP khác thuần = 460 ⇒ Thu nhập khác thuần = 460 - 430 = +30 triệu đồng.\n• (2) Thu nhập trước thuế = Thu nhập từ HĐKD (460) - Chi phí tài chính = 410 ⇒ Chi phí tài chính = 460 - 410 = 50 triệu đồng.\n• (3) Thu nhập thuần (298) = Thu nhập từ HĐ tiếp tục (328) + Lãi/lỗ HĐ không tiếp tục ⇒ Lỗ hoạt động không tiếp tục = 298 - 328 = -30 triệu đồng.\n• (4) Thu nhập tổng hợp (338) = Thu nhập thuần (298) + Thu nhập toàn diện khác ⇒ OCI = 338 - 298 = +40 triệu đồng."
+      },
+      {
+        id: 22,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Dựa vào dữ liệu năm 2026 của Công ty Beta (thuế suất 20%), tính lãi trên cổ phiếu (EPS) của thu nhập thuần.",
+        table: {
+          headers: ["Khoản mục", "Giá trị"],
+          rows: [
+            ["Lợi nhuận trước thuế hoạt động tiếp tục", "800 triệu đồng"],
+            ["Lỗ hoạt động trước thuế mảng bao bì ngừng kinh doanh", "120 triệu đồng"],
+            ["Lỗ bán thanh lý tài sản mảng bao bì (trước thuế)", "80 triệu đồng"],
+            ["Cổ tức cổ phiếu ưu đãi công bố trong năm", "40 triệu đồng"],
+            ["Số lượng cổ phiếu phổ thông bình quân lưu hành", "100.000 cổ phiếu"]
+          ]
+        },
+        options: [
+          { key: "A", text: "4.800 đồng/cổ phiếu." },
+          { key: "B", text: "4.400 đồng/cổ phiếu." },
+          { key: "C", text: "6.000 đồng/cổ phiếu." },
+          { key: "D", text: "4.720 đồng/cổ phiếu." }
+        ],
+        correct: "B",
+        explanation: "• Lợi nhuận sau thuế từ hoạt động tiếp tục = 800 × (1 - 20%) = 640 triệu đồng.\n• Tổng lỗ trước thuế hoạt động không tiếp tục = 120 + 80 = 200 triệu đồng ⇒ Lỗ sau thuế = 200 × (1 - 20%) = 160 triệu đồng.\n• Thu nhập thuần (Net Income) = 640 - 160 = 480 triệu đồng.\n• EPS thu nhập thuần = (Thu nhập thuần - Cổ tức ưu đãi) / Số CP phổ thông bình quân = (480.000.000 - 40.000.000) / 100.000 = 4.400 đồng/cổ phiếu."
+      },
+      {
+        id: 23,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Công ty Gamma phát hiện hàng tồn kho cuối 2025 bị khai cao 100 triệu đồng (trước thuế, thuế suất 20%). Từ bảng số liệu dưới đây, tính lợi nhuận giữ lại và lũy kế thu nhập toàn diện khác tại 31/12/2026.",
+        table: {
+          headers: ["Chỉ tiêu", "Số tiền (triệu đồng)"],
+          rows: [
+            ["Lợi nhuận giữ lại ngày 01/01/2026", "1.200"],
+            ["Lũy kế thu nhập toàn diện khác ngày 01/01/2026", "150"],
+            ["Thu nhập thuần năm 2026", "450"],
+            ["Cổ tức bằng tiền mặt năm 2026", "120"],
+            ["Cổ tức bằng cổ phiếu năm 2026", "80"],
+            ["Lãi chưa thực hiện chứng khoán ghi vào thu nhập toàn diện khác (sau thuế)", "60"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Lợi nhuận giữ lại: 1.370 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." },
+          { key: "B", text: "Lợi nhuận giữ lại: 1.530 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." },
+          { key: "C", text: "Lợi nhuận giữ lại: 1.350 triệu đồng; Lũy kế thu nhập toàn diện khác: 150 triệu đồng." },
+          { key: "D", text: "Lợi nhuận giữ lại: 1.450 triệu đồng; Lũy kế thu nhập toàn diện khác: 210 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Hàng tồn kho cuối 2025 khai cao 100 triệu làm lợi nhuận 2025 khai cao sau thuế = 100 × (1 - 20%) = 80 triệu đồng ⇒ Điều chỉnh hồi tố giảm Lợi nhuận giữ lại 01/01/2026 = 1.200 - 80 = 1.120 triệu đồng.\n• Lợi nhuận giữ lại 31/12/2026 = 1.120 + Thu nhập thuần (450) - Cổ tức tiền mặt (120) - Cổ tức cổ phiếu (80) = 1.370 triệu đồng.\n• Lũy kế thu nhập toàn diện khác 31/12/2026 = 150 + 60 = 210 triệu đồng."
+      },
+      {
+        id: 24,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ bảng cân đối thử điều chỉnh của Công ty Delta tại 31/12/2026, tính tổng tài sản ngắn hạn và tổng nợ phải trả ngắn hạn.",
+        table: {
+          headers: ["Khoản mục", "Số dư (triệu đồng)"],
+          rows: [
+            ["Tiền mặt và tiền gửi không kỳ hạn", "320"],
+            ["Tiền gửi tiết kiệm kỳ hạn 3 tháng", "180"],
+            ["Tiền ký quỹ thanh toán trái phiếu đáo hạn tháng 6/2027", "250"],
+            ["Phải thu khách hàng", "600"],
+            ["Dự phòng nợ phải thu khó đòi", "45"],
+            ["Hàng tồn kho (giá gốc 720; giá trị thuần có thể thực hiện được 690)", "720"],
+            ["Bảo hiểm trả trước 24 tháng kể từ 01/01/2027", "120"],
+            ["Phải trả người bán", "410"],
+            ["Người mua trả tiền trước", "90"],
+            ["Trái phiếu phải trả đáo hạn tháng 6/2027", "500"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Tài sản ngắn hạn: 2.055 triệu đồng; Nợ phải trả ngắn hạn: 1.000 triệu đồng." },
+          { key: "B", text: "Tài sản ngắn hạn: 2.115 triệu đồng; Nợ phải trả ngắn hạn: 1.000 triệu đồng." },
+          { key: "C", text: "Tài sản ngắn hạn: 1.805 triệu đồng; Nợ phải trả ngắn hạn: 500 triệu đồng." },
+          { key: "D", text: "Tài sản ngắn hạn: 2.085 triệu đồng; Nợ phải trả ngắn hạn: 910 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tài sản ngắn hạn gồm:\n  - Tiền & tương đương tiền: 320 + 180 = 500 triệu.\n  - Tiền ký quỹ thanh toán trái phiếu đáo hạn T6/2027 (trong vòng 12 tháng): 250 triệu.\n  - Phải thu thuần: 600 - 45 = 555 triệu.\n  - Hàng tồn kho (giá thấp hơn giữa 720 và 690): 690 triệu.\n  - Bảo hiểm trả trước phần ngắn hạn 12 tháng năm 2027: 120 × (12/24) = 60 triệu.\n  ⇒ Tổng Tài sản ngắn hạn = 500 + 250 + 555 + 690 + 60 = 2.055 triệu đồng.\n• Nợ phải trả ngắn hạn = Phải trả người bán (410) + Người mua trả tiền trước (90) + Trái phiếu đáo hạn T6/2027 (500) = 1.000 triệu đồng."
+      },
+      {
+        id: 25,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Dựa vào dữ liệu năm 2026 của Công ty Epsilon (thiết bị thanh lý có nguyên giá 150 triệu, khấu hao lũy kế 90 triệu), tính lưu chuyển tiền thuần từ hoạt động kinh doanh và tiền thu từ thanh lý thiết bị.",
+        table: {
+          headers: ["Chỉ tiêu", "Số tiền (triệu đồng)"],
+          rows: [
+            ["Thu nhập thuần", "520"],
+            ["Chi phí khấu hao TSCĐ", "85"],
+            ["Phân bổ bằng sáng chế", "15"],
+            ["Lãi thanh lý thiết bị", "22"],
+            ["Phải thu khách hàng tăng", "48"],
+            ["Hàng tồn kho giảm", "32"],
+            ["Phải trả người bán giảm", "19"],
+            ["Chi phí phải trả tăng", "11"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Lưu chuyển tiền thuần từ HĐKD: 574 triệu đồng; Tiền thu thanh lý thiết bị: 82 triệu đồng." },
+          { key: "B", text: "Lưu chuyển tiền thuần từ HĐKD: 618 triệu đồng; Tiền thu thanh lý thiết bị: 38 triệu đồng." },
+          { key: "C", text: "Lưu chuyển tiền thuần từ HĐKD: 574 triệu đồng; Tiền thu thanh lý thiết bị: 38 triệu đồng." },
+          { key: "D", text: "Lưu chuyển tiền thuần từ HĐKD: 596 triệu đồng; Tiền thu thanh lý thiết bị: 82 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Lưu chuyển tiền thuần từ HĐKD (phương pháp gián tiếp):\n  = 520 + 85 (khấu hao) + 15 (phân bổ) - 22 (lãi thanh lý) - 48 (PTKH tăng) + 32 (HTK giảm) - 19 (PTNB giảm) + 11 (CP phải trả tăng) = 574 triệu đồng.\n• Giá trị còn lại thiết bị thanh lý = Nguyên giá (150) - Khấu hao lũy kế (90) = 60 triệu đồng.\n• Tiền thu thanh lý thiết bị = Giá trị còn lại (60) + Lãi thanh lý (22) = 82 triệu đồng."
+      },
+      {
+        id: 26,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ số liệu năm 2026 của Công ty Zeta, tính dòng tiền tự do và tỷ số đảm bảo nợ ngắn hạn bằng tiền.",
+        table: {
+          headers: ["Chỉ tiêu", "Giá trị (tỷ đồng)"],
+          rows: [
+            ["Lưu chuyển tiền thuần từ hoạt động kinh doanh", "180"],
+            ["Chi mua sắm TSCĐ", "95"],
+            ["Tiền thu thanh lý TSCĐ cũ", "15"],
+            ["Chi trả cổ tức bằng tiền mặt", "25"],
+            ["Phát hành cổ phiếu thu tiền", "50"],
+            ["Nợ ngắn hạn đầu năm / cuối năm", "140 / 160"],
+            ["Tổng nợ phải trả đầu năm / cuối năm", "420 / 480"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Dòng tiền tự do: 60 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,20 lần." },
+          { key: "B", text: "Dòng tiền tự do: 75 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,125 lần." },
+          { key: "C", text: "Dòng tiền tự do: 85 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 1,20 lần." },
+          { key: "D", text: "Dòng tiền tự do: 60 tỷ đồng; Tỷ số đảm bảo nợ ngắn hạn bằng tiền: 0,40 lần." }
+        ],
+        correct: "A",
+        explanation: "• Dòng tiền tự do (Free Cash Flow) = Lưu chuyển tiền thuần từ HĐKD - Chi đầu tư TSCĐ (CapEx) - Cổ tức tiền mặt = 180 - 95 - 25 = 60 tỷ đồng.\n• Tỷ số đảm bảo nợ ngắn hạn bằng tiền (Current Cash Debt Coverage) = Lưu chuyển tiền thuần từ HĐKD / Nợ ngắn hạn bình quân = 180 / [(140 + 160) / 2] = 180 / 150 = 1,20 lần."
+      },
+      {
+        id: 27,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Hợp đồng ký ngày 01/10/2026 cung cấp gói internet 12 tháng kèm router bàn giao ngay 01/10/2026. Tính tổng doanh thu ghi nhận năm 2026 (kết thúc 31/12/2026).",
+        table: {
+          headers: ["Hạng mục", "Chi tiết"],
+          rows: [
+            ["Giá hợp đồng trọn gói (12 tháng + router)", "24.000.000 đồng"],
+            ["Giá bán độc lập của router", "4.000.000 đồng"],
+            ["Giá bán độc lập dịch vụ đường truyền", "2.000.000 đồng/tháng"],
+            ["Thời gian dịch vụ phát sinh trong năm 2026", "3 tháng (T10–T12/2026)"]
+          ]
+        },
+        options: [
+          { key: "A", text: "8.571.429 đồng." },
+          { key: "B", text: "6.000.000 đồng." },
+          { key: "C", text: "9.000.000 đồng." },
+          { key: "D", text: "24.000.000 đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tổng giá bán độc lập = Router (4.000.000) + Đường truyền 12 tháng (2.000.000 × 12 = 24.000.000) = 28.000.000 đồng.\n• Phân bổ giá giao dịch (24.000.000đ):\n  - Doanh thu Router (ghi nhận ngay 01/10/2026): 24.000.000 × (4 / 28) = 3.428.571 đồng.\n  - Giá trị phân bổ gói đường truyền 12 tháng: 24.000.000 × (24 / 28) = 20.571.429 đồng.\n  - Doanh thu đường truyền 3 tháng năm 2026: 20.571.429 × (3 / 12) = 5.142.857 đồng.\n• Tổng doanh thu năm 2026 = 3.428.571 + 5.142.857 = 8.571.429 đồng."
+      },
+      {
+        id: 28,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Hợp đồng ký ngày 01/11/2026 bán máy kèm lắp đặt và đào tạo 6 tháng (lắp đặt và đào tạo độc lập). Đến 31/12/2026 đã giao máy, xong lắp đặt và chạy đào tạo 2 tháng. Tính doanh thu năm 2026.",
+        table: {
+          headers: ["Hạng mục", "Giá bán độc lập (triệu đồng)"],
+          rows: [
+            ["Hệ thống máy tự động hóa", "1.700"],
+            ["Dịch vụ lắp đặt", "100"],
+            ["Khóa đào tạo 6 tháng", "200"],
+            ["Tổng giá bán độc lập", "2.000"],
+            ["Giá hợp đồng trọn gói", "1.800"]
+          ]
+        },
+        options: [
+          { key: "A", text: "1.680 triệu đồng." },
+          { key: "B", text: "1.620 triệu đồng." },
+          { key: "C", text: "1.800 triệu đồng." },
+          { key: "D", text: "1.530 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tỷ lệ phân bổ giá hợp đồng = 1.800 / 2.000 = 90%:\n  - Hệ thống máy (đã giao xong 100%): 1.700 × 90% = 1.530 triệu đồng.\n  - Dịch vụ lắp đặt (đã hoàn thành 100%): 100 × 90% = 90 triệu đồng.\n  - Khóa đào tạo 6 tháng = 200 × 90% = 180 triệu đồng ⇒ Doanh thu 2 tháng năm 2026 = 180 × (2 / 6) = 60 triệu đồng.\n• Tổng doanh thu ghi nhận năm 2026 = 1.530 + 90 + 60 = 1.680 triệu đồng."
+      },
+      {
+        id: 29,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Hợp đồng xây dựng nhà xưởng giá cố định 10.000 triệu đồng trong 2 năm (2026–2027), tính theo tỷ lệ chi phí. Tính doanh thu và lợi nhuận gộp riêng năm 2027.",
+        table: {
+          headers: ["Chỉ tiêu", "Năm 2026 (triệu đồng)", "Năm 2027 (triệu đồng)"],
+          rows: [
+            ["Chi phí thực tế phát sinh trong năm", "3.200", "5.100"],
+            ["Chi phí ước tính còn lại để hoàn thành", "4.800", "0 (hoàn thành bàn giao)"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Doanh thu: 6.000 triệu đồng; Lợi nhuận gộp: 900 triệu đồng." },
+          { key: "B", text: "Doanh thu: 6.000 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." },
+          { key: "C", text: "Doanh thu: 6.800 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." },
+          { key: "D", text: "Doanh thu: 10.000 triệu đồng; Lợi nhuận gộp: 1.700 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Năm 2026: Tổng chi phí ước tính = 3.200 + 4.800 = 8.000 triệu ⇒ Tỷ lệ hoàn thành = 3.200 / 8.000 = 40% ⇒ Doanh thu 2026 = 10.000 × 40% = 4.000 triệu đồng.\n• Năm 2027: Hoàn thành 100% hợp đồng ⇒ Doanh thu riêng năm 2027 = 10.000 - 4.000 = 6.000 triệu đồng.\n• Lợi nhuận gộp riêng năm 2027 = Doanh thu 2027 (6.000) - Chi phí thực tế 2027 (5.100) = 900 triệu đồng."
+      },
+      {
+        id: 30,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Theo dõi chuỗi nghiệp vụ bán hàng của Công ty Lambda trong tháng 3/2026. Tính số tiền thu ngày 14/03/2026 và doanh thu thuần.",
+        table: {
+          headers: ["Thời điểm", "Nội dung nghiệp vụ"],
+          rows: [
+            ["05/03/2026", "Bán lô hàng giá niêm yết 500 triệu, chiết khấu thương mại 10%, điều khoản 2/10, n/30"],
+            ["08/03/2026", "Khách trả lại hàng lỗi có giá niêm yết 50 triệu"],
+            ["14/03/2026", "Khách thanh toán toàn bộ số tiền còn nợ"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Tiền thu được: 396,9 triệu đồng; Doanh thu thuần: 396,9 triệu đồng." },
+          { key: "B", text: "Tiền thu được: 405,0 triệu đồng; Doanh thu thuần: 405,0 triệu đồng." },
+          { key: "C", text: "Tiền thu được: 396,0 triệu đồng; Doanh thu thuần: 405,0 triệu đồng." },
+          { key: "D", text: "Tiền thu được: 441,0 triệu đồng; Doanh thu thuần: 441,0 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Ngày 05/03: Giá bán sau chiết khấu thương mại 10% = 500 × 90% = 450 triệu đồng.\n• Ngày 08/03: Hàng trả lại tính theo giá đã trừ chiết khấu thương mại = 50 × 90% = 45 triệu đồng ⇒ Số nợ còn lại = 450 - 45 = 405 triệu đồng.\n• Ngày 14/03 (trong vòng 10 ngày kể từ 05/03 nên được hưởng chiết khấu thanh toán 2%): Chiết khấu thanh toán = 405 × 2% = 8,1 triệu đồng.\n• Tiền thu được = 405 - 8,1 = 396,9 triệu đồng; Doanh thu thuần = 450 - 45 - 8,1 = 396,9 triệu đồng."
+      },
+      {
+        id: 31,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Tại 31/12/2026, tài khoản dự phòng nợ khó đòi của Công ty Kappa đang dư nợ 12 triệu đồng. Tính chi phí nợ khó đòi năm 2026 và giá trị thuần có thể thực hiện được của khoản phải thu.",
+        table: {
+          headers: ["Nhóm tuổi nợ", "Số dư phải thu (triệu đồng)", "Tỷ lệ khó đòi"],
+          rows: [
+            ["Chưa đến hạn", "1.000", "1%"],
+            ["Quá hạn 1–30 ngày", "300", "4%"],
+            ["Quá hạn 31–60 ngày", "150", "10%"],
+            ["Quá hạn trên 60 ngày", "50", "30%"],
+            ["Tổng cộng", "1.500", "-"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Chi phí nợ khó đòi: 64 triệu đồng; Giá trị thuần của phải thu: 1.448 triệu đồng." },
+          { key: "B", text: "Chi phí nợ khó đòi: 52 triệu đồng; Giá trị thuần của phải thu: 1.448 triệu đồng." },
+          { key: "C", text: "Chi phí nợ khó đòi: 40 triệu đồng; Giá trị thuần của phải thu: 1.460 triệu đồng." },
+          { key: "D", text: "Chi phí nợ khó đòi: 64 triệu đồng; Giá trị thuần của phải thu: 1.436 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Số dư Có Dự phòng nợ khó đòi cần có cuối kỳ = (1.000 × 1%) + (300 × 4%) + (150 × 10%) + (50 × 30%) = 10 + 12 + 15 + 15 = 52 triệu đồng.\n• Vì tài khoản Dự phòng đang Dư Nợ 12 triệu nên Chi phí nợ khó đòi trích lập trong năm = 52 + 12 = 64 triệu đồng.\n• Giá trị thuần có thể thực hiện được của khoản phải thu = 1.500 - 52 = 1.448 triệu đồng."
+      },
+      {
+        id: 32,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Ngày 01/01/2026 nhận thương phiếu không lãi suất mệnh giá 1.000 triệu đồng, đáo hạn sau 3 năm (31/12/2028), lãi suất thị trường 8%/năm (hệ số hiện giá đơn kỳ hạn 3 năm lãi suất 8% là 0,79383). Tính doanh thu lãi năm 2027 và giá trị ghi sổ ngày 31/12/2027.",
+        table: {
+          headers: ["Thời điểm / Kỳ", "Cách tính / Cơ sở (triệu đồng)"],
+          rows: [
+            ["Giá trị ban đầu 01/01/2026", "1.000 × 0,79383 = 793,83"],
+            ["Lãi năm 2026", "793,83 × 8% = 63,51"],
+            ["Giá trị ghi sổ 31/12/2026", "793,83 + 63,51 = 857,34"],
+            ["Lãi năm 2027 & Giá trị ghi sổ 31/12/2027", "Tính tiếp theo lãi suất 8%"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Doanh thu lãi năm 2027: 68,59 triệu đồng; Giá trị ghi sổ 31/12/2027: 925,93 triệu đồng." },
+          { key: "B", text: "Doanh thu lãi năm 2027: 63,51 triệu đồng; Giá trị ghi sổ 31/12/2027: 857,34 triệu đồng." },
+          { key: "C", text: "Doanh thu lãi năm 2027: 80,00 triệu đồng; Giá trị ghi sổ 31/12/2027: 925,93 triệu đồng." },
+          { key: "D", text: "Doanh thu lãi năm 2027: 68,59 triệu đồng; Giá trị ghi sổ 31/12/2027: 857,34 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Áp dụng phương pháp lãi suất thực tế:\n  - Doanh thu lãi năm 2027 = Giá trị ghi sổ đầu năm 2027 (857,34) × 8% = 68,5872 ≈ 68,59 triệu đồng.\n  - Giá trị ghi sổ tại 31/12/2027 = 857,34 + 68,59 = 925,93 triệu đồng."
+      },
+      {
+        id: 33,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Ngày 01/01/2026 nhận thương phiếu mệnh giá 500 triệu đồng, 3 năm, lãi danh nghĩa 6%/năm trả cuối năm, lãi thị trường 9%/năm (hệ số hiện giá đơn 3 năm 9% là 0,77218; chuỗi niên kim cố định 3 năm 9% là 2,53129). Tính giá trị ghi sổ ban đầu và chiết khấu phân bổ năm 2026.",
+        table: {
+          headers: ["Thông số", "Giá trị"],
+          rows: [
+            ["Mệnh giá thương phiếu", "500 triệu đồng"],
+            ["Lãi danh nghĩa / Tiền lãi nhận mỗi năm", "6%/năm (30 triệu đồng/năm)"],
+            ["Lãi suất thị trường", "9%/năm"],
+            ["Hệ số hiện giá đơn / Chuỗi niên kim (3 năm, 9%)", "0,77218 / 2,53129"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Giá trị ghi sổ ban đầu: 462,03 triệu đồng; Phân bổ chiết khấu năm 2026: 11,58 triệu đồng." },
+          { key: "B", text: "Giá trị ghi sổ ban đầu: 462,03 triệu đồng; Phân bổ chiết khấu năm 2026: 41,58 triệu đồng." },
+          { key: "C", text: "Giá trị ghi sổ ban đầu: 500,00 triệu đồng; Phân bổ chiết khấu năm 2026: 15,00 triệu đồng." },
+          { key: "D", text: "Giá trị ghi sổ ban đầu: 477,03 triệu đồng; Phân bổ chiết khấu năm 2026: 12,93 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Giá trị hiện tại (Giá trị ghi sổ ban đầu 01/01/2026) = PV(Mệnh giá) + PV(Lãi định kỳ) = (500 × 0,77218) + (30 × 2,53129) = 386,09 + 75,9387 = 462,0287 ≈ 462,03 triệu đồng.\n• Doanh thu lãi năm 2026 = 462,03 × 9% = 41,58 triệu đồng.\n• Tiền lãi nhận được cuối năm 2026 = 500 × 6% = 30 triệu đồng.\n• Chiết khấu phân bổ năm 2026 = 41,58 - 30 = 11,58 triệu đồng."
+      },
+      {
+        id: 34,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ số liệu kiểm kê và chứng từ tại 31/12/2026 của Công ty Xi, tính giá trị hàng tồn kho đúng cuối kỳ.",
+        table: {
+          headers: ["Khoản mục", "Giá trị (triệu đồng)", "Tình trạng"],
+          rows: [
+            ["Kiểm kê vật chất tại kho", "850", "Đã cộng vào số kiểm kê"],
+            ["Hàng nhận ký gửi giữ hộ", "60", "Đang nằm trong kho"],
+            ["Hàng gửi đại lý bán hộ chưa bán được", "90 (giá bán 120)", "Chưa bán"],
+            ["Hàng mua giao tại điểm đến", "75", "Tới cảng 02/01/2027"],
+            ["Hàng bán giao tại điểm đi", "40", "Giao vận tải 30/12/2026"]
+          ]
+        },
+        options: [
+          { key: "A", text: "880 triệu đồng." },
+          { key: "B", text: "910 triệu đồng." },
+          { key: "C", text: "955 triệu đồng." },
+          { key: "D", text: "820 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Bắt đầu từ số kiểm kê tại kho: 850 triệu đồng.\n• Trừ hàng nhận ký gửi giữ hộ (không thuộc quyền sở hữu): -60 triệu đồng.\n• Cộng hàng gửi đại lý chưa bán được (tính theo giá gốc): +90 triệu đồng.\n• Hàng mua FOB Destination tới cảng 02/01/2027: chưa thuộc quyền sở hữu tại 31/12 ⇒ 0.\n• Hàng bán FOB Shipping Point đã giao vận tải 30/12/2026: đã chuyển giao quyền sở hữu cho khách ⇒ 0.\n• Giá trị hàng tồn kho đúng = 850 - 60 + 90 = 880 triệu đồng."
+      },
+      {
+        id: 35,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ bảng nhập – xuất tháng 5/2026 của Công ty Omicron (kê khai thường xuyên), tìm chênh lệch hàng tồn kho cuối kỳ giữa nhập trước – xuất trước (FIFO) và bình quân liên hoàn.",
+        table: {
+          headers: ["Ngày", "Nghiệp vụ", "Số lượng", "Đơn giá"],
+          rows: [
+            ["01/05", "Tồn đầu kỳ", "200", "100.000đ"],
+            ["10/05", "Nhập kho", "300", "110.000đ"],
+            ["15/05", "Xuất bán", "350", "-"],
+            ["22/05", "Nhập kho", "250", "120.000đ"],
+            ["28/05", "Xuất bán", "200", "-"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Nhập trước – xuất trước cao hơn bình quân liên hoàn 1.050.000 đồng." },
+          { key: "B", text: "Nhập trước – xuất trước thấp hơn bình quân liên hoàn 1.050.000 đồng." },
+          { key: "C", text: "Nhập trước – xuất trước cao hơn bình quân liên hoàn 2.100.000 đồng." },
+          { key: "D", text: "Hai phương pháp cho giá trị hàng tồn kho cuối kỳ bằng nhau." }
+        ],
+        correct: "A",
+        explanation: "• Số lượng tồn cuối kỳ = 200 + 300 - 350 + 250 - 200 = 200 đơn vị.\n• Theo FIFO: 200 đơn vị tồn cuối thuộc lô nhập sau cùng (22/05) đơn giá 120.000đ ⇒ HTK cuối kỳ = 200 × 120.000 = 24.000.000 đồng.\n• Theo Bình quân liên hoàn:\n  - Sau nhập 10/05: 500 đv, tổng giá trị = (200×100.000) + (300×110.000) = 53.000.000đ ⇒ Đơn giá BQ = 106.000đ.\n  - Sau xuất 15/05 (350 đv): còn 150 đv × 106.000 = 15.900.000đ.\n  - Sau nhập 22/05 (250 đv × 120.000 = 30.000.000đ): tổng 400 đv trị giá 45.900.000đ ⇒ Đơn giá BQ = 114.750đ.\n  - Sau xuất 28/05 (200 đv): còn 200 đv × 114.750 = 22.950.000 đồng.\n• Chênh lệch: FIFO cao hơn bình quân liên hoàn = 24.000.000 - 22.950.000 = 1.050.000 đồng."
+      },
+      {
+        id: 36,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Công ty Pi có hai sai sót hàng tồn kho chưa điều chỉnh (bỏ qua thuế). Tính lợi nhuận thuần đúng năm 2025 và năm 2026.",
+        table: {
+          headers: ["Năm", "Lợi nhuận thuần đã báo cáo", "Sai sót hàng tồn kho cuối năm"],
+          rows: [
+            ["2025", "600 triệu đồng", "Khai thiếu 40 triệu đồng"],
+            ["2026", "750 triệu đồng", "Khai thừa 25 triệu đồng"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Năm 2025: 640 triệu đồng; Năm 2026: 685 triệu đồng." },
+          { key: "B", text: "Năm 2025: 560 triệu đồng; Năm 2026: 815 triệu đồng." },
+          { key: "C", text: "Năm 2025: 640 triệu đồng; Năm 2026: 765 triệu đồng." },
+          { key: "D", text: "Năm 2025: 560 triệu đồng; Năm 2026: 725 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Năm 2025: HTK cuối 2025 khai thiếu 40 triệu ⇒ Giá vốn 2025 khai thừa 40 triệu ⇒ Lợi nhuận 2025 bị khai thiếu 40 triệu ⇒ Lợi nhuận đúng 2025 = 600 + 40 = 640 triệu đồng.\n• Năm 2026: HTK đầu 2026 (chính là cuối 2025) khai thiếu 40 triệu làm lợi nhuận 2026 bị khai thừa 40 triệu; đồng thời HTK cuối 2026 khai thừa 25 triệu làm lợi nhuận 2026 bị khai thừa thêm 25 triệu ⇒ Lợi nhuận đúng 2026 = 750 - 40 - 25 = 685 triệu đồng."
+      },
+      {
+        id: 37,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Dự phòng giảm giá hàng tồn kho đầu 2026 của Công ty Rho dư có 18 triệu đồng. Áp dụng giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được từng mặt hàng, tính giá trị hàng tồn kho và tác động tới lợi nhuận 2026.",
+        table: {
+          headers: ["Mặt hàng", "Giá gốc (triệu đồng)", "Giá bán ước tính", "Chi phí bán ước tính"],
+          rows: [
+            ["E1", "200", "230", "15"],
+            ["E2", "300", "310", "35"],
+            ["G1", "150", "180", "10"],
+            ["G2", "250", "255", "20"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Giá trị HTK: 860 triệu đồng; Lợi nhuận năm 2026 giảm 22 triệu đồng." },
+          { key: "B", text: "Giá trị HTK: 875 triệu đồng; Lợi nhuận năm 2026 giảm 7 triệu đồng." },
+          { key: "C", text: "Giá trị HTK: 860 triệu đồng; Lợi nhuận năm 2026 giảm 40 triệu đồng." },
+          { key: "D", text: "Giá trị HTK: 880 triệu đồng; Lợi nhuận năm 2026 giảm 2 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tính NRV (= Giá bán ước tính - Chi phí bán ước tính) và chọn Min(Giá gốc, NRV):\n  - E1: Giá gốc = 200; NRV = 230 - 15 = 215 ⇒ Chọn 200.\n  - E2: Giá gốc = 300; NRV = 310 - 35 = 275 ⇒ Chọn 275 (giảm 25).\n  - G1: Giá gốc = 150; NRV = 180 - 10 = 170 ⇒ Chọn 150.\n  - G2: Giá gốc = 250; NRV = 255 - 20 = 235 ⇒ Chọn 235 (giảm 15).\n• Tổng giá trị HTK cuối kỳ = 200 + 275 + 150 + 235 = 860 triệu đồng (Tổng giá gốc = 900 triệu).\n• Dự phòng cuối kỳ cần lập = 900 - 860 = 40 triệu. Đầu kỳ đã có sẵn 18 triệu ⇒ Trích lập thêm 40 - 18 = 22 triệu đồng làm lợi nhuận năm 2026 giảm 22 triệu đồng."
+      },
+      {
+        id: 38,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ số liệu từ 01/01/2026 đến 15/06/2026 của Công ty Sigma (tỷ lệ cộng thêm trên giá vốn 25%), tính giá trị tổn thất hàng tồn kho do hỏa hoạn.",
+        table: {
+          headers: ["Khoản mục", "Số tiền (triệu đồng)"],
+          rows: [
+            ["Hàng tồn kho 01/01/2026", "300"],
+            ["Hàng mua gộp / Trả lại / Chiết khấu mua", "1.400 / 50 / 30"],
+            ["Chi phí vận chuyển hàng mua", "40"],
+            ["Doanh thu gộp / Hàng bán trả lại / Chiết khấu bán", "1.800 / 100 / 20"],
+            ["Hàng còn nguyên vẹn (giá gốc) / Thu hồi hàng hỏng", "80 / 25"]
+          ]
+        },
+        options: [
+          { key: "A", text: "195 triệu đồng." },
+          { key: "B", text: "211 triệu đồng." },
+          { key: "C", text: "280 triệu đồng." },
+          { key: "D", text: "300 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Hàng mua thuần = 1.400 - 50 - 30 + 40 = 1.360 triệu đồng ⇒ Tổng hàng sẵn sàng để bán = 300 + 1.360 = 1.660 triệu đồng.\n• Doanh thu thuần (lưu ý chiết khấu thanh toán không trừ khi ước tính theo phương pháp lãi gộp) = 1.800 - 100 = 1.700 triệu đồng.\n• Tỷ suất lãi gộp trên giá bán = 25% / (1 + 25%) = 20% ⇒ Giá vốn hàng bán ước tính = 1.700 × (1 - 20%) = 1.360 triệu đồng.\n• Hàng tồn kho ước tính tại ngày cháy = 1.660 - 1.360 = 300 triệu đồng.\n• Tổn thất thực tế do hỏa hoạn = 300 - 80 (hàng nguyên vẹn) - 25 (giá trị thu hồi hàng hỏng) = 195 triệu đồng."
+      },
+      {
+        id: 39,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Từ bảng số liệu quý 3/2026 của Công ty Tau, tính hàng tồn kho cuối kỳ theo giá gốc theo phương pháp bán lẻ thông thường và phương pháp giá gốc (làm tròn 2 chữ số thập phân).",
+        table: {
+          headers: ["Khoản mục", "Giá gốc (triệu đồng)", "Giá bán lẻ (triệu đồng)"],
+          rows: [
+            ["Tồn đầu kỳ", "120", "200"],
+            ["Mua vào thuần trong kỳ", "930", "1.400"],
+            ["Tăng giá / Hủy tăng giá", "-", "180 / 30"],
+            ["Giảm giá / Hủy giảm giá", "-", "140 / 20"],
+            ["Doanh thu bán hàng thuần", "-", "1.300"]
+          ]
+        },
+        options: [
+          { key: "A", text: "Phương pháp bán lẻ thông thường: 198,00 triệu đồng; Phương pháp giá gốc: 212,59 triệu đồng." },
+          { key: "B", text: "Phương pháp bán lẻ thông thường: 212,59 triệu đồng; Phương pháp giá gốc: 198,00 triệu đồng." },
+          { key: "C", text: "Phương pháp bán lẻ thông thường: 198,00 triệu đồng; Phương pháp giá gốc: 184,80 triệu đồng." },
+          { key: "D", text: "Phương pháp bán lẻ thông thường: 225,00 triệu đồng; Phương pháp giá gốc: 212,59 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tổng giá gốc sẵn có = 120 + 930 = 1.050 triệu đồng.\n• Tăng giá thuần = 180 - 30 = 150 triệu; Giảm giá thuần = 140 - 20 = 120 triệu.\n• Giá bán lẻ sẵn có trước giảm giá = 200 + 1.400 + 150 = 1.750 triệu; Sau giảm giá thuần = 1.750 - 120 = 1.630 triệu.\n• HTK cuối kỳ theo giá bán lẻ = 1.630 - Doanh thu thuần (1.300) = 330 triệu đồng.\n• Phương pháp bán lẻ thông thường: Tỷ lệ giá gốc = 1.050 / 1.750 = 60% ⇒ HTK cuối kỳ = 330 × 60% = 198,00 triệu đồng.\n• Phương pháp giá gốc: Tỷ lệ giá gốc = 1.050 / 1.630 ≈ 64,4172% ⇒ HTK cuối kỳ = 330 × (1.050 / 1.630) = 212,588 ≈ 212,59 triệu đồng."
+      },
+      {
+        id: 40,
+        section: "Phần II: Bảng số liệu & Tính toán",
+        question: "Áp dụng phương pháp bán lẻ thông thường cho dữ liệu năm 2026 của chuỗi Upsilon, tính giá trị hàng tồn kho cuối kỳ theo giá gốc.",
+        table: {
+          headers: ["Khoản mục", "Giá gốc (triệu đồng)", "Giá bán lẻ (triệu đồng)"],
+          rows: [
+            ["Tồn đầu kỳ", "210", "300"],
+            ["Hàng mua gộp", "1.850", "2.800"],
+            ["Hàng mua trả lại / Chiết khấu mua", "-50 / -30", "-80 / -"],
+            ["Chi phí vận chuyển hàng mua", "60", "-"],
+            ["Tăng giá thuần / Giảm giá thuần", "-", "+180 / -100"],
+            ["Thiếu hụt định mức / Giảm giá nhân viên", "-", "40 / 60"],
+            ["Doanh thu thuần", "-", "2.500"]
+          ]
+        },
+        options: [
+          { key: "A", text: "318,75 triệu đồng." },
+          { key: "B", text: "328,95 triệu đồng." },
+          { key: "C", text: "344,25 triệu đồng." },
+          { key: "D", text: "382,50 triệu đồng." }
+        ],
+        correct: "A",
+        explanation: "• Tổng giá gốc hàng sẵn sàng để bán = 210 + 1.850 - 50 - 30 + 60 = 2.040 triệu đồng.\n• Tổng giá bán lẻ hàng sẵn sàng để bán (cộng tăng giá thuần, chưa trừ giảm giá thuần) = 300 + 2.800 - 80 + 180 = 3.200 triệu đồng.\n• Tỷ lệ giá gốc (Cost-to-retail ratio) = 2.040 / 3.200 = 63,75%.\n• Hàng tồn kho cuối kỳ theo giá bán lẻ = 3.200 - 100 (giảm giá thuần) - 40 (thiếu hụt định mức) - 60 (giảm giá nhân viên) - 2.500 (doanh thu thuần) = 500 triệu đồng.\n• Giá trị hàng tồn kho cuối kỳ theo giá gốc = 500 × 63,75% = 318,75 triệu đồng."
+      }
+    ];
+
+    // =========================================================================
+    // DANH SÁCH CÁC BỘ ĐỀ CÓ SẴN (CHỈ DUY NHẤT 1 ĐỀ CHÍNH THỨC 40 CÂU)
+    // =========================================================================
+    const PRESET_EXAMS = [
+      {
+        id: "full-40",
+        title: "Đề ôn tập trắc nghiệm - Kế toán tài chính căn bản (40 câu)",
+        subtitle: "40 câu có nội dung - 40 câu có đáp án giải tham khảo",
+        defaultDuration: 60,
+        questionIds: QUESTION_BANK.map(q => q.id),
+        isRandom: false,
+        isPrimary: true
+      }
+    ];
+
+    // =========================================================================
+    // TRẠNG THÁI ỨNG DỤNG (STATE MANAGEMENT)
+    // =========================================================================
+    const state = {
+      screen: "dashboard", // dashboard | setup | attempt | summary | review | history | custom
+      setup: {
+        presetId: "full-40",
+        title: "Đề ôn tập trắc nghiệm - Kế toán tài chính căn bản (40 câu)",
+        mode: "exam", // exam | practice
+        durationMinutes: 60,
+        questionCount: 40,
+        displayMode: "single", // single | all
+        shuffleQuestions: false,
+        shuffleOptions: false,
+        sourceQuestions: [...QUESTION_BANK]
+      },
+      attempt: null,
+      reviewAttempt: null,
+      reviewFilter: "all", // all | wrong | correct
+      history: JSON.parse(localStorage.getItem("ueh_kttc_history") || "[]"),
+      customBanks: JSON.parse(localStorage.getItem("ueh_kttc_custom_banks") || "[]"),
+      stats: {
+        today: 48,
+        total: 5234,
+        completed: 3789
+      }
+    };
+
+    let timerInterval = null;
+
+    // =========================================================================
+    // TIỆN ÍCH & HÀM XỬ LÝ
+    // =========================================================================
+    function showToast(msg) {
+      const toast = document.getElementById("toast-modal");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 3000);
+    }
+
+    function formatTimeSeconds(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function formatDateTime(isoStr) {
+      const d = new Date(isoStr);
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      const yy = String(d.getFullYear()).slice(-2);
+      return `${hh}:${mm} ${dd}/${mo}/${yy}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateNavActive() {
+      const navIds = ["dashboard", "course", "custom", "history"];
+      navIds.forEach(id => {
+        const el = document.getElementById(`nav-${id}`);
+        if (el) el.classList.remove("active");
+      });
+
+      if (state.screen === "dashboard") {
+        document.getElementById("nav-dashboard")?.classList.add("active");
+      } else if (state.screen === "custom") {
+        document.getElementById("nav-custom")?.classList.add("active");
+      } else if (state.screen === "history") {
+        document.getElementById("nav-history")?.classList.add("active");
+      } else {
+        document.getElementById("nav-course")?.classList.add("active");
+      }
+    }
+
+    function navigateTo(screen) {
+      if (state.attempt && screen !== "attempt" && screen !== "summary") {
+        stopTimer();
+        state.attempt = null;
+      }
+      state.screen = screen;
+      if (screen === "course") {
+        openExamSetup("full-40");
+        return;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openExamSetup(presetId) {
+      let preset = PRESET_EXAMS.find(p => p.id === presetId);
+      let sourceQuestions = [];
+
+      if (preset) {
+        sourceQuestions = QUESTION_BANK.filter(q => preset.questionIds.includes(q.id));
+        state.setup = {
+          presetId: preset.id,
+          title: preset.title,
+          mode: "exam",
+          durationMinutes: preset.defaultDuration,
+          questionCount: sourceQuestions.length,
+          displayMode: "single",
+          shuffleQuestions: !!preset.isRandom,
+          shuffleOptions: false,
+          sourceQuestions
+        };
+      } else if (presetId.startsWith("custom-")) {
+        const cId = presetId.replace("custom-", "");
+        const custom = state.customBanks.find(c => c.id === cId);
+        if (custom) {
+          state.setup = {
+            presetId,
+            title: custom.title,
+            mode: "exam",
+            durationMinutes: Math.max(10, Math.round(custom.questions.length * 1.5)),
+            questionCount: custom.questions.length,
+            displayMode: "single",
+            shuffleQuestions: false,
+            shuffleOptions: false,
+            sourceQuestions: custom.questions
+          };
+        }
+      }
+
+      state.screen = "setup";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startExam() {
+      const s = state.setup;
+      let pool = [...s.sourceQuestions];
+      if (s.shuffleQuestions) {
+        pool = shuffleArray(pool);
+      }
+      const count = Math.min(Math.max(1, parseInt(s.questionCount) || pool.length), pool.length);
+      pool = pool.slice(0, count);
+
+      const letters = ["A", "B", "C", "D"];
+      const preparedQuestions = pool.map((q, idx) => {
+        let opts = q.options.map(o => ({ ...o }));
+        if (s.shuffleOptions) {
+          opts = shuffleArray(opts);
+        }
+        const mappedOptions = opts.map((o, oIdx) => ({
+          displayLetter: letters[oIdx] || o.key,
+          originalKey: o.key,
+          text: o.text
+        }));
+        return {
+          index: idx,
+          originalId: q.id,
+          section: q.section || "Kế toán tài chính",
+          question: q.question,
+          table: q.table || null,
+          options: mappedOptions,
+          correctOriginalKey: q.correct,
+          explanation: q.explanation
+        };
+      });
+
+      const durationSec = (parseInt(s.durationMinutes) || 60) * 60;
+      state.attempt = {
+        title: s.title,
+        mode: s.mode,
+        displayMode: s.displayMode,
+        questions: preparedQuestions,
+        answers: {}, // { questionIndex: originalKey }
+        flags: {},   // { questionIndex: true }
+        checkedPractice: {}, // { questionIndex: true }
+        currentIndex: 0,
+        startTime: new Date().toISOString(),
+        totalSeconds: durationSec,
+        remainingSeconds: durationSec
+      };
+
+      state.screen = "attempt";
+      startTimer();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      stopTimer();
+      if (!state.attempt || state.attempt.mode !== "exam") return;
+      timerInterval = setInterval(() => {
+        if (!state.attempt) {
+          stopTimer();
+          return;
+        }
+        state.attempt.remainingSeconds -= 1;
+        const clockEl = document.getElementById("countdown-clock");
+        if (clockEl) {
+          clockEl.textContent = formatTimeSeconds(state.attempt.remainingSeconds);
+        }
+        if (state.attempt.remainingSeconds <= 0) {
+          stopTimer();
+          showToast("Hết thời gian làm bài! Hệ thống tự động nộp bài.");
+          finalizeExam();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function selectAnswer(qIndex, originalKey) {
+      if (!state.attempt) return;
+      state.attempt.answers[qIndex] = originalKey;
+      render();
+    }
+
+    function toggleFlag(qIndex) {
+      if (!state.attempt) return;
+      state.attempt.flags[qIndex] = !state.attempt.flags[qIndex];
+      render();
+    }
+
+    function checkPracticeAnswer(qIndex) {
+      if (!state.attempt) return;
+      state.attempt.checkedPractice[qIndex] = true;
+      render();
+    }
+
+    function jumpToQuestion(qIndex) {
+      if (!state.attempt) return;
+      state.attempt.currentIndex = qIndex;
+      if (state.screen === "summary") {
+        state.screen = "attempt";
+      }
+      render();
+      if (state.attempt.displayMode === "all") {
+        setTimeout(() => {
+          const el = document.getElementById(`q-card-${qIndex}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function toggleAttemptDisplayMode() {
+      if (!state.attempt) return;
+      state.attempt.displayMode = state.attempt.displayMode === "single" ? "all" : "single";
+      render();
+    }
+
+    function goToSummary() {
+      state.screen = "summary";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSubmitModal() {
+      const att = state.attempt;
+      if (!att) return;
+      const unanswered = att.questions.length - Object.keys(att.answers).length;
+      const msgEl = document.getElementById("submit-modal-msg");
+      if (unanswered > 0) {
+        msgEl.textContent = `Bạn còn ${unanswered} câu chưa trả lời. Sau khi nộp, bạn không thể thay đổi bài làm.`;
+      } else {
+        msgEl.textContent = "Bạn đã hoàn thành tất cả các câu hỏi. Sau khi nộp, bạn không thể thay đổi bài làm.";
+      }
+      const modal = document.getElementById("submit-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSubmitModal() {
+      const modal = document.getElementById("submit-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function confirmSubmitExam() {
+      closeSubmitModal();
+      finalizeExam();
+    }
+
+    function finalizeExam() {
+      stopTimer();
+      const att = state.attempt;
+      if (!att) return;
+
+      const endTime = new Date().toISOString();
+      const durationSpentSec = Math.max(1, Math.round((new Date(endTime) - new Date(att.startTime)) / 1000));
+
+      let correctCount = 0;
+      att.questions.forEach((q, idx) => {
+        if (att.answers[idx] && att.answers[idx] === q.correctOriginalKey) {
+          correctCount++;
+        }
+      });
+
+      const total = att.questions.length;
+      const score10 = Number(((correctCount / total) * 10).toFixed(2));
+      const percent = Math.round((correctCount / total) * 100);
+
+      const record = {
+        id: String(Date.now()),
+        title: att.title,
+        startTime: att.startTime,
+        endTime,
+        durationSpentSec,
+        totalQuestions: total,
+        correctCount,
+        score10,
+        percent,
+        questions: att.questions,
+        answers: { ...att.answers }
+      };
+
+      state.history.unshift(record);
+      localStorage.setItem("ueh_kttc_history", JSON.stringify(state.history));
+      state.stats.completed += 1;
+
+      state.reviewAttempt = record;
+      state.reviewFilter = "all";
+      state.attempt = null;
+      state.screen = "review";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openHistoryReview(recordId) {
+      const found = state.history.find(h => h.id === recordId);
+      if (found) {
+        state.reviewAttempt = found;
+        state.reviewFilter = "all";
+        state.screen = "review";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    // =========================================================================
+    // RENDER BẢNG SỐ LIỆU TRONG ĐỀ BÀI
+    // =========================================================================
+    function renderTableHTML(table) {
+      if (!table) return "";
+      const ths = table.headers.map(h => `<th>${h}</th>`).join("");
+      const trs = table.rows.map(r => {
+        const tds = r.map((cell, i) => `<td class="${i > 0 ? 'font-medium' : ''}">${cell}</td>`).join("");
+        return `<tr>${tds}</tr>`;
+      }).join("");
+      return `
+        <div class="overflow-x-auto">
+          <table class="data-table">
+            <thead><tr>${ths}</tr></thead>
+            <tbody>${trs}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // RENDER CÁC MÀN HÌNH CHÍNH
+    // =========================================================================
+
+    // MÀN HÌNH 1: TRANG CHỦ / BẢNG ĐIỀU KHIỂN (Giống ảnh 1)
+    function renderDashboard() {
+      const presetRows = PRESET_EXAMS.map(exam => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between py-3.5 border-b border-gray-200 gap-3">
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 text-[#005566] shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <div onclick="openExamSetup('${exam.id}')" class="text-[14.5px] font-medium text-[#f26722] hover:underline cursor-pointer">
+                ${exam.title}
+              </div>
+              <div class="text-[12.5px] text-gray-500 mt-0.5">${exam.subtitle}</div>
+            </div>
+          </div>
+          <div class="shrink-0 self-end sm:self-center">
+            <button onclick="openExamSetup('${exam.id}')" class="${exam.isPrimary ? 'btn-ueh-teal' : 'btn-ueh-light'} text-[13px] px-3.5 py-1.5">
+              Vào đề thi
+            </button>
+          </div>
+        </div>
+      `).join("");
+
+      const customRows = state.customBanks.map(cb => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between py-3.5 border-b border-gray-200 gap-3">
+          <div class="flex items-start gap-3">
+            <div class="mt-0.5 text-[#005566] shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+              </svg>
+            </div>
+            <div>
+              <div onclick="openExamSetup('custom-${cb.id}')" class="text-[14.5px] font-medium text-[#f26722] hover:underline cursor-pointer">
+                ${cb.title}
+              </div>
+              <div class="text-[12.5px] text-gray-500 mt-0.5">${cb.questions.length} câu hỏi do bạn tạo</div>
+            </div>
+          </div>
+          <div class="shrink-0 self-end sm:self-center">
+            <button onclick="openExamSetup('custom-${cb.id}')" class="btn-ueh-light text-[13px] px-3.5 py-1.5">Vào đề thi</button>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <!-- Breadcrumb -->
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Bảng điều khiển</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái (9 cols) -->
+          <div class="lg:col-span-9 bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+            <h1 class="text-[22px] font-bold text-[#333] mb-4">
+              <span class="page-title-underline">HỆ THỐNG LUYỆN THI TRỰC TUYẾN</span>
+            </h1>
+            <p class="text-[13.5px] text-gray-700 mb-5">
+              Luyện thi kết thúc học phần trong môi trường mô phỏng. Chọn đề có sẵn hoặc tạo phòng thi từ đề của bạn.
+            </p>
+
+            <!-- Khối học phần Kế toán tài chính căn bản -->
+            <div class="mb-7">
+              <div class="section-banner">Kế toán tài chính căn bản</div>
+              <p class="text-[12.5px] text-gray-600 mb-2">
+                Cấu trúc đề ôn tập chuẩn: 40 câu, 60 phút. Đầy đủ câu hỏi lý thuyết và bảng số liệu tính toán kèm lời giải chi tiết.
+              </p>
+              <div class="border-t border-gray-200">
+                ${presetRows}
+              </div>
+            </div>
+
+            <!-- Khối Đề thi cá nhân -->
+            <div class="mb-6">
+              <div class="section-banner">Đề thi cá nhân</div>
+              <div class="border-t border-gray-200">
+                ${customRows}
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between py-3.5 border-b border-gray-200 gap-3">
+                  <div class="flex items-start gap-3">
+                    <div class="mt-0.5 text-[#005566] shrink-0">
+                      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div onclick="navigateTo('custom')" class="text-[14.5px] font-medium text-[#f26722] hover:underline cursor-pointer">
+                        Tải đề và thiết lập phòng thi
+                      </div>
+                      <div class="text-[12.5px] text-gray-500 mt-0.5">
+                        Tự chọn môn học, thời gian, số câu và đáp án. Nội dung đề được xử lý trực tiếp trong trình duyệt.
+                      </div>
+                    </div>
+                  </div>
+                  <div class="shrink-0 self-end sm:self-center">
+                    <button onclick="navigateTo('custom')" class="btn-ueh-light text-[13px] px-3.5 py-1.5">Tạo đề</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-[12px] text-gray-500 italic">
+              Đáp án và lời giải chi tiết trong ngân hàng 40 câu được biên soạn bám sát chuẩn mực kế toán quốc tế (IFRS/IAS) và đề ôn tập học phần của Khoa Kế toán UEH.
+            </p>
+          </div>
+
+          <!-- Cột phải (3 cols) -->
+          <div class="lg:col-span-3 space-y-5">
+            <!-- Box Thống kê truy cập -->
+            <div class="bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+              <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+                <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"></path>
+                  </svg>
+                </div>
+                <span class="font-bold text-[15px] text-gray-800">Thống kê truy cập</span>
+              </div>
+              <div class="space-y-2.5 text-[13px]">
+                <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                  <span class="text-gray-700">Đang trực tuyến</span>
+                  <span class="font-bold text-[#005566]">1</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                  <span class="text-gray-700">Truy cập hôm nay</span>
+                  <span class="font-bold text-[#005566]">${state.stats.today}</span>
+                </div>
+                <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                  <span class="text-gray-700">Tổng lượt truy cập</span>
+                  <span class="font-bold text-[#005566]">${state.stats.total.toLocaleString("vi-VN")}</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-gray-700">Lượt hoàn thành bài thi</span>
+                  <span class="font-bold text-[#005566]">${state.stats.completed.toLocaleString("vi-VN")}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Box Điều hướng -->
+            <div class="bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+              <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+                <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                  </svg>
+                </div>
+                <span class="font-bold text-[15px] text-gray-800">Điều hướng</span>
+              </div>
+              <ul class="space-y-2 text-[13.5px]">
+                <li>
+                  <span onclick="navigateTo('dashboard')" class="text-[#f26722] hover:underline cursor-pointer">Trang chủ hệ thống</span>
+                </li>
+                <li>
+                  <div class="text-[#f26722] font-medium">Học phần</div>
+                  <div onclick="openExamSetup('full-40')" class="pl-3 mt-1 text-gray-800 hover:text-[#005566] cursor-pointer">
+                    ↳ Kế toán tài chính căn bản
+                  </div>
+                </li>
+                <li>
+                  <span onclick="navigateTo('custom')" class="text-[#f26722] hover:underline cursor-pointer">Tạo đề thi cá nhân</span>
+                </li>
+                <li>
+                  <span onclick="navigateTo('history')" class="text-[#f26722] hover:underline cursor-pointer">Lịch sử luyện thi (${state.history.length})</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // MÀN HÌNH 2: THIẾT LẬP BÀI THI (Giống ảnh 2)
+    function renderSetup() {
+      const s = state.setup;
+      const maxQ = s.sourceQuestions.length;
+      const avgTime = (s.durationMinutes / Math.max(1, s.questionCount)).toFixed(2).replace(".", ",");
+
+      return `
+        <!-- Breadcrumb -->
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Kế toán tài chính căn bản</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Thiết lập bài thi</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái (9 cols) -->
+          <div class="lg:col-span-9 bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+            <h1 class="text-[22px] font-bold text-[#333] mb-5 border-b border-gray-200 pb-2">
+              <span class="page-title-underline">Thiết lập bài thi</span>
+            </h1>
+
+            <div class="space-y-5 text-[14px]">
+              <!-- Tên bài thi -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <label class="sm:col-span-3 font-semibold text-gray-700">Tên bài thi</label>
+                <div class="sm:col-span-9">
+                  <input type="text" value="${s.title.replace(/"/g, "&quot;")}"
+                    oninput="state.setup.title = this.value"
+                    class="w-full max-w-[480px] border border-gray-300 rounded px-3 py-2 focus:outline-none focus:border-[#005566]" />
+                </div>
+              </div>
+
+              <!-- Chế độ làm bài -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
+                <label class="sm:col-span-3 font-semibold text-gray-700 pt-1">Chế độ làm bài</label>
+                <div class="sm:col-span-9 space-y-2">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="examMode" value="exam" ${s.mode === "exam" ? "checked" : ""}
+                      onchange="state.setup.mode = 'exam'; render();" class="accent-[#005566]" />
+                    <span>Thi mô phỏng có giới hạn thời gian</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="radio" name="examMode" value="practice" ${s.mode === "practice" ? "checked" : ""}
+                      onchange="state.setup.mode = 'practice'; render();" class="accent-[#005566]" />
+                    <span>Ôn tập không giới hạn thời gian, xem đáp án & lời giải ngay khi cần</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Thời gian làm bài -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
+                <label class="sm:col-span-3 font-semibold text-gray-700 pt-2">Thời gian làm bài</label>
+                <div class="sm:col-span-9">
+                  <div class="flex items-center gap-2">
+                    <input type="number" min="1" max="240" value="${s.durationMinutes}"
+                      ${s.mode === "practice" ? "disabled" : ""}
+                      oninput="state.setup.durationMinutes = parseInt(this.value) || 1; render();"
+                      class="w-24 border border-gray-300 rounded px-3 py-1.5 text-center disabled:bg-gray-100" />
+                    <span class="text-gray-700">phút</span>
+                  </div>
+                  <div class="flex flex-wrap gap-2 mt-2.5">
+                    ${[30, 45, 60, 90].map(m => `
+                      <button type="button"
+                        ${s.mode === "practice" ? "disabled" : ""}
+                        onclick="state.setup.durationMinutes = ${m}; render();"
+                        class="btn-ueh-light text-[12.5px] px-3 py-1 ${s.durationMinutes === m && s.mode === 'exam' ? 'border-[#005566] bg-teal-50 text-[#005566] font-semibold' : ''}">
+                        ${m} phút
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Số câu hỏi -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <label class="sm:col-span-3 font-semibold text-gray-700">Số câu hỏi</label>
+                <div class="sm:col-span-9 flex items-center gap-2">
+                  <input type="number" min="1" max="${maxQ}" value="${s.questionCount}"
+                    oninput="state.setup.questionCount = Math.min(${maxQ}, Math.max(1, parseInt(this.value) || 1)); render();"
+                    class="w-24 border border-gray-300 rounded px-3 py-1.5 text-center" />
+                  <span class="text-gray-600">/ ${maxQ} câu có nội dung</span>
+                </div>
+              </div>
+
+              <!-- Thang điểm -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <label class="sm:col-span-3 font-semibold text-gray-700">Thang điểm</label>
+                <div class="sm:col-span-9">
+                  <select class="w-full max-w-[360px] border border-gray-300 rounded px-3 py-2 bg-white">
+                    <option value="10">10 điểm</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Hiển thị câu hỏi -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                <label class="sm:col-span-3 font-semibold text-gray-700">Hiển thị câu hỏi</label>
+                <div class="sm:col-span-9">
+                  <select onchange="state.setup.displayMode = this.value"
+                    class="w-full max-w-[360px] border border-gray-300 rounded px-3 py-2 bg-white">
+                    <option value="single" ${s.displayMode === "single" ? "selected" : ""}>Một câu mỗi trang</option>
+                    <option value="all" ${s.displayMode === "all" ? "selected" : ""}>Tất cả câu hỏi trên một trang</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Tùy chọn -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-start">
+                <label class="sm:col-span-3 font-semibold text-gray-700 pt-0.5">Tùy chọn</label>
+                <div class="sm:col-span-9 space-y-2">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" ${s.shuffleQuestions ? "checked" : ""}
+                      onchange="state.setup.shuffleQuestions = this.checked" class="accent-[#005566]" />
+                    <span>Xáo trộn thứ tự câu hỏi</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" ${s.shuffleOptions ? "checked" : ""}
+                      onchange="state.setup.shuffleOptions = this.checked" class="accent-[#005566]" />
+                    <span>Xáo trộn phương án trả lời</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Banner thông báo -->
+            <div class="mt-6 bg-[#fcf8e3] border border-[#faebcc] text-[#8a6d3b] px-4 py-3 rounded text-[13px]">
+              Tất cả ${maxQ} câu hỏi trong bộ đề này đều có đáp án chuẩn và phần giải thích chi tiết từng bước tính toán.
+            </div>
+
+            <!-- Nút điều hướng -->
+            <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between">
+              <button onclick="navigateTo('dashboard')" class="btn-ueh-light">Quay lại</button>
+              <button onclick="startExam()" class="btn-ueh-teal font-semibold px-5">Bắt đầu làm bài</button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Thông tin đề thi (3 cols) -->
+          <div class="lg:col-span-3 bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+            <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+              <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+              </div>
+              <span class="font-bold text-[15px] text-gray-800">Thông tin đề thi</span>
+            </div>
+
+            <div class="text-[13.5px] font-semibold text-gray-800 mb-3">${s.title}</div>
+
+            <div class="space-y-2.5 text-[13px]">
+              <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                <span class="text-gray-700">Số câu nhận diện</span>
+                <span class="font-bold text-[#005566]">${maxQ}</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                <span class="text-gray-700">Câu có đáp án</span>
+                <span class="font-bold text-[#005566]">${maxQ}</span>
+              </div>
+              <div class="flex justify-between items-center border-b border-gray-300 pb-1.5">
+                <span class="text-gray-700">Thời gian trung bình</span>
+                <span class="font-bold text-[#005566]">${s.mode === "exam" ? avgTime + " phút/câu" : "Không giới hạn"}</span>
+              </div>
+            </div>
+
+            <p class="mt-3 text-[12px] text-gray-500 leading-relaxed">
+              Điểm tính theo thang 10 dựa trên số câu trả lời đúng trên tổng số câu đã chọn làm bài.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // COMPONENT KHỐI CÂU HỎI KHI ĐANG LÀM BÀI
+    function renderSingleQuestionAttemptCard(q, idx) {
+      const att = state.attempt;
+      const userSelected = att.answers[idx];
+      const isFlagged = !!att.flags[idx];
+      const isCheckedPractice = att.mode === "practice" && !!att.checkedPractice[idx];
+
+      const optionsHTML = q.options.map(opt => {
+        const isChecked = userSelected === opt.originalKey;
+        const isCorrectOpt = opt.originalKey === q.correctOriginalKey;
+        let rowBg = "hover:bg-gray-50";
+        if (isCheckedPractice) {
+          if (isCorrectOpt) rowBg = "bg-green-50 border border-green-300 rounded";
+          else if (isChecked && !isCorrectOpt) rowBg = "bg-red-50 border border-red-300 rounded";
+        }
+
+        return `
+          <label class="flex items-start gap-2.5 py-2 px-2.5 cursor-pointer transition-colors ${rowBg}">
+            <input type="radio" name="q_${idx}" value="${opt.originalKey}"
+              ${isChecked ? "checked" : ""}
+              onchange="selectAnswer(${idx}, '${opt.originalKey}')"
+              class="mt-1 accent-[#005566] cursor-pointer" />
+            <div class="text-[14.5px] leading-snug text-gray-800">
+              <span class="font-semibold">${opt.displayLetter.toLowerCase()}.</span> ${opt.text}
+            </div>
+          </label>
+        `;
+      }).join("");
+
+      const practiceFeedbackHTML = isCheckedPractice ? `
+        <div class="mt-4 bg-[#fcf8e3] border border-[#e6d598] rounded p-3.5 text-[13.5px] text-[#66512c]">
+          <div class="font-bold mb-1">
+            Đáp án tham khảo: ${q.options.find(o => o.originalKey === q.correctOriginalKey)?.displayLetter}. ${q.options.find(o => o.originalKey === q.correctOriginalKey)?.text}
+          </div>
+          <div class="whitespace-pre-line leading-relaxed text-gray-800 mt-1">${q.explanation}</div>
+        </div>
+      ` : "";
+
+      return `
+        <div id="q-card-${idx}" class="mb-6">
+          <!-- Header xám nhạt của câu hỏi (giống ảnh 3) -->
+          <div class="bg-[#f2f2f2] border border-gray-300 px-4 py-2.5 flex flex-wrap items-center gap-4 text-[13px] mb-4">
+            <span class="font-bold text-[15px] text-gray-800">Câu hỏi ${idx + 1}</span>
+            <span class="text-gray-600">${userSelected ? "Đã trả lời" : "Chưa trả lời"}</span>
+            <button type="button" onclick="toggleFlag(${idx})"
+              class="inline-flex items-center gap-1 cursor-pointer ${isFlagged ? "text-red-600 font-semibold" : "text-gray-600 hover:text-gray-900"}">
+              <span>⚑</span>
+              <span>${isFlagged ? "Bỏ cờ" : "Đặt cờ"}</span>
+            </button>
+            <span class="text-gray-500 text-[12px]">Câu gốc ${q.originalId} • ${q.section}</span>
+          </div>
+
+          <!-- Nội dung câu hỏi -->
+          <div class="pl-1 sm:pl-2">
+            <div class="text-[15px] text-gray-900 leading-relaxed font-normal mb-3">
+              ${q.question}
+            </div>
+
+            ${renderTableHTML(q.table)}
+
+            <div class="space-y-1 mt-3">
+              ${optionsHTML}
+            </div>
+
+            ${att.mode === "practice" ? `
+              <div class="mt-3">
+                <button type="button" onclick="checkPracticeAnswer(${idx})" class="btn-ueh-light text-[13px]">
+                  Xem đáp án & giải thích
+                </button>
+              </div>
+            ` : ""}
+
+            ${practiceFeedbackHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    // MÀN HÌNH 3: ĐANG LÀM BÀI THI (Giống ảnh 3)
+    function renderAttempt() {
+      const att = state.attempt;
+      const total = att.questions.length;
+      const answeredCount = Object.keys(att.answers).length;
+      const curIdx = att.currentIndex;
+
+      // Grid bảng câu hỏi cột phải
+      const gridButtons = att.questions.map((q, idx) => {
+        const isAnswered = !!att.answers[idx];
+        const isFlagged = !!att.flags[idx];
+        const isCurrent = att.displayMode === "single" && idx === curIdx;
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="qn-btn ${isAnswered ? "answered" : ""} ${isFlagged ? "flagged" : ""} ${isCurrent ? "current" : ""}">
+            <div class="qn-btn-top">${idx + 1}</div>
+            <div class="qn-btn-bottom"></div>
+          </button>
+        `;
+      }).join("");
+
+      let questionsAreaHTML = "";
+      if (att.displayMode === "single") {
+        questionsAreaHTML = `
+          ${renderSingleQuestionAttemptCard(att.questions[curIdx], curIdx)}
+          <div class="mt-8 pt-4 border-t border-gray-200 flex items-center justify-between">
+            <div>
+              ${curIdx > 0 ? `<button type="button" onclick="jumpToQuestion(${curIdx - 1})" class="btn-ueh-light">‹ Trang trước</button>` : ""}
+            </div>
+            <div>
+              ${curIdx < total - 1
+                ? `<button type="button" onclick="jumpToQuestion(${curIdx + 1})" class="btn-ueh-teal">Trang sau ›</button>`
+                : `<button type="button" onclick="goToSummary()" class="btn-ueh-teal">Kết thúc lần làm bài... ›</button>`}
+            </div>
+          </div>
+        `;
+      } else {
+        questionsAreaHTML = `
+          ${att.questions.map((q, idx) => renderSingleQuestionAttemptCard(q, idx)).join('<hr class="my-6 border-gray-200" />')}
+          <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end">
+            <button type="button" onclick="goToSummary()" class="btn-ueh-teal">Kết thúc lần làm bài... ›</button>
+          </div>
+        `;
+      }
+
+      return `
+        <!-- Breadcrumb -->
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span>Kế toán tài chính căn bản</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Đang làm bài</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái (9 cols) -->
+          <div class="lg:col-span-9 bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+            <h1 class="text-[22px] font-bold text-[#333] mb-3">
+              <span class="page-title-underline">${att.title}</span>
+            </h1>
+            <div class="text-[12.5px] text-gray-500 mb-5">
+              ${att.mode === "exam" ? `${Math.round(att.totalSeconds / 60)} phút` : "Chế độ ôn tập"} - ${total} câu hỏi
+            </div>
+
+            ${questionsAreaHTML}
+          </div>
+
+          <!-- Cột phải: Đồng hồ & Bảng câu hỏi (3 cols) -->
+          <div class="lg:col-span-3 space-y-4 lg:sticky lg:top-4">
+            <!-- Box Thời gian còn lại -->
+            <div class="bg-[#fdf3ee] border border-[#f5c6af] px-4 py-3 rounded-sm flex items-center justify-between">
+              <span class="text-[13px] text-gray-700">Thời gian còn lại</span>
+              <span id="countdown-clock" class="text-[19px] font-bold text-[#e65100] font-mono">
+                ${att.mode === "exam" ? formatTimeSeconds(att.remainingSeconds) : "∞"}
+              </span>
+            </div>
+
+            <!-- Box Bảng câu hỏi -->
+            <div class="bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+              <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+                <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center font-bold text-sm shrink-0">
+                  ✱
+                </div>
+                <span class="font-bold text-[15px] text-gray-800">Bảng câu hỏi</span>
+              </div>
+
+              <!-- Lưới số câu hỏi -->
+              <div class="grid grid-cols-7 gap-1.5 mb-3">
+                ${gridButtons}
+              </div>
+
+              <!-- Chú thích -->
+              <div class="flex flex-wrap items-center gap-3 text-[11.5px] text-gray-600 mb-2">
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-[#6c757d] inline-block"></span> Đã trả lời
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-white border border-gray-400 inline-block"></span> Chưa trả lời
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 border border-[#dc3545] inline-block relative"></span> Đặt cờ
+                </span>
+              </div>
+
+              <div class="text-[12.5px] font-semibold text-gray-700 pb-3 mb-3 border-b border-gray-300">
+                Đã trả lời ${answeredCount} / ${total}
+              </div>
+
+              <div class="space-y-2 text-[13px]">
+                <div>
+                  <span onclick="toggleAttemptDisplayMode()" class="text-[#f26722] hover:underline cursor-pointer">
+                    ${att.displayMode === "single" ? "Hiển thị tất cả câu hỏi" : "Hiển thị một câu mỗi trang"}
+                  </span>
+                </div>
+                <div>
+                  <span onclick="goToSummary()" class="text-[#f26722] hover:underline cursor-pointer font-medium">
+                    Kết thúc lần làm bài...
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // MÀN HÌNH 4: TÓM TẮT LẦN LÀM BÀI (Giống ảnh 4)
+    function renderSummary() {
+      const att = state.attempt;
+      const total = att.questions.length;
+      const answeredCount = Object.keys(att.answers).length;
+
+      const rowsHTML = att.questions.map((q, idx) => {
+        const isAnswered = !!att.answers[idx];
+        const isFlagged = !!att.flags[idx];
+        return `
+          <tr class="border-b border-gray-200 hover:bg-gray-50">
+            <td class="py-2.5 px-3">
+              <span onclick="jumpToQuestion(${idx})" class="text-[#f26722] hover:underline cursor-pointer font-medium">
+                Câu ${idx + 1} ${isFlagged ? '<span class="text-red-600 ml-1">⚑</span>' : ""}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right text-[13.5px] ${isAnswered ? "text-gray-800 font-medium" : "text-gray-500"}">
+              ${isAnswered ? "Đã lưu câu trả lời" : "Chưa trả lời"}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const gridButtons = att.questions.map((q, idx) => {
+        const isAnswered = !!att.answers[idx];
+        const isFlagged = !!att.flags[idx];
+        return `
+          <button type="button" onclick="jumpToQuestion(${idx})"
+            class="qn-btn ${isAnswered ? "answered" : ""} ${isFlagged ? "flagged" : ""}">
+            <div class="qn-btn-top">${idx + 1}</div>
+            <div class="qn-btn-bottom"></div>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <!-- Breadcrumb -->
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Tóm tắt bài làm</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái (9 cols) -->
+          <div class="lg:col-span-9 bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+            <h1 class="text-[22px] font-bold text-[#333] mb-4 border-b border-gray-200 pb-2">
+              <span class="page-title-underline">Tóm tắt lần làm bài</span>
+            </h1>
+
+            <p class="text-[13.5px] text-gray-700 mb-4">
+              Đã trả lời ${answeredCount} / ${total} câu hỏi. Bạn có thể quay lại những câu chưa hoàn thành trước khi nộp.
+            </p>
+
+            <table class="w-full border-collapse text-[14px] mb-6">
+              <tbody>
+                ${rowsHTML}
+              </tbody>
+            </table>
+
+            <div class="flex items-center justify-between pt-2">
+              <button type="button" onclick="jumpToQuestion(0)" class="btn-ueh-light">Quay lại làm bài</button>
+              <button type="button" onclick="openSubmitModal()" class="btn-ueh-orange font-semibold">Nộp bài và kết thúc</button>
+            </div>
+          </div>
+
+          <!-- Cột phải (3 cols) -->
+          <div class="lg:col-span-3 space-y-4 lg:sticky lg:top-4">
+            <div class="bg-[#fdf3ee] border border-[#f5c6af] px-4 py-3 rounded-sm flex items-center justify-between">
+              <span class="text-[13px] text-gray-700">Thời gian còn lại</span>
+              <span id="countdown-clock" class="text-[19px] font-bold text-[#e65100] font-mono">
+                ${att.mode === "exam" ? formatTimeSeconds(att.remainingSeconds) : "∞"}
+              </span>
+            </div>
+
+            <div class="bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+              <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+                <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center font-bold text-sm shrink-0">
+                  ✱
+                </div>
+                <span class="font-bold text-[15px] text-gray-800">Bảng câu hỏi</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1.5">
+                ${gridButtons}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // MÀN HÌNH 5: KẾT QUẢ BÀI THI & XEM LẠI BÀI (Giống ảnh 6)
+    function renderReview() {
+      const rev = state.reviewAttempt;
+      if (!rev) return renderDashboard();
+
+      const filter = state.reviewFilter; // all | wrong | correct
+      const wrongCount = rev.totalQuestions - rev.correctCount;
+
+      const filteredQuestions = rev.questions.filter((q, idx) => {
+        const userAns = rev.answers[idx];
+        const isRight = userAns && userAns === q.correctOriginalKey;
+        if (filter === "wrong") return !isRight;
+        if (filter === "correct") return isRight;
+        return true;
+      });
+
+      const questionCardsHTML = filteredQuestions.length === 0 ? `
+        <div class="bg-green-50 border border-green-200 text-green-800 p-4 rounded text-[14px]">
+          Không có câu hỏi nào trong bộ lọc này!
+        </div>
+      ` : filteredQuestions.map(q => {
+        const idx = q.index;
+        const userAns = rev.answers[idx];
+        const isRight = userAns && userAns === q.correctOriginalKey;
+        const correctOptObj = q.options.find(o => o.originalKey === q.correctOriginalKey);
+
+        let statusText = "Chưa trả lời";
+        let statusClass = "text-gray-600";
+        if (userAns) {
+          if (isRight) {
+            statusText = "Đúng";
+            statusClass = "text-green-700 font-semibold";
+          } else {
+            statusText = "Sai";
+            statusClass = "text-red-700 font-semibold";
+          }
+        }
+
+        const optionsHTML = q.options.map(opt => {
+          const isUserChoice = userAns === opt.originalKey;
+          const isCorrectChoice = opt.originalKey === q.correctOriginalKey;
+
+          let rowStyle = "bg-white";
+          let iconBadge = "";
+          if (isCorrectChoice) {
+            rowStyle = "bg-[#d4edda] text-[#155724] font-medium rounded-xs";
+            iconBadge = `<span class="ml-2 font-bold text-green-700">✓</span>`;
+          } else if (isUserChoice && !isCorrectChoice) {
+            rowStyle = "bg-[#f8d7da] text-[#721c24] rounded-xs";
+            iconBadge = `<span class="ml-2 font-bold text-red-700">✗</span>`;
+          }
+
+          return `
+            <div class="flex items-start gap-2.5 py-2 px-3 ${rowStyle}">
+              <input type="radio" disabled ${isUserChoice ? "checked" : ""} class="mt-1" />
+              <div class="text-[14.5px] leading-snug flex-1">
+                <span>${opt.displayLetter.toLowerCase()}. ${opt.text}</span>
+                ${iconBadge}
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div id="rev-q-${idx}" class="mb-7">
+            <!-- Header câu hỏi -->
+            <div class="bg-[#f2f2f2] border border-gray-300 px-4 py-2.5 flex flex-wrap items-center gap-4 text-[13px] mb-4">
+              <span class="font-bold text-[15px] text-gray-800">Câu hỏi ${idx + 1}</span>
+              <span class="${statusClass}">${statusText}</span>
+              <span class="text-gray-500 text-[12px]">Câu gốc ${q.originalId} • ${q.section}</span>
+            </div>
+
+            <!-- Đề bài & Bảng số liệu -->
+            <div class="pl-1 sm:pl-2">
+              <div class="text-[15px] text-gray-900 leading-relaxed mb-3">
+                ${q.question}
+              </div>
+
+              ${renderTableHTML(q.table)}
+
+              <div class="space-y-1.5 mt-3">
+                ${optionsHTML}
+              </div>
+
+              <!-- Khung vàng đáp án tham khảo & lời giải chi tiết (giống ảnh 6) -->
+              <div class="mt-4 bg-[#fcf8e3] border border-[#e6d598] rounded-xs p-3.5 text-[13.5px]">
+                <div class="font-bold text-[#66512c] mb-1">
+                  Đáp án tham khảo: ${correctOptObj ? `${correctOptObj.displayLetter}. ${correctOptObj.text}` : q.correctOriginalKey}
+                </div>
+                <div class="text-gray-800 whitespace-pre-line leading-relaxed mt-1.5">
+                  ${q.explanation}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Bảng câu hỏi cột phải (Xanh lá ✓ nếu đúng, Đỏ ✗ nếu sai/bỏ trống)
+      const reviewGridButtons = rev.questions.map((q, idx) => {
+        const userAns = rev.answers[idx];
+        const isRight = userAns && userAns === q.correctOriginalKey;
+        return `
+          <button type="button" onclick="scrollToReviewQuestion(${idx})"
+            class="qn-btn ${isRight ? "review-correct" : "review-wrong"}">
+            <div class="qn-btn-top">${idx + 1}</div>
+            <div class="qn-btn-bottom">${isRight ? "✓" : "✗"}</div>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <!-- Breadcrumb -->
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('history')">Kết quả bài thi</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Xem lại</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Cột trái (9 cols) -->
+          <div class="lg:col-span-9 bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+            <h1 class="text-[22px] font-bold text-[#333] mb-4">
+              <span class="page-title-underline">${rev.title}</span>
+            </h1>
+
+            <!-- Bảng thống kê kết quả chi tiết (giống ảnh 6) -->
+            <table class="summary-result-table">
+              <tbody>
+                <tr>
+                  <th>Bắt đầu vào lúc</th>
+                  <td>${formatDateTime(rev.startTime)}</td>
+                </tr>
+                <tr>
+                  <th>Trạng thái</th>
+                  <td>Đã xong</td>
+                </tr>
+                <tr>
+                  <th>Kết thúc lúc</th>
+                  <td>${formatDateTime(rev.endTime)}</td>
+                </tr>
+                <tr>
+                  <th>Thời gian thực hiện</th>
+                  <td>${formatTimeSeconds(rev.durationSpentSec)}</td>
+                </tr>
+                <tr>
+                  <th>Số câu đúng</th>
+                  <td>${rev.correctCount} trên ${rev.totalQuestions} câu có đáp án</td>
+                </tr>
+                <tr>
+                  <th>Điểm</th>
+                  <td><strong>${rev.score10}</strong> trên 10 (<strong>${rev.percent}%</strong>)</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- Thanh nút lọc chế độ xem lại -->
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-200">
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="state.reviewFilter = 'all'; render();"
+                  class="${filter === "all" ? "btn-ueh-teal" : "btn-ueh-light"} text-[13px]">
+                  Tất cả câu hỏi (${rev.totalQuestions})
+                </button>
+                <button type="button" onclick="state.reviewFilter = 'wrong'; render();"
+                  class="${filter === "wrong" ? "btn-ueh-teal" : "btn-ueh-light"} text-[13px]">
+                  Chỉ câu sai và chưa trả lời (${wrongCount})
+                </button>
+                <button type="button" onclick="state.reviewFilter = 'correct'; render();"
+                  class="${filter === "correct" ? "btn-ueh-teal" : "btn-ueh-light"} text-[13px]">
+                  Chỉ câu đúng (${rev.correctCount})
+                </button>
+              </div>
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-ueh-light text-[13px]">
+                Hoàn thành việc xem lại
+              </button>
+            </div>
+
+            <!-- Danh sách câu hỏi xem lại -->
+            <div>
+              ${questionCardsHTML}
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-200 flex justify-between items-center">
+              <button type="button" onclick="openExamSetup('full-40')" class="btn-ueh-teal text-[13.5px]">
+                Làm lại đề này
+              </button>
+              <button type="button" onclick="navigateTo('dashboard')" class="btn-ueh-light text-[13.5px]">
+                Hoàn thành việc xem lại
+              </button>
+            </div>
+          </div>
+
+          <!-- Cột phải: Bảng câu hỏi xem lại (3 cols) -->
+          <div class="lg:col-span-3 space-y-4 lg:sticky lg:top-4">
+            <div class="bg-[#efefef] border border-gray-200 p-4 rounded-sm">
+              <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-gray-300">
+                <div class="w-6 h-6 bg-[#f26722] text-white rounded-xs flex items-center justify-center font-bold text-sm shrink-0">
+                  ✱
+                </div>
+                <span class="font-bold text-[15px] text-gray-800">Bảng câu hỏi</span>
+              </div>
+
+              <div class="grid grid-cols-7 gap-1.5 mb-3">
+                ${reviewGridButtons}
+              </div>
+
+              <div class="flex items-center gap-3 text-[12px] text-gray-700 pb-3 mb-3 border-b border-gray-300">
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-[#2e7d32] inline-block"></span> Đúng (${rev.correctCount})
+                </span>
+                <span class="inline-flex items-center gap-1">
+                  <span class="w-2.5 h-2.5 bg-[#c62828] inline-block"></span> Sai / bỏ trống (${wrongCount})
+                </span>
+              </div>
+
+              <div>
+                <span onclick="navigateTo('dashboard')" class="text-[#f26722] hover:underline cursor-pointer text-[13px]">
+                  Hoàn thành việc xem lại
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function scrollToReviewQuestion(idx) {
+      if (state.reviewFilter !== "all") {
+        state.reviewFilter = "all";
+        render();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`rev-q-${idx}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 50);
+    }
+
+    // MÀN HÌNH LỊCH SỬ LUYỆN THI
+    function renderHistory() {
+      const rows = state.history.length === 0 ? `
+        <tr>
+          <td colspan="6" class="py-8 text-center text-gray-500">
+            Bạn chưa có lượt làm bài nào. Hãy chọn một đề thi ở Trang chủ để bắt đầu!
+          </td>
+        </tr>
+      ` : state.history.map((h, i) => `
+        <tr class="border-b border-gray-200 hover:bg-gray-50 text-[13.5px]">
+          <td class="py-3 px-3 font-medium text-gray-700">${state.history.length - i}</td>
+          <td class="py-3 px-3 font-medium text-[#005566]">${h.title}</td>
+          <td class="py-3 px-3 text-gray-600">${formatDateTime(h.endTime)}</td>
+          <td class="py-3 px-3 text-center">${h.correctCount}/${h.totalQuestions}</td>
+          <td class="py-3 px-3 text-center font-bold ${h.score10 >= 5 ? "text-green-700" : "text-red-600"}">
+            ${h.score10} / 10
+          </td>
+          <td class="py-3 px-3 text-right">
+            <button onclick="openHistoryReview('${h.id}')" class="btn-ueh-teal text-[12.5px] px-3 py-1">
+              Xem lại bài
+            </button>
+          </td>
+        </tr>
+      `).join("");
+
+      return `
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Lịch sử luyện thi</span>
+        </div>
+
+        <div class="bg-white p-5 sm:p-6 border border-gray-200 rounded-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h1 class="text-[22px] font-bold text-[#333]">
+              <span class="page-title-underline">LỊCH SỬ LUYỆN THI</span>
+            </h1>
+            ${state.history.length > 0 ? `
+              <button onclick="state.history = []; localStorage.removeItem('ueh_kttc_history'); render(); showToast('Đã xóa lịch sử làm bài');"
+                class="btn-ueh-light text-[12.5px]">
+                Xóa lịch sử
+              </button>
+            ` : ""}
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-[#efefef] border-b border-gray-300 text-[13px] text-gray-700">
+                  <th class="py-2.5 px-3">Lần</th>
+                  <th class="py-2.5 px-3">Tên đề thi</th>
+                  <th class="py-2.5 px-3">Hoàn thành lúc</th>
+                  <th class="py-2.5 px-3 text-center">Số câu đúng</th>
+                  <th class="py-2.5 px-3 text-center">Điểm số</th>
+                  <th class="py-2.5 px-3 text-right">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // MÀN HÌNH TẠO ĐỀ CÁ NHÂN
+    function renderCustomExam() {
+      return `
+        <div class="text-[12.5px] text-gray-500 mb-3">
+          <span class="hover:underline cursor-pointer" onclick="navigateTo('dashboard')">Trang chủ</span>
+          <span class="mx-1.5">›</span>
+          <span class="text-gray-700">Tạo đề cá nhân</span>
+        </div>
+
+        <div class="bg-white p-5 sm:p-6 border border-gray-200 rounded-sm max-w-[900px]">
+          <h1 class="text-[22px] font-bold text-[#333] mb-4">
+            <span class="page-title-underline">TẠO ĐỀ THI CÁ NHÂN</span>
+          </h1>
+          <p class="text-[13.5px] text-gray-600 mb-4">
+            Dán nội dung câu hỏi trắc nghiệm theo định dạng chuẩn bên dưới để tạo phòng thi mô phỏng riêng trên trình duyệt.
+          </p>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-[13.5px] font-semibold text-gray-700 mb-1">Tên bộ đề cá nhân</label>
+              <input id="custom-title" type="text" placeholder="Ví dụ: Đề ôn tập Chương Hàng tồn kho & Phải thu"
+                class="w-full border border-gray-300 rounded px-3 py-2 text-[14px]" />
+            </div>
+
+            <div>
+              <label class="block text-[13.5px] font-semibold text-gray-700 mb-1">
+                Nội dung câu hỏi (Mỗi câu bắt đầu bằng "Câu X:", các phương án A., B., C., D. và dòng "Đáp án: X")
+              </label>
+              <textarea id="custom-raw" rows="10"
+                placeholder="Câu 1: Nội dung câu hỏi mẫu?&#10;A. Phương án A&#10;B. Phương án B&#10;C. Phương án C&#10;D. Phương án D&#10;Đáp án: B&#10;Giải thích: Lời giải chi tiết..."
+                class="w-full border border-gray-300 rounded px-3 py-2 text-[13.5px] font-mono"></textarea>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <button onclick="navigateTo('dashboard')" class="btn-ueh-light">Quay lại</button>
+              <button onclick="parseAndSaveCustomExam()" class="btn-ueh-teal">Lưu và vào thiết lập thi</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function parseAndSaveCustomExam() {
+      const titleInput = document.getElementById("custom-title").value.trim() || "Đề thi cá nhân";
+      const raw = document.getElementById("custom-raw").value.trim();
+      if (!raw) {
+        showToast("Vui lòng nhập nội dung câu hỏi!");
+        return;
+      }
+
+      const blocks = raw.split(/(?=Câu\s+\d+\s*:)/i).map(b => b.trim()).filter(Boolean);
+      const parsed = [];
+
+      blocks.forEach((b, idx) => {
+        const lines = b.split("\n").map(l => l.trim()).filter(Boolean);
+        const qLine = lines[0].replace(/^Câu\s+\d+\s*:\s*/i, "");
+        const opts = [];
+        let correct = "A";
+        let explanation = "Đáp án do người dùng thiết lập.";
+
+        lines.slice(1).forEach(line => {
+          const optMatch = line.match(/^([A-D])\.\s*(.+)$/i);
+          const ansMatch = line.match(/^Đáp án\s*:\s*([A-D])/i);
+          const expMatch = line.match(/^Giải thích\s*:\s*(.+)$/i);
+          if (optMatch) {
+            opts.push({ key: optMatch[1].toUpperCase(), text: optMatch[2] });
+          } else if (ansMatch) {
+            correct = ansMatch[1].toUpperCase();
+          } else if (expMatch) {
+            explanation = expMatch[1];
+          }
+        });
+
+        if (opts.length >= 2) {
+          parsed.push({
+            id: idx + 1,
+            section: "Đề cá nhân",
+            question: qLine,
+            table: null,
+            options: opts,
+            correct,
+            explanation
+          });
+        }
+      });
+
+      if (parsed.length === 0) {
+        showToast("Không nhận diện được câu hỏi hợp lệ. Hãy kiểm tra lại định dạng!");
+        return;
+      }
+
+      const newBank = {
+        id: String(Date.now()),
+        title: titleInput,
+        questions: parsed
+      };
+      state.customBanks.unshift(newBank);
+      localStorage.setItem("ueh_kttc_custom_banks", JSON.stringify(state.customBanks));
+      showToast(`Đã tạo thành công bộ đề gồm ${parsed.length} câu!`);
+      openExamSetup("custom-" + newBank.id);
+    }
+
+    // =========================================================================
+    // MAIN RENDER LOOP
+    // =========================================================================
+    function render() {
+      updateNavActive();
+      const container = document.getElementById("app-container");
+      switch (state.screen) {
+        case "dashboard":
+          container.innerHTML = renderDashboard();
+          break;
+        case "setup":
+          container.innerHTML = renderSetup();
+          break;
+        case "attempt":
+          container.innerHTML = renderAttempt();
+          break;
+        case "summary":
+          container.innerHTML = renderSummary();
+          break;
+        case "review":
+          container.innerHTML = renderReview();
+          break;
+        case "history":
+          container.innerHTML = renderHistory();
+          break;
+        case "custom":
+          container.innerHTML = renderCustomExam();
+          break;
+        default:
+          container.innerHTML = renderDashboard();
+      }
+    }
+
+    // Khởi chạy ban đầu
+    window.addEventListener("DOMContentLoaded", () => {
+      render();
+    });
+  </script>
+</body>
+</html>
