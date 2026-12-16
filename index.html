@@ -5318,7 +5318,8 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
         score10,
         percent,
         questions: att.questions,
-        answers: { ...att.answers }
+        answers: { ...att.answers },
+        flags: { ...att.flags }
       };
 
       state.history.unshift(record);
@@ -5997,14 +5998,18 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
       const rev = state.reviewAttempt;
       if (!rev) return renderDashboard();
 
-      const filter = state.reviewFilter; // all | wrong | correct
+      const filter = state.reviewFilter; // all | wrong | correct | flagged
       const wrongCount = rev.totalQuestions - rev.correctCount;
+      const flagsMap = rev.flags || {};
+      const flaggedCount = rev.questions.filter((_, idx) => !!flagsMap[idx]).length;
 
       const filteredQuestions = rev.questions.filter((q, idx) => {
         const userAns = rev.answers[idx];
         const isRight = userAns && userAns === q.correctOriginalKey;
+        const isFlagged = !!flagsMap[idx];
         if (filter === "wrong") return !isRight;
         if (filter === "correct") return isRight;
+        if (filter === "flagged") return isFlagged;
         return true;
       });
 
@@ -6016,6 +6021,7 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
         const idx = q.index;
         const userAns = rev.answers[idx];
         const isRight = userAns && userAns === q.correctOriginalKey;
+        const isFlagged = !!flagsMap[idx];
         const correctOptObj = q.options.find(o => o.originalKey === q.correctOriginalKey);
 
         let statusText = "Chưa trả lời";
@@ -6061,6 +6067,7 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
             <div class="bg-[#f2f2f2] border border-gray-300 px-4 py-2.5 flex flex-wrap items-center gap-4 text-[13px] mb-4">
               <span class="font-bold text-[15px] text-gray-800">Câu hỏi ${idx + 1}</span>
               <span class="${statusClass}">${statusText}</span>
+              ${isFlagged ? `<span class="inline-flex items-center gap-1 text-red-600 font-semibold"><span>⚑</span><span>Đã đặt cờ</span></span>` : ""}
               <span class="text-gray-500 text-[12px]">Câu gốc ${q.originalId} • ${q.section}</span>
             </div>
 
@@ -6089,14 +6096,14 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
           </div>
         `;
       }).join("");
-
-      // Bảng câu hỏi cột phải (Xanh lá ✓ nếu đúng, Đỏ ✗ nếu sai/bỏ trống)
+      // Bảng câu hỏi cột phải (Xanh lá ✓ nếu đúng, Đỏ ✗ nếu sai/bỏ trống, kèm tam giác cờ nếu có)
       const reviewGridButtons = rev.questions.map((q, idx) => {
         const userAns = rev.answers[idx];
         const isRight = userAns && userAns === q.correctOriginalKey;
+        const isFlagged = !!flagsMap[idx];
         return `
           <button type="button" onclick="scrollToReviewQuestion(${idx})"
-            class="qn-btn ${isRight ? "review-correct" : "review-wrong"}">
+            class="qn-btn ${isRight ? "review-correct" : "review-wrong"} ${isFlagged ? "flagged" : ""}">
             <div class="qn-btn-top">${idx + 1}</div>
             <div class="qn-btn-bottom">${isRight ? "✓" : "✗"}</div>
           </button>
@@ -6165,6 +6172,10 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
                   class="${filter === "correct" ? "btn-ueh-teal" : "btn-ueh-light"} text-[13px]">
                   Chỉ câu đúng (${rev.correctCount})
                 </button>
+                <button type="button" onclick="state.reviewFilter = 'flagged'; render();"
+                  class="${filter === "flagged" ? "btn-ueh-teal" : "btn-ueh-light"} text-[13px]">
+                  ⚑ Chỉ câu đặt cờ (${flaggedCount})
+                </button>
               </div>
               <button type="button" onclick="navigateTo('dashboard')" class="btn-ueh-light text-[13px]">
                 Hoàn thành việc xem lại
@@ -6197,15 +6208,15 @@ Câu 500 (B). 20/(100 + 20) = 16,67%.
               </div>
 
               <div class="grid grid-cols-7 gap-1.5 mb-3">
-                ${reviewGridButtons}
-              </div>
-
-              <div class="flex items-center gap-3 text-[12px] text-gray-700 pb-3 mb-3 border-b border-gray-300">
+              <div class="flex flex-wrap items-center gap-3 text-[12px] text-gray-700 pb-3 mb-3 border-b border-gray-300">
                 <span class="inline-flex items-center gap-1">
                   <span class="w-2.5 h-2.5 bg-[#2e7d32] inline-block"></span> Đúng (${rev.correctCount})
                 </span>
                 <span class="inline-flex items-center gap-1">
                   <span class="w-2.5 h-2.5 bg-[#c62828] inline-block"></span> Sai / bỏ trống (${wrongCount})
+                </span>
+                <span class="inline-flex items-center gap-1 text-red-600 font-medium">
+                  <span>⚑</span> Đặt cờ (${flaggedCount})
                 </span>
               </div>
 
