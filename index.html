@@ -2034,13 +2034,2830 @@
     ].map((item, idx) => ({ ...item, id: idx + 1 }));
 
     // =========================================================================
-    // NGÂN HÀNG TỔNG HỢP TOÀN BỘ HỌC PHẦN (MÃ ĐỀ 01 + MÃ ĐỀ 02 + CHƯƠNG 1-10 + CÔ HẢI)
+    // DỮ LIỆU NGÂN HÀNG ĐỀ KẾ TOÁN TÀI CHÍNH 500 CÂU (GỘP TRONG 1 ĐỀ DUY NHẤT)
+    // =========================================================================
+    const RAW_NH500_TEXT = `
+Chương 1. Báo cáo tài chính và các chuẩn mực kế toán
+Câu 1. Đặc điểm chính của kế toán là gì?
+A. Xác định, đo lường và truyền đạt thông tin tài chính về đơn vị kinh tế cho các bên liên quan
+B. Lập kế hoạch, tổ chức và điều hành toàn bộ hoạt động sản xuất kinh doanh hằng ngày của đơn vị kinh tế
+C. Kiểm tra và xử phạt vi phạm về thuế
+D. Định giá cổ phiếu để tư vấn cho nhà đầu tư
+Câu 2. Trong quá trình phân bổ vốn, nhà đầu tư và chủ nợ sử dụng báo cáo tài chính chủ yếu để làm gì?
+A. Ra quyết định phân bổ nguồn vốn của mình
+B. Xác định số thuế doanh nghiệp phải nộp
+C. Điều hành hoạt động hằng ngày của doanh nghiệp
+D. Ban hành chuẩn mực kế toán
+Câu 3. Phân bổ vốn là quá trình:
+A. Phân chia vốn điều lệ cho các bộ phận trong doanh nghiệp
+B. Phân bổ chi phí khấu hao cho các kỳ kế toán
+C. Quyết định tỷ lệ chia lợi nhuận sau thuế giữa các cổ đông hiện hữu và quỹ đầu tư phát triển của một công ty
+D. Xác định tiền được phân bổ như thế nào và với chi phí bao nhiêu giữa các lợi ích cạnh tranh nhau
+Câu 4. Phát biểu nào đúng về xu hướng của thị trường tài chính thế giới hiện nay?
+A. Công ty nước ngoài không được niêm yết tại sàn chứng khoán quốc gia khác
+B. Nhu cầu về chuẩn mực kế toán chung ngày càng giảm
+C. Các thị trường ngày càng hội nhập và gắn kết với nhau hơn
+D. Các thị trường ngày càng tách biệt theo biên giới quốc gia
+Câu 5. XBRL được nhắc đến như một yếu tố của chuẩn mực chất lượng cao thuộc nhóm nào?
+A. Chương trình đào tạo người tham gia thị trường
+B. Chuẩn mực kiểm toán chung
+C. Hệ thống cung cấp thông tin chung
+D. Khung pháp lý về quản trị công ty
+Câu 6. Nội dung nào KHÔNG phải là yếu tố của chuẩn mực kế toán quốc tế chất lượng cao?
+A. Sử dụng một đồng tiền chung cho mọi quốc gia
+B. Phương pháp chung trong xem xét và thực thi quy định
+C. Yêu cầu công bố thông tin được quy định chung
+D. Chuẩn mực và thực hành kiểm toán chất lượng cao
+Câu 7. Mối quan hệ giữa kế toán tài chính và thuế được mô tả đúng nhất là:
+A. Kế toán tài chính phải tuân theo hoàn toàn cách xử lý của luật thuế
+B. Lợi nhuận kế toán luôn bằng thu nhập chịu thuế vì hai bên cùng sử dụng một bộ chứng từ và cách xử lý
+C. Số liệu kế toán là một cơ sở kê khai thuế nhưng hai bên có mục tiêu và cách xử lý khác biệt
+D. Kế toán tài chính và thuế không có bất kỳ liên hệ nào
+Câu 8. Kiểm toán độc lập có vai trò gì đối với báo cáo tài chính?
+A. Quyết định chính sách phân phối lợi nhuận của doanh nghiệp
+B. Trực tiếp lập và chịu trách nhiệm toàn bộ về báo cáo tài chính thay cho ban giám đốc doanh nghiệp
+C. Ban hành chuẩn mực kế toán áp dụng cho doanh nghiệp
+D. Đánh giá mức độ trung thực, hợp lý và nâng cao độ tin cậy của thông tin
+Câu 9. Trong quan hệ với thị trường chứng khoán, kế toán tài chính chủ yếu đóng vai trò:
+A. Cung cấp báo cáo tài chính để công ty niêm yết công bố thông tin hữu ích cho nhà đầu tư
+B. Ấn định giá cổ phiếu niêm yết
+C. Giám sát giao dịch cổ phiếu hằng ngày và xử phạt các hành vi thao túng giá trên thị trường chứng khoán
+D. Cấp phép niêm yết cho doanh nghiệp
+Câu 10. Theo mục tiêu của báo cáo tài chính, thông tin được cung cấp hữu ích chủ yếu cho:
+A. Đối thủ cạnh tranh trong cùng ngành
+B. Nhân viên phòng kế toán và kiểm toán nội bộ
+C. Nhà quản trị cấp cao và các trưởng bộ phận đang trực tiếp điều hành đơn vị báo cáo
+D. Nhà đầu tư, người cho vay và chủ nợ khác hiện tại và tiềm năng
+Câu 11. Báo cáo tài chính cho mục đích chung có đặc điểm nào?
+A. Chỉ lưu hành nội bộ trong đơn vị
+B. Chỉ phục vụ cơ quan thuế
+C. Cung cấp thông tin cho nhiều đối tượng sử dụng với chi phí hợp lý nhất
+D. Được thiết kế riêng theo yêu cầu cụ thể của từng nhà đầu tư và từng chủ nợ của doanh nghiệp
+Câu 12. Để đánh giá tính hữu ích cho việc ra quyết định, nhà đầu tư quan tâm đến khả năng tạo dòng tiền thuần và:
+A. Mức lương của từng nhà quản trị
+B. Khả năng bộ phận kế toán lựa chọn phần mềm phù hợp để lập báo cáo nhanh hơn
+C. Số lượng nhân viên kế toán của đơn vị
+D. Khả năng nhà quản trị bảo vệ và nâng cao giá trị vốn đầu tư
+Câu 13. Vì sao kế toán dồn tích được sử dụng khi lập báo cáo tài chính?
+A. Vì dòng tiền thu chi trong kỳ không cung cấp bất kỳ thông tin nào có ích cho người sử dụng báo cáo
+B. Cho chỉ báo tốt hơn cơ sở tiền về khả năng tạo ra dòng tiền của đơn vị
+C. Vì doanh thu chỉ được ghi nhận khi đã thu tiền
+D. Vì giúp loại bỏ mọi ước tính kế toán
+Câu 14. Tổ chức nào ban hành Chuẩn mực Báo cáo tài chính quốc tế (IFRS)?
+A. Hội đồng Chuẩn mực Kế toán Quốc tế (IASB)
+B. Ủy ban Chứng khoán và Giao dịch Hoa Kỳ (SEC)
+C. Tổ chức quốc tế các Ủy ban Chứng khoán (IOSCO)
+D. Hội đồng Chuẩn mực Kế toán Tài chính Hoa Kỳ (FASB)
+Câu 15. Phát biểu nào đúng về IOSCO?
+A. Không trực tiếp ban hành chuẩn mực kế toán nhưng khuyến khích sử dụng IFRS
+B. Là ủy ban diễn giải thuộc IASB
+C. Là tổ chức kiểm toán độc lập toàn cầu
+D. Là cơ quan trực tiếp soạn thảo, ban hành và bắt buộc các quốc gia áp dụng IFRS
+Câu 16. Hai tổ chức có vai trò quan trọng trong quá trình thiết lập chuẩn mực kế toán quốc tế là:
+A. IOSCO và Sàn chứng khoán Luân Đôn
+B. IASB và IOSCO
+C. FASB và Quỹ Tiền tệ Quốc tế
+D. IASB và Ngân hàng Thế giới
+Câu 17. Cơ quan nào sau đây KHÔNG thuộc cấu trúc tổ chức thiết lập chuẩn mực quốc tế của IASB?
+A. Ủy ban Diễn giải IFRS (IFRS Interpretations Committee)
+B. Quỹ IFRS với các Ủy viên quản trị (Trustees)
+C. Hội đồng Tư vấn IFRS (IFRS Advisory Council)
+D. Ủy ban So sánh IFRS (IFRS Comparison Committee)
+Câu 18. Trong cấu trúc của IASB, cơ quan nào bổ nhiệm và giám sát các Ủy viên quản trị của Quỹ IFRS?
+A. Hội đồng Giám sát (Monitoring Board)
+B. Ủy ban Diễn giải IFRS
+C. Công ty kiểm toán độc lập
+D. Hội đồng Tư vấn IFRS
+Câu 19. Đặc điểm nào thuộc quy trình ban hành chuẩn mực (due process) của IASB?
+A. Gắn kết với nhà đầu tư, nhà lập quy, doanh nghiệp và kế toán ở mỗi giai đoạn
+B. Hội đồng tự thảo luận kín và quyết định mà không cần lấy ý kiến từ các bên liên quan ở bất kỳ giai đoạn nào
+C. Do chính phủ một quốc gia phê duyệt cuối cùng
+D. Ban hành ngay chuẩn mực mà không cần dự thảo
+Câu 20. IFRS là viết tắt của:
+A. Independent Financial Reporting Standards
+B. International Federation of Reporting Services
+C. Integrated Financial Reporting Services
+D. International Financial Reporting Standards
+Câu 21. “Khoảng cách kỳ vọng” trong kế toán là khoảng cách giữa:
+A. Lợi nhuận kế toán theo chuẩn mực và thu nhập chịu thuế theo luật thuế thu nhập doanh nghiệp
+B. Lợi nhuận kế hoạch và lợi nhuận thực tế
+C. Giá gốc và giá trị hợp lý của tài sản
+D. Điều công chúng nghĩ kế toán nên làm và điều kế toán nghĩ họ có thể làm
+Câu 22. Vấn đề nào được xem là thách thức đối với báo cáo tài chính hiện nay?
+A. Thiếu các đo lường phi tài chính và thông tin hướng tới tương lai
+B. Tài sản vô hình được ghi nhận quá đầy đủ
+C. Báo cáo tài chính được công bố quá thường xuyên và chứa quá nhiều thông tin hướng tới tương lai
+D. Công chúng kỳ vọng quá ít vào kế toán
+Câu 23. Theo quan điểm về IFRS trong môi trường chính trị, IASB nên ban hành chuẩn mực dựa trên:
+A. Yêu cầu của nhóm lợi ích có ảnh hưởng chính trị và kinh tế mạnh nhất tại thời điểm ban hành
+B. Nghiên cứu đúng đắn và khung khái niệm gắn với bối cảnh thực tại
+C. Đề nghị của doanh nghiệp có doanh thu cao nhất
+D. Động cơ chính trị của các quốc gia lớn
+Câu 24. Vì sao các nhóm lợi ích thường lên tiếng đối với dự thảo chuẩn mực kế toán?
+A. Vì họ chịu trách nhiệm kiểm toán dự thảo
+B. Vì chuẩn mực không ảnh hưởng gì đến số liệu công bố
+C. Vì quy định kế toán có thể gây ra hệ quả kinh tế đối với họ
+D. Vì họ có quyền trực tiếp ban hành chuẩn mực
+Câu 25. Phát biểu nào đúng về đạo đức trong kế toán tài chính?
+A. Áp lực lợi nhuận ngắn hạn không ảnh hưởng đến kế toán
+B. Đạo đức chỉ cần thiết đối với kiểm toán viên
+C. Năng lực kỹ thuật chưa đủ khi đối mặt với quyết định đạo đức
+D. IFRS luôn đưa ra câu trả lời cho mọi tình huống đạo đức
+Câu 26. Việt Nam công bố lộ trình áp dụng IFRS theo văn bản nào?
+A. Quyết định 345 năm 2020
+B. Thông tư 133 năm 2016
+C. Luật Kế toán năm 2003
+D. Thông tư 200 năm 2014
+Câu 27. Báo cáo tài chính cho mục đích chung được lập chủ yếu cho:
+A. Người sử dụng bên trong doanh nghiệp
+B. Người sử dụng bên ngoài doanh nghiệp
+C. Kiểm toán viên nội bộ
+D. Riêng cơ quan thống kê
+Câu 28. Tài liệu nào là công bố thông tin nhưng KHÔNG phải là báo cáo tài chính?
+A. Thuyết minh báo cáo tài chính
+B. Thư của Chủ tịch Hội đồng quản trị
+C. Báo cáo lưu chuyển tiền tệ
+D. Báo cáo tình hình tài chính
+Câu 29. Thông tin kế toán quản trị khác thông tin kế toán tài chính chủ yếu ở điểm nào?
+A. Phải lập theo IFRS
+B. Được nhà quản lý dùng để lập kế hoạch và kiểm soát hoạt động nội bộ
+C. Bắt buộc công bố rộng rãi trên thị trường chứng khoán
+D. Được nhà đầu tư và chủ nợ bên ngoài dùng để quyết định việc cấp vốn cho doanh nghiệp
+Câu 30. Trong hệ thống thông tin kế toán, trình tự xử lý nào đúng?
+A. Cung cấp thông tin, thu thập dữ liệu, xử lý
+B. Thu thập dữ liệu, xử lý, cung cấp thông tin
+C. Xử lý, cung cấp thông tin, thu thập dữ liệu
+D. Ra quyết định, xử lý, thu thập dữ liệu
+Chương 2. Khuôn mẫu lý thuyết cho báo cáo tài chính
+Câu 31. Khuôn mẫu lý thuyết kế toán có vai trò chính là:
+A. Thiết lập các khái niệm làm nền tảng cho báo cáo tài chính
+B. Thay thế toàn bộ các chuẩn mực kế toán cụ thể bằng một văn bản duy nhất
+C. Quy định mức thuế suất áp dụng cho doanh nghiệp
+D. Hướng dẫn chi tiết hệ thống tài khoản kế toán
+Câu 32. Lợi ích của việc xây dựng quy tắc kế toán dựa trên khuôn mẫu lý thuyết là:
+A. Loại bỏ hoàn toàn nhu cầu sử dụng xét đoán và ước tính của người làm kế toán
+B. Đảm bảo mọi doanh nghiệp có cùng mức lợi nhuận
+C. Giúp doanh nghiệp tự chọn khái niệm riêng
+D. Giúp IASB đưa ra quy định hữu ích và nhất quán hơn theo thời gian
+Câu 33. Khuôn mẫu lý thuyết năm 2018 (CF 2018) gồm bao nhiêu chương?
+A. 6 chương
+B. 8 chương
+C. 5 chương
+D. 10 chương
+Câu 34. Nội dung nào là một chương của Khuôn mẫu lý thuyết 2018?
+A. Hệ thống tài khoản thống nhất
+B. Quy trình kiểm toán
+C. Thủ tục khai thuế
+D. Ghi nhận và xóa bỏ ghi nhận
+Câu 35. Cấp độ thứ hai của Khuôn mẫu lý thuyết gồm:
+A. Đặc điểm chất lượng của thông tin và các yếu tố của báo cáo tài chính
+B. Giả định, nguyên tắc và ràng buộc
+C. Hệ thống chứng từ và sổ kế toán
+D. Mục tiêu của báo cáo tài chính, đơn vị báo cáo và người sử dụng thông tin chủ yếu
+Câu 36. IASB giả định người sử dụng báo cáo tài chính:
+A. Có kiến thức hợp lý về kinh doanh và kế toán tài chính
+B. Không có bất kỳ kiến thức nào về kinh tế
+C. Có quyền yêu cầu báo cáo riêng theo ý muốn
+D. Đều là kiểm toán viên chuyên nghiệp
+Câu 37. Hai đặc điểm chất lượng cơ bản của thông tin tài chính hữu ích là:
+A. Trình bày trung thực và kịp thời
+B. Có thể so sánh và có thể hiểu được
+C. Thích hợp và trình bày trung thực
+D. Thích hợp và có thể kiểm chứng
+Câu 38. Thông tin thích hợp là thông tin:
+A. Có khả năng tạo ra khác biệt trong quyết định của người sử dụng
+B. Được kiểm toán viên lập
+C. Luôn được đo lường theo giá gốc
+D. Hoàn toàn không chứa bất kỳ ước tính hay xét đoán nào của người lập báo cáo tài chính
+Câu 39. Các thành phần của tính thích hợp là:
+A. Đầy đủ, trung lập và không sai sót
+B. Kịp thời, dễ hiểu và so sánh được
+C. Giá gốc, giá trị hợp lý và thận trọng
+D. Giá trị dự đoán, giá trị xác nhận và trọng yếu
+Câu 40. Các thành phần của trình bày trung thực là:
+A. Thận trọng, nhất quán và phù hợp
+B. Đầy đủ, trung lập và không sai sót
+C. Giá trị dự đoán, giá trị xác nhận và trọng yếu
+D. Kịp thời, kiểm chứng và dễ hiểu
+Câu 41. Thông tin giúp nhà đầu tư hình thành kỳ vọng về tương lai thể hiện đặc điểm nào?
+A. Tính trung lập
+B. Giá trị dự đoán
+C. Tính đầy đủ
+D. Giá trị xác nhận
+Câu 42. Một khoản mục là trọng yếu khi:
+A. Giá trị của riêng khoản mục đó lớn hơn vốn điều lệ đã đăng ký của doanh nghiệp tại ngày lập báo cáo
+B. Nó được thanh toán bằng tiền mặt
+C. Việc bỏ sót hoặc trình bày sai nó có thể ảnh hưởng đến quyết định của người sử dụng
+D. Nó phát sinh ít nhất một lần mỗi tháng
+Câu 43. Phát biểu nào đúng khi đánh giá tính trọng yếu?
+A. Mọi khoản mục có giá trị dưới 5% lợi nhuận thuần đều đương nhiên không trọng yếu, bất kể bản chất
+B. Chỉ xét giá trị tuyệt đối của khoản mục
+C. Ngưỡng trọng yếu giống nhau cho mọi doanh nghiệp
+D. Cần xét cả độ lớn và bản chất của khoản mục trong bối cảnh doanh nghiệp
+Câu 44. Công ty giảm chi phí nợ xấu chỉ để duy trì xu hướng lợi nhuận tăng, ảnh hưởng 3% lợi nhuận. Khoản điều chỉnh này:
+A. Không cần xem xét vì là ước tính
+B. Chắc chắn không trọng yếu vì tác động chỉ bằng 3% lợi nhuận, thấp hơn ngưỡng 5% thông dụng
+C. Được chấp nhận vì tuân thủ tính nhất quán
+D. Có thể trọng yếu vì làm thay đổi xu hướng lợi nhuận theo chủ đích
+Câu 45. Bù trừ lãi 3,1 triệu với lỗ 3,3 triệu từ hai giao dịch khác bản chất trong khi lợi nhuận là 10 triệu thì:
+A. Phù hợp vì số chênh lệch ròng giữa lãi và lỗ rất nhỏ so với tổng lợi nhuận trong năm
+B. Phù hợp vì cả hai đều không phát sinh tiền
+C. Không phù hợp vì từng khoản đều trọng yếu và cần trình bày riêng
+D. Phù hợp nếu công ty áp dụng nhiều năm
+Câu 46. Tính trung lập có nghĩa là:
+A. Không chọn lọc thông tin để thiên vị một nhóm đối tượng
+B. Chỉ công bố thông tin có lợi cho công ty
+C. Trình bày mọi số liệu theo giá trị hợp lý
+D. Luôn chọn phương án làm tài sản và thu nhập thấp nhất để bảo vệ quyền lợi của chủ nợ
+Câu 47. Thông tin “không sai sót” được hiểu là:
+A. Không sử dụng bất kỳ xét đoán nào
+B. Đã được cơ quan thuế chấp thuận
+C. Mọi số liệu, kể cả các khoản ước tính, phải chính xác tuyệt đối đến từng đơn vị tiền tệ
+D. Không có lỗi hay bỏ sót trong mô tả và quy trình tạo ra thông tin
+Câu 48. Đặc điểm nào là đặc điểm chất lượng bổ sung (nâng cao)?
+A. Thích hợp
+B. Trọng yếu
+C. Có thể kiểm chứng
+D. Trình bày trung thực
+Câu 49. Nhóm nào gồm đủ bốn đặc điểm chất lượng bổ sung?
+A. So sánh, thận trọng, nhất quán, đầy đủ
+B. Đầy đủ, trung lập, không sai sót, dễ hiểu
+C. Thích hợp, trung thực, kịp thời, trọng yếu
+D. Có thể so sánh, có thể kiểm chứng, kịp thời, có thể hiểu được
+Câu 50. Hai kiểm toán viên độc lập cùng phương pháp đo lường đi đến cùng kết quả thể hiện:
+A. Khả năng so sánh
+B. Tính trung lập
+C. Khả năng kiểm chứng
+D. Khả năng hiểu được
+Câu 51. Việc phát hành báo cáo giữa niên độ chủ yếu nâng cao đặc điểm nào?
+A. Khả năng kiểm chứng
+B. Tính đầy đủ
+C. Tính trung lập
+D. Tính kịp thời
+Câu 52. Sử dụng cùng chính sách kế toán cho các sự kiện tương tự từ kỳ này sang kỳ khác là:
+A. Tính kịp thời
+B. Tính trung lập
+C. Tính nhất quán
+D. Tính trọng yếu
+Câu 53. Định nghĩa tài sản theo CF 2018 là:
+A. Nguồn lực kinh tế hiện tại do đơn vị kiểm soát, phát sinh từ sự kiện trong quá khứ
+B. Lợi ích còn lại sau khi trừ nợ phải trả
+C. Mọi nguồn lực thuộc sở hữu pháp lý của đơn vị, kể cả nguồn lực dự kiến có trong tương lai
+D. Khoản chi đã phát sinh và chắc chắn thu hồi bằng tiền
+Câu 54. Theo CF 2018, nguồn lực kinh tế là:
+A. Một tài sản có hình thái vật chất
+B. Một khoản tiền hoặc tài sản hữu hình mà đơn vị đã nhận từ chủ sở hữu
+C. Một quyền có khả năng tạo ra lợi ích kinh tế
+D. Một nghĩa vụ phải chuyển giao
+Câu 55. Nợ phải trả được định nghĩa là:
+A. Nghĩa vụ hiện tại phải chuyển giao nguồn lực kinh tế, phát sinh từ sự kiện quá khứ
+B. Khoản lỗ lũy kế của đơn vị
+C. Phần góp vốn của chủ sở hữu
+D. Khoản chi mà ban giám đốc dự định thực hiện trong tương lai dù chưa có sự kiện nào ràng buộc đơn vị
+Câu 56. Vốn chủ sở hữu là:
+A. Tổng doanh thu trừ giá vốn
+B. Tổng giá trị tài sản của đơn vị cộng với toàn bộ các khoản nợ phải trả tại cuối kỳ
+C. Số tiền mặt còn lại của đơn vị
+D. Lợi ích còn lại trong tài sản sau khi trừ tất cả nợ phải trả
+Câu 57. Thu nhập làm tăng vốn chủ sở hữu nhưng KHÔNG bao gồm:
+A. Khoản đóng góp của chủ sở hữu
+B. Doanh thu cung cấp dịch vụ
+C. Cổ tức nhận được
+D. Lãi thanh lý tài sản
+Câu 58. Giả định đơn vị kinh tế yêu cầu:
+A. Hoạt động của đơn vị được tách biệt với chủ sở hữu và đơn vị khác
+B. Báo cáo được lập hằng tháng
+C. Đơn vị được giả định tồn tại vĩnh viễn và không bao giờ giải thể hoặc phá sản
+D. Mọi giao dịch ghi nhận khi thu chi tiền
+Câu 59. Giả định hoạt động liên tục cho rằng:
+A. Tài sản phải trình bày theo giá trị thanh lý
+B. Đơn vị hoạt động đủ 24 giờ mỗi ngày
+C. Đơn vị sẽ ngừng hoạt động và thanh lý toàn bộ tài sản trong vòng 12 tháng tới
+D. Đơn vị tồn tại đủ lâu để thực hiện các mục tiêu và cam kết của mình
+Câu 60. Khi công ty chuẩn bị phá sản, giả định nào không còn phù hợp?
+A. Kỳ kế toán
+B. Đơn vị tiền tệ
+C. Đơn vị kinh tế
+D. Hoạt động liên tục
+Câu 61. Việc không điều chỉnh số liệu báo cáo theo lạm phát dựa trên giả định:
+A. Đơn vị kinh tế
+B. Cơ sở dồn tích
+C. Đơn vị tiền tệ
+D. Kỳ kế toán
+Câu 62. Chia hoạt động kinh tế thành các giai đoạn 12 tháng để báo cáo là áp dụng giả định:
+A. Đơn vị kinh tế
+B. Kỳ kế toán
+C. Hoạt động liên tục
+D. Đơn vị tiền tệ
+Câu 63. Theo cơ sở dồn tích, giao dịch được ghi nhận:
+A. Khi cơ quan thuế đã kiểm tra và xác nhận số liệu của giao dịch đó trong kỳ
+B. Khi thực thu tiền
+C. Trong kỳ phát sinh, không phụ thuộc thời điểm thu hay chi tiền
+D. Khi thực chi tiền
+Câu 64. Ưu điểm thường được nêu của nguyên tắc giá gốc là:
+A. Luôn phản ánh đúng giá thị trường hiện hành của tài sản tại ngày lập báo cáo
+B. Luôn cho lợi nhuận thấp nhất
+C. Loại bỏ nhu cầu khấu hao
+D. Khách quan vì xác định được số tiền đã chi trả
+Câu 65. Theo nguyên tắc ghi nhận doanh thu, doanh thu được ghi nhận khi:
+A. Đã thu đủ tiền
+B. Nghĩa vụ thực hiện được thỏa mãn
+C. Hợp đồng vừa được thảo luận
+D. Hàng được sản xuất xong
+Câu 66. Ghi nhận chi phí cùng kỳ với doanh thu mà nó góp phần tạo ra là:
+A. Nguyên tắc công bố đầy đủ
+B. Nguyên tắc ghi nhận chi phí (phù hợp)
+C. Giả định đơn vị tiền tệ
+D. Nguyên tắc giá gốc
+Câu 67. Công bố thông tin về vụ kiện đang chờ xử lý trong thuyết minh là áp dụng:
+A. Nguyên tắc công bố đầy đủ
+B. Nguyên tắc giá gốc
+C. Nguyên tắc ghi nhận doanh thu
+D. Giả định kỳ kế toán
+Câu 68. Ràng buộc chi phí trong khuôn mẫu lý thuyết yêu cầu:
+A. Chi phí cung cấp thông tin phải bằng không
+B. Chỉ công bố thông tin có chi phí cao
+C. Lợi ích từ thông tin phải vượt quá chi phí cung cấp nó
+D. Mọi thông tin đều phải được công bố đầy đủ, bất kể chi phí cung cấp là bao nhiêu
+Chương 4. Báo cáo thu nhập và các thông tin liên quan
+Câu 69. Một trong những tính hữu ích của báo cáo thu nhập là:
+A. Liệt kê chi tiết cổ đông của công ty
+B. Giúp dự đoán kết quả hoạt động trong tương lai
+C. Cho biết số dư tiền cuối kỳ
+D. Trình bày tài sản và nợ tại một thời điểm
+Câu 70. Báo cáo thu nhập giúp đánh giá rủi ro của dòng tiền tương lai nhờ:
+A. Trình bày tài sản theo tính thanh khoản
+B. Chỉ trình bày các giao dịch đã thu hoặc đã chi bằng tiền trong kỳ báo cáo
+C. Phân biệt các khoản mục thường xuyên và không thường xuyên
+D. Loại bỏ toàn bộ ước tính
+Câu 71. Đâu là hạn chế của báo cáo thu nhập?
+A. Khoản mục không đo lường đáng tin cậy bị bỏ qua
+B. Không sử dụng bất kỳ xét đoán nào
+C. Chỉ phản ánh số liệu tại một thời điểm
+D. Không cung cấp bất kỳ thông tin nào về doanh thu và chi phí của kỳ
+Câu 72. Quản lý lợi nhuận (earnings management) là:
+A. Kiểm soát chi phí để tăng hiệu quả sản xuất
+B. Lập dự toán ngân sách hằng năm nhằm phân bổ nguồn lực và đặt chỉ tiêu lợi nhuận cho các bộ phận
+C. Phân phối lợi nhuận cho cổ đông
+D. Sắp xếp thời điểm ghi nhận doanh thu, chi phí, lãi, lỗ để điều chỉnh lợi nhuận
+Câu 73. Chất lượng lợi nhuận bị giảm khi:
+A. Công ty công bố thêm thuyết minh
+B. Lợi nhuận tăng nhờ công ty bán được nhiều hàng hơn và kiểm soát tốt chi phí sản xuất
+C. Việc quản lý thu nhập khiến thông tin kém hữu ích cho dự đoán
+D. Công ty áp dụng nhất quán chính sách kế toán
+Câu 74. Thu nhập (Income) bao gồm:
+A. Doanh thu và các khoản lãi
+B. Lãi và khoản vay mới
+C. Doanh thu và vốn góp
+D. Doanh thu và các khoản phải thu
+Câu 75. Phân biệt nào đúng giữa doanh thu và lãi?
+A. Doanh thu không làm tăng vốn chủ sở hữu
+B. Doanh thu phát sinh từ hoạt động thông thường, lãi có thể hoặc không
+C. Lãi là khoản đóng góp của chủ sở hữu
+D. Lãi luôn phát sinh từ hoạt động thông thường, còn doanh thu chỉ phát sinh từ hoạt động bất thường
+Câu 76. Khoản nào thường được xếp vào “lãi” (gains)?
+A. Lãi bán tài sản dài hạn
+B. Phí dịch vụ thu được
+C. Doanh thu cho thuê của công ty chuyên cho thuê
+D. Doanh thu bán hàng
+Câu 77. Lợi nhuận gộp được tính bằng:
+A. Doanh thu thuần trừ chi phí bán hàng
+B. Doanh thu thuần trừ giá vốn hàng bán
+C. Doanh thu gộp trừ chi phí tài chính
+D. Lợi nhuận thuần cộng thuế
+Câu 78. Lợi nhuận gộp hữu ích chủ yếu vì:
+A. Cho biết cổ tức được chia
+B. Giúp đánh giá hoạt động chính và dự báo lợi nhuận tương lai
+C. Phản ánh toàn bộ chi phí trong kỳ
+D. Cho biết trực tiếp khả năng thanh toán các khoản nợ dài hạn của doanh nghiệp
+Câu 79. Doanh thu bất thường, không thường xuyên nên được trình bày ở:
+A. Vốn cổ phần
+B. Doanh thu bán hàng
+C. Giá vốn hàng bán
+D. Thu nhập khác và chi phí khác
+Câu 80. Thu nhập từ hoạt động kinh doanh bằng lợi nhuận gộp:
+A. Cộng thu nhập toàn diện khác
+B. Trừ chi phí bán hàng, quản lý và cộng trừ thu nhập, chi phí khác
+C. Trừ chi phí tài chính, chi phí thuế thu nhập và phần lỗ của hoạt động không tiếp tục
+D. Trừ cổ tức công bố
+Câu 81. Trong kết cấu báo cáo thu nhập, chi phí tài chính được trình bày:
+A. Giữa thu nhập từ hoạt động kinh doanh và thu nhập trước thuế
+B. Sau lợi nhuận thuần
+C. Trong giá vốn hàng bán, trước khi xác định chỉ tiêu lợi nhuận gộp của kỳ
+D. Trong thu nhập toàn diện khác
+Câu 82. Cách phân loại chi phí theo bản chất là trình bày theo:
+A. Giá vốn, bán hàng, quản lý
+B. Ngắn hạn và dài hạn
+C. Hoạt động kinh doanh, đầu tư, tài chính
+D. Loại chi phí như lương, vật dụng, quảng cáo, khấu hao
+Câu 83. Cách phân loại chi phí theo chức năng trình bày chi phí theo:
+A. Biến phí và định phí
+B. Chi phí bằng tiền và không bằng tiền
+C. Giá vốn dịch vụ, chi phí bán hàng và chi phí quản lý
+D. Tiền lương, vật dụng và khấu hao
+Câu 84. Ưu điểm của phương pháp bản chất chi phí là:
+A. Cho lợi nhuận thuần cao hơn
+B. Đơn giản vì không cần phân bổ chi phí theo chức năng
+C. Loại bỏ nhu cầu thuyết minh
+D. Luôn cho biết giá vốn hàng bán mà không cần thêm bất kỳ phép phân bổ nào
+Câu 85. Khi trình bày báo cáo thu nhập, doanh nghiệp được phép:
+A. Bù trừ mọi thu nhập với chi phí
+B. Thêm dòng, chỉ tiêu và tổng phụ nếu giúp phản ánh rõ tình hình
+C. Bỏ hẳn chỉ tiêu doanh thu nếu doanh nghiệp cho rằng thông tin này nhạy cảm với đối thủ
+D. Đưa cổ tức vào chi phí
+Câu 86. Khoản nào cần được công bố bổ sung?
+A. Lỗ do ghi giảm hàng tồn kho về giá trị thuần có thể thực hiện được
+B. Tổng số tờ hóa đơn bán hàng đã phát hành cho khách hàng trong từng tháng của năm tài chính
+C. Tên từng khách hàng mua lẻ
+D. Lịch nghỉ lễ của công ty
+Câu 87. Thu nhập ròng thường được coi là:
+A. Tổng số tiền cổ đông đã góp
+B. Thước đo quan trọng về thành công hay thất bại trong một kỳ
+C. Số tiền mặt hiện có
+D. Thước đo giá trị thị trường của toàn bộ công ty tại ngày cuối kỳ
+Câu 88. Lãi trên cổ phiếu (EPS) đo lường thu nhập cho:
+A. Mỗi cổ đông
+B. Mỗi cổ phiếu ưu đãi
+C. Mỗi cổ phiếu phổ thông
+D. Mỗi trái phiếu
+Câu 89. Bộ phận nào đủ điều kiện trình bày là hoạt động không tiếp tục?
+A. Một cửa hàng đóng cửa để sửa chữa
+B. Mảng kinh doanh chính đã thanh lý hoặc phân loại nắm giữ để bán
+C. Một chiếc máy sản xuất cũ, đã khấu hao hết, được thanh lý trong quá trình hoạt động
+D. Một sản phẩm thay đổi bao bì
+Câu 90. Công ty con được mua chỉ nhằm mục đích bán lại được trình bày là:
+A. Tài sản vô hình
+B. Hàng tồn kho
+C. Đầu tư dài hạn nắm giữ đến đáo hạn
+D. Hoạt động không tiếp tục
+Câu 91. Nguyên tắc phân bổ thuế trong kỳ được tóm tắt là:
+A. Thuế đi theo thu nhập
+B. Thuế chỉ tính cho hoạt động tiếp tục
+C. Thuế chỉ ghi nhận khi nộp tiền
+D. Thuế được ghi thẳng vào vốn góp
+Câu 92. Phân bổ thuế trong kỳ tách chi phí thuế giữa:
+A. Chi phí bán hàng và chi phí quản lý
+B. Cổ đông ưu đãi và cổ đông phổ thông
+C. Hoạt động tiếp tục và hoạt động không tiếp tục
+D. Năm hiện tại và năm sau
+Câu 93. Khoản nào làm giảm lợi nhuận giữ lại?
+A. Thu nhập thuần
+B. Phát hành cổ phiếu
+C. Đánh giá tăng tài sản vào thu nhập toàn diện khác
+D. Cổ tức công bố
+Câu 94. Phát hiện hàng tồn kho năm trước bị ghi khống được xử lý bằng:
+A. Ghi tăng vốn cổ phần
+B. Bỏ qua vì đã khóa sổ
+C. Ghi vào doanh thu hoặc chi phí của năm nay như một giao dịch phát sinh thông thường
+D. Điều chỉnh giảm số dư lợi nhuận giữ lại đầu kỳ
+Câu 95. Thu nhập toàn diện bao gồm mọi thay đổi vốn chủ sở hữu trong kỳ, ngoại trừ:
+A. Đầu tư của chủ sở hữu và phân phối cho chủ sở hữu
+B. Lãi và lỗ
+C. Lãi nắm giữ chưa thực hiện
+D. Toàn bộ doanh thu, chi phí, lãi và lỗ được ghi nhận vào thu nhập thuần trong kỳ
+Câu 96. Khoản nào thuộc thu nhập toàn diện khác?
+A. Doanh thu bán hàng và cung cấp dịch vụ đã ghi nhận nhưng chưa thu được tiền
+B. Cổ tức trả cho cổ đông
+C. Lãi nắm giữ chưa thực hiện không đi qua thu nhập ròng
+D. Chi phí lãi vay
+Câu 97. Hai cách trình bày thu nhập toàn diện được phép là:
+A. Theo dạng tài khoản hoặc dạng nhật ký
+B. Trực tiếp hoặc gián tiếp
+C. FIFO hoặc bình quân
+D. Một báo cáo kết hợp hoặc hai báo cáo riêng liên tiếp
+Câu 98. Báo cáo thay đổi vốn chủ sở hữu trình bày:
+A. Tài sản ngắn hạn và dài hạn
+B. Thay đổi của từng thành phần và tổng vốn chủ sở hữu trong kỳ
+C. Dòng tiền vào và dòng tiền ra theo hoạt động kinh doanh, đầu tư và tài chính
+D. Chi phí theo chức năng
+Câu 99. Số dư lũy kế thu nhập toàn diện khác được trình bày ở:
+A. Báo cáo lưu chuyển tiền tệ
+B. Phần vốn chủ sở hữu trên báo cáo tình hình tài chính
+C. Phần nợ phải trả dài hạn
+D. Phần tài sản ngắn hạn
+Câu 100. Khoản nào không phải thành phần thường có trong báo cáo thay đổi vốn chủ sở hữu?
+A. Nợ vay dài hạn
+B. Lợi nhuận giữ lại
+C. Thặng dư vốn cổ phần
+D. Vốn cổ phần thường
+Câu 101. Doanh thu bán hàng 2.700, hàng bán bị trả lại và giảm giá 70, chiết khấu bán hàng 50, giá vốn hàng bán 1.300, chi phí bán hàng 300 (triệu đồng). Lợi nhuận gộp là:
+A. 1.330 triệu đồng
+B. 1.400 triệu đồng
+C. 1.280 triệu đồng
+D. 980 triệu đồng
+Câu 102. Doanh thu bán hàng 2.600, hàng bán bị trả lại và giảm giá 50, chiết khấu bán hàng 50, giá vốn hàng bán 1.350, chi phí bán hàng 270 (triệu đồng). Lợi nhuận gộp là:
+A. 880 triệu đồng
+B. 1.250 triệu đồng
+C. 1.200 triệu đồng
+D. 1.150 triệu đồng
+Câu 103. Doanh thu bán hàng 4.600, hàng bán bị trả lại và giảm giá 90, chiết khấu bán hàng 50, giá vốn hàng bán 1.250, chi phí bán hàng 170 (triệu đồng). Lợi nhuận gộp là:
+A. 3.350 triệu đồng
+B. 3.040 triệu đồng
+C. 3.260 triệu đồng
+D. 3.210 triệu đồng
+Câu 104. Doanh thu bán hàng 2.000, hàng bán bị trả lại và giảm giá 30, chiết khấu bán hàng 10, giá vốn hàng bán 1.100, chi phí bán hàng 130 (triệu đồng). Lợi nhuận gộp là:
+A. 900 triệu đồng
+B. 870 triệu đồng
+C. 860 triệu đồng
+D. 730 triệu đồng
+Câu 105. Doanh thu bán hàng 4.800, hàng bán bị trả lại và giảm giá 20, chiết khấu bán hàng 60, giá vốn hàng bán 1.250, chi phí bán hàng 200 (triệu đồng). Lợi nhuận gộp là:
+A. 3.550 triệu đồng
+B. 3.470 triệu đồng
+C. 3.530 triệu đồng
+D. 3.270 triệu đồng
+Câu 106. Cho (triệu đồng): doanh thu thuần 4.300; giá vốn 1.800; chi phí bán hàng và quản lý 460; lãi thanh lý nhà xưởng 320; chi phí lãi vay 90. Lợi nhuận từ hoạt động kinh doanh là:
+A. 2.360 triệu đồng
+B. 1.720 triệu đồng
+C. 2.270 triệu đồng
+D. 2.040 triệu đồng
+Câu 107. Cho (triệu đồng): doanh thu thuần 5.400; giá vốn 2.300; chi phí bán hàng và quản lý 620; lãi thanh lý nhà xưởng 140; chi phí lãi vay 150. Lợi nhuận từ hoạt động kinh doanh là:
+A. 2.620 triệu đồng
+B. 2.480 triệu đồng
+C. 2.470 triệu đồng
+D. 2.340 triệu đồng
+Câu 108. Cho (triệu đồng): doanh thu thuần 5.100; giá vốn 1.300; chi phí bán hàng và quản lý 640; lãi thanh lý nhà xưởng 280; chi phí lãi vay 80. Lợi nhuận từ hoạt động kinh doanh là:
+A. 2.880 triệu đồng
+B. 3.360 triệu đồng
+C. 3.440 triệu đồng
+D. 3.160 triệu đồng
+Câu 109. Cho (triệu đồng): doanh thu thuần 5.900; giá vốn 1.400; chi phí bán hàng và quản lý 700; lãi thanh lý nhà xưởng 280; chi phí lãi vay 40. Lợi nhuận từ hoạt động kinh doanh là:
+A. 4.080 triệu đồng
+B. 3.520 triệu đồng
+C. 4.040 triệu đồng
+D. 3.800 triệu đồng
+Câu 110. Cho (triệu đồng): doanh thu thuần 7.500; giá vốn 1.700; chi phí bán hàng và quản lý 520; lãi thanh lý nhà xưởng 380; chi phí lãi vay 100. Lợi nhuận từ hoạt động kinh doanh là:
+A. 5.660 triệu đồng
+B. 5.560 triệu đồng
+C. 4.900 triệu đồng
+D. 5.280 triệu đồng
+Câu 111. Lợi nhuận từ hoạt động kinh doanh là 1.000 triệu đồng (đã trừ khoản lỗ giảm giá hàng tồn kho 80); chi phí lãi vay 120 triệu đồng; thuế suất 30%. Lợi nhuận sau thuế là:
+A. 880,0 triệu đồng
+B. 700,0 triệu đồng
+C. 616,0 triệu đồng
+D. 560,0 triệu đồng
+Câu 112. Lợi nhuận từ hoạt động kinh doanh là 2.040 triệu đồng (đã trừ khoản lỗ giảm giá hàng tồn kho 30); chi phí lãi vay 90 triệu đồng; thuế suất 30%. Lợi nhuận sau thuế là:
+A. 1.344,0 triệu đồng
+B. 1.365,0 triệu đồng
+C. 1.950,0 triệu đồng
+D. 1.428,0 triệu đồng
+Câu 113. Lợi nhuận từ hoạt động kinh doanh là 2.320 triệu đồng (đã trừ khoản lỗ giảm giá hàng tồn kho 90); chi phí lãi vay 90 triệu đồng; thuế suất 30%. Lợi nhuận sau thuế là:
+A. 1.624,0 triệu đồng
+B. 2.230,0 triệu đồng
+C. 1.498,0 triệu đồng
+D. 1.561,0 triệu đồng
+Câu 114. Lợi nhuận từ hoạt động kinh doanh là 1.440 triệu đồng (đã trừ khoản lỗ giảm giá hàng tồn kho 80); chi phí lãi vay 120 triệu đồng; thuế suất 25%. Lợi nhuận sau thuế là:
+A. 1.080,0 triệu đồng
+B. 1.320,0 triệu đồng
+C. 930,0 triệu đồng
+D. 990,0 triệu đồng
+Câu 115. Lợi nhuận từ hoạt động kinh doanh là 2.080 triệu đồng (đã trừ khoản lỗ giảm giá hàng tồn kho 100); chi phí lãi vay 30 triệu đồng; thuế suất 30%. Lợi nhuận sau thuế là:
+A. 2.050,0 triệu đồng
+B. 1.456,0 triệu đồng
+C. 1.365,0 triệu đồng
+D. 1.435,0 triệu đồng
+Câu 116. Công ty có lợi nhuận thuần 380.020.000 đồng, cổ tức ưu đãi công bố 20.000 đồng, số cổ phiếu phổ thông lưu hành bình quân 190.000 cổ phiếu. Lãi trên mỗi cổ phiếu (EPS) là:
+A. 2.100 đồng
+B. 0 đồng
+C. 4.000 đồng
+D. 2.000 đồng
+Câu 117. Công ty có lợi nhuận thuần 2.280.040.000 đồng, cổ tức ưu đãi công bố 40.000 đồng, số cổ phiếu phổ thông lưu hành bình quân 380.000 cổ phiếu. Lãi trên mỗi cổ phiếu (EPS) là:
+A. 0 đồng
+B. 12.000 đồng
+C. 6.000 đồng
+D. 6.300 đồng
+Câu 118. Công ty có lợi nhuận thuần 1.440.060.000 đồng, cổ tức ưu đãi công bố 60.000 đồng, số cổ phiếu phổ thông lưu hành bình quân 320.000 cổ phiếu. Lãi trên mỗi cổ phiếu (EPS) là:
+A. 4.725 đồng
+B. 9.000 đồng
+C. 0 đồng
+D. 4.500 đồng
+Câu 119. Công ty có lợi nhuận thuần 875.040.000 đồng, cổ tức ưu đãi công bố 40.000 đồng, số cổ phiếu phổ thông lưu hành bình quân 350.000 cổ phiếu. Lãi trên mỗi cổ phiếu (EPS) là:
+A. 2.625 đồng
+B. 5.000 đồng
+C. 2.500 đồng
+D. 0 đồng
+Câu 120. Công ty có lợi nhuận thuần 2.040.160.000 đồng, cổ tức ưu đãi công bố 160.000 đồng, số cổ phiếu phổ thông lưu hành bình quân 340.000 cổ phiếu. Lãi trên mỗi cổ phiếu (EPS) là:
+A. 6.001 đồng
+B. 12.000 đồng
+C. 6.000 đồng
+D. 0 đồng
+Câu 121. Lợi nhuận giữ lại đầu năm 1.900 triệu đồng, cuối năm 2.350 triệu đồng; lợi nhuận thuần trong năm 540 triệu đồng. Không có điều chỉnh nào khác. Cổ tức công bố trong năm là:
+A. 990 triệu đồng
+B. 540 triệu đồng
+C. 450 triệu đồng
+D. 90 triệu đồng
+Câu 122. Lợi nhuận giữ lại đầu năm 1.650 triệu đồng, cuối năm 1.950 triệu đồng; lợi nhuận thuần trong năm 450 triệu đồng. Không có điều chỉnh nào khác. Cổ tức công bố trong năm là:
+A. 450 triệu đồng
+B. 750 triệu đồng
+C. 300 triệu đồng
+D. 150 triệu đồng
+Câu 123. Lợi nhuận giữ lại đầu năm 1.250 triệu đồng, cuối năm 1.630 triệu đồng; lợi nhuận thuần trong năm 550 triệu đồng. Không có điều chỉnh nào khác. Cổ tức công bố trong năm là:
+A. 380 triệu đồng
+B. 930 triệu đồng
+C. 170 triệu đồng
+D. 550 triệu đồng
+Câu 124. Lợi nhuận giữ lại đầu năm 1.800 triệu đồng, cuối năm 2.160 triệu đồng; lợi nhuận thuần trong năm 520 triệu đồng. Không có điều chỉnh nào khác. Cổ tức công bố trong năm là:
+A. 160 triệu đồng
+B. 360 triệu đồng
+C. 520 triệu đồng
+D. 880 triệu đồng
+Câu 125. Lợi nhuận giữ lại đầu năm 1.550 triệu đồng, cuối năm 1.890 triệu đồng; lợi nhuận thuần trong năm 450 triệu đồng. Không có điều chỉnh nào khác. Cổ tức công bố trong năm là:
+A. 790 triệu đồng
+B. 340 triệu đồng
+C. 450 triệu đồng
+D. 110 triệu đồng
+Câu 126. Lợi nhuận giữ lại đầu năm (trước điều chỉnh) 800 triệu đồng. Trong năm phát hiện hàng tồn kho năm trước bị ghi khống làm lợi nhuận sau thuế năm trước cao hơn 60 triệu đồng. Lợi nhuận thuần năm nay 370, cổ tức công bố 40 triệu đồng. Lợi nhuận giữ lại cuối năm là:
+A. 1.130 triệu đồng
+B. 1.110 triệu đồng
+C. 1.190 triệu đồng
+D. 1.070 triệu đồng
+Câu 127. Lợi nhuận giữ lại đầu năm (trước điều chỉnh) 550 triệu đồng. Trong năm phát hiện hàng tồn kho năm trước bị ghi khống làm lợi nhuận sau thuế năm trước cao hơn 40 triệu đồng. Lợi nhuận thuần năm nay 610, cổ tức công bố 180 triệu đồng. Lợi nhuận giữ lại cuối năm là:
+A. 940 triệu đồng
+B. 980 triệu đồng
+C. 1.120 triệu đồng
+D. 1.020 triệu đồng
+Câu 128. Lợi nhuận giữ lại đầu năm (trước điều chỉnh) 1.450 triệu đồng. Trong năm phát hiện hàng tồn kho năm trước bị ghi khống làm lợi nhuận sau thuế năm trước cao hơn 90 triệu đồng. Lợi nhuận thuần năm nay 530, cổ tức công bố 180 triệu đồng. Lợi nhuận giữ lại cuối năm là:
+A. 1.796 triệu đồng
+B. 1.710 triệu đồng
+C. 1.890 triệu đồng
+D. 1.800 triệu đồng
+Câu 129. Lợi nhuận giữ lại đầu năm (trước điều chỉnh) 1.250 triệu đồng. Trong năm phát hiện hàng tồn kho năm trước bị ghi khống làm lợi nhuận sau thuế năm trước cao hơn 70 triệu đồng. Lợi nhuận thuần năm nay 320, cổ tức công bố 80 triệu đồng. Lợi nhuận giữ lại cuối năm là:
+A. 1.420 triệu đồng
+B. 1.500 triệu đồng
+C. 1.560 triệu đồng
+D. 1.490 triệu đồng
+Câu 130. Lợi nhuận giữ lại đầu năm (trước điều chỉnh) 1.250 triệu đồng. Trong năm phát hiện hàng tồn kho năm trước bị ghi khống làm lợi nhuận sau thuế năm trước cao hơn 90 triệu đồng. Lợi nhuận thuần năm nay 520, cổ tức công bố 160 triệu đồng. Lợi nhuận giữ lại cuối năm là:
+A. 1.520 triệu đồng
+B. 1.610 triệu đồng
+C. 1.680 triệu đồng
+D. 1.700 triệu đồng
+Câu 131. Trong năm: lợi nhuận thuần 1.440; lãi nắm giữ chưa thực hiện ghi vào thu nhập toàn diện khác 180; cổ tức công bố 160; phát hành thêm cổ phiếu 400 (triệu đồng). Tổng thu nhập toàn diện là:
+A. 1.620 triệu đồng
+B. 1.440 triệu đồng
+C. 2.020 triệu đồng
+D. 1.460 triệu đồng
+Câu 132. Trong năm: lợi nhuận thuần 1.100; lãi nắm giữ chưa thực hiện ghi vào thu nhập toàn diện khác 40; cổ tức công bố 170; phát hành thêm cổ phiếu 300 (triệu đồng). Tổng thu nhập toàn diện là:
+A. 1.100 triệu đồng
+B. 970 triệu đồng
+C. 1.140 triệu đồng
+D. 1.440 triệu đồng
+Câu 133. Trong năm: lợi nhuận thuần 800; lãi nắm giữ chưa thực hiện ghi vào thu nhập toàn diện khác 170; cổ tức công bố 180; phát hành thêm cổ phiếu 150 (triệu đồng). Tổng thu nhập toàn diện là:
+A. 790 triệu đồng
+B. 800 triệu đồng
+C. 1.120 triệu đồng
+D. 970 triệu đồng
+Câu 134. Trong năm: lợi nhuận thuần 960; lãi nắm giữ chưa thực hiện ghi vào thu nhập toàn diện khác 190; cổ tức công bố 80; phát hành thêm cổ phiếu 450 (triệu đồng). Tổng thu nhập toàn diện là:
+A. 1.150 triệu đồng
+B. 1.070 triệu đồng
+C. 1.600 triệu đồng
+D. 960 triệu đồng
+Câu 135. Trong năm: lợi nhuận thuần 620; lãi nắm giữ chưa thực hiện ghi vào thu nhập toàn diện khác 160; cổ tức công bố 170; phát hành thêm cổ phiếu 450 (triệu đồng). Tổng thu nhập toàn diện là:
+A. 1.230 triệu đồng
+B. 620 triệu đồng
+C. 780 triệu đồng
+D. 610 triệu đồng
+Câu 136. Lợi nhuận trước thuế từ hoạt động tiếp tục 4.000 triệu đồng; hoạt động không tiếp tục lỗ 300 triệu đồng (trước thuế); thuế suất 30%. Lợi nhuận thuần là:
+A. 2.500 triệu đồng
+B. 2.590 triệu đồng
+C. 2.800 triệu đồng
+D. 3.700 triệu đồng
+Câu 137. Lợi nhuận trước thuế từ hoạt động tiếp tục 2.100 triệu đồng; hoạt động không tiếp tục lỗ 300 triệu đồng (trước thuế); thuế suất 20%. Lợi nhuận thuần là:
+A. 1.680 triệu đồng
+B. 1.380 triệu đồng
+C. 1.440 triệu đồng
+D. 1.800 triệu đồng
+Câu 138. Lợi nhuận trước thuế từ hoạt động tiếp tục 2.300 triệu đồng; hoạt động không tiếp tục lỗ 400 triệu đồng (trước thuế); thuế suất 30%. Lợi nhuận thuần là:
+A. 1.210 triệu đồng
+B. 1.330 triệu đồng
+C. 1.610 triệu đồng
+D. 1.900 triệu đồng
+Câu 139. Lợi nhuận trước thuế từ hoạt động tiếp tục 1.200 triệu đồng; hoạt động không tiếp tục lỗ 200 triệu đồng (trước thuế); thuế suất 30%. Lợi nhuận thuần là:
+A. 640 triệu đồng
+B. 840 triệu đồng
+C. 700 triệu đồng
+D. 1.000 triệu đồng
+Câu 140. Lợi nhuận trước thuế từ hoạt động tiếp tục 3.900 triệu đồng; hoạt động không tiếp tục lãi 300 triệu đồng (trước thuế); thuế suất 20%. Lợi nhuận thuần là:
+A. 3.420 triệu đồng
+B. 4.200 triệu đồng
+C. 3.120 triệu đồng
+D. 3.360 triệu đồng
+Câu 141. Lợi nhuận thuần hợp nhất là 4.900 triệu đồng, trong đó công ty con đóng góp toàn bộ; công ty mẹ sở hữu 90% công ty con. Phần lợi nhuận phân bổ cho cổ đông không kiểm soát là:
+A. 4.900 triệu đồng
+B. 4.410 triệu đồng
+C. 490 triệu đồng
+D. 245 triệu đồng
+Câu 142. Lợi nhuận thuần hợp nhất là 4.400 triệu đồng, trong đó công ty con đóng góp toàn bộ; công ty mẹ sở hữu 75% công ty con. Phần lợi nhuận phân bổ cho cổ đông không kiểm soát là:
+A. 550 triệu đồng
+B. 4.400 triệu đồng
+C. 3.300 triệu đồng
+D. 1.100 triệu đồng
+Câu 143. Lợi nhuận thuần hợp nhất là 5.000 triệu đồng, trong đó công ty con đóng góp toàn bộ; công ty mẹ sở hữu 75% công ty con. Phần lợi nhuận phân bổ cho cổ đông không kiểm soát là:
+A. 3.750 triệu đồng
+B. 625 triệu đồng
+C. 5.000 triệu đồng
+D. 1.250 triệu đồng
+Câu 144. Lợi nhuận thuần hợp nhất là 1.900 triệu đồng, trong đó công ty con đóng góp toàn bộ; công ty mẹ sở hữu 90% công ty con. Phần lợi nhuận phân bổ cho cổ đông không kiểm soát là:
+A. 95 triệu đồng
+B. 1.900 triệu đồng
+C. 1.710 triệu đồng
+D. 190 triệu đồng
+Câu 145. Lợi nhuận thuần hợp nhất là 3.000 triệu đồng, trong đó công ty con đóng góp toàn bộ; công ty mẹ sở hữu 60% công ty con. Phần lợi nhuận phân bổ cho cổ đông không kiểm soát là:
+A. 600 triệu đồng
+B. 1.800 triệu đồng
+C. 1.200 triệu đồng
+D. 3.000 triệu đồng
+Câu 146. Lợi nhuận gộp 1.320; chi phí bán hàng 250; chi phí quản lý 190; thu nhập khác 40; chi phí khác 45 (triệu đồng). Thu nhập từ hoạt động kinh doanh là:
+A. 880 triệu đồng
+B. 885 triệu đồng
+C. 875 triệu đồng
+D. 1.065 triệu đồng
+Câu 147. Lợi nhuận gộp 880; chi phí bán hàng 250; chi phí quản lý 170; thu nhập khác 40; chi phí khác 50 (triệu đồng). Thu nhập từ hoạt động kinh doanh là:
+A. 450 triệu đồng
+B. 470 triệu đồng
+C. 460 triệu đồng
+D. 620 triệu đồng
+Câu 148. Lợi nhuận gộp 1.480; chi phí bán hàng 190; chi phí quản lý 90; thu nhập khác 80; chi phí khác 55 (triệu đồng). Thu nhập từ hoạt động kinh doanh là:
+A. 1.225 triệu đồng
+B. 1.175 triệu đồng
+C. 1.200 triệu đồng
+D. 1.315 triệu đồng
+Câu 149. Lợi nhuận gộp 800; chi phí bán hàng 140; chi phí quản lý 200; thu nhập khác 60; chi phí khác 45 (triệu đồng). Thu nhập từ hoạt động kinh doanh là:
+A. 675 triệu đồng
+B. 445 triệu đồng
+C. 475 triệu đồng
+D. 460 triệu đồng
+Câu 150. Lợi nhuận gộp 1.120; chi phí bán hàng 220; chi phí quản lý 200; thu nhập khác 40; chi phí khác 45 (triệu đồng). Thu nhập từ hoạt động kinh doanh là:
+A. 895 triệu đồng
+B. 695 triệu đồng
+C. 700 triệu đồng
+D. 705 triệu đồng
+Chương 5. Báo cáo tình hình tài chính và báo cáo lưu chuyển tiền tệ
+Câu 151. Báo cáo tình hình tài chính phản ánh:
+A. Tài sản, nợ phải trả và vốn chủ sở hữu tại một thời điểm
+B. Doanh thu, chi phí và lợi nhuận phát sinh trong suốt một kỳ kế toán
+C. Dòng tiền vào và ra trong một kỳ
+D. Thay đổi vốn chủ sở hữu trong kỳ
+Câu 152. Báo cáo tình hình tài chính hữu ích nhất để đánh giá:
+A. Chi tiết doanh thu từng tháng
+B. Số lượng khách hàng mới
+C. Tính thanh khoản, khả năng thanh toán và linh hoạt tài chính
+D. Giá trị nguồn nhân lực
+Câu 153. Hạn chế nào thuộc về báo cáo tình hình tài chính?
+A. Nhiều khoản mục có giá trị bị bỏ qua vì không thỏa điều kiện ghi nhận
+B. Không sử dụng ước tính
+C. Không trình bày được nợ phải trả
+D. Mọi tài sản và nợ phải trả đều bắt buộc trình bày theo giá trị hợp lý tại ngày báo cáo
+Câu 154. Khoản đất giữ để đầu cơ thường được phân loại là:
+A. Đầu tư dài hạn (bất động sản đầu tư)
+B. Tài sản vô hình
+C. Hàng tồn kho của công ty sản xuất thường
+D. Bất động sản, nhà xưởng, thiết bị
+Câu 155. Chứng khoán nắm giữ để tài trợ xây dựng nhà máy trong tương lai được phân loại là:
+A. Đầu tư dài hạn
+B. Tài sản ngắn hạn
+C. Tài sản vô hình
+D. Bất động sản, nhà xưởng, thiết bị
+Câu 156. Tài sản nào thuộc bất động sản, nhà xưởng, thiết bị?
+A. Bằng sáng chế
+B. Hàng hóa chờ bán
+C. Đất giữ chờ tăng giá
+D. Máy móc đang dùng cho sản xuất
+Câu 157. Trong nhóm bất động sản, nhà xưởng, thiết bị, tài sản nào thường KHÔNG khấu hao?
+A. Tòa nhà
+B. Đất
+C. Đồ nội thất
+D. Máy móc
+Câu 158. Khoản nào là tài sản vô hình?
+A. Công cụ dụng cụ
+B. Quỹ mở rộng nhà máy
+C. Khoản phải thu dài hạn
+D. Nhãn hiệu
+Câu 159. Tài sản ngắn hạn là tài sản dự kiến chuyển thành tiền, bán hoặc sử dụng trong:
+A. Một năm hoặc một chu kỳ kinh doanh, tùy thời gian nào ngắn hơn
+B. Một năm hoặc một chu kỳ kinh doanh, tùy thời gian nào dài hơn
+C. Năm năm kể từ ngày lập báo cáo
+D. Ba tháng kể từ ngày mua
+Câu 160. Tiêu chí nào khiến tài sản được xếp là ngắn hạn?
+A. Được sử dụng để sản xuất hàng hóa trong nhiều chu kỳ kinh doanh liên tiếp
+B. Bị hạn chế sử dụng trên 2 năm
+C. Được nắm giữ chủ yếu cho mục đích kinh doanh mua bán
+D. Được giữ để mở rộng nhà máy
+Câu 161. Theo thông lệ IFRS trong giáo trình, tài sản ngắn hạn thường được trình bày theo thứ tự:
+A. Khoản phải thu, tiền, hàng tồn kho, khoản trả trước
+B. Hàng tồn kho, khoản trả trước, khoản phải thu, tiền
+C. Tiền, khoản phải thu, khoản trả trước, hàng tồn kho
+D. Tiền, hàng tồn kho, khoản phải thu, khoản trả trước
+Câu 162. Đối với hàng tồn kho, doanh nghiệp cần công bố:
+A. Cơ sở đo lường và phương pháp tính giá
+B. Giá bán của từng đơn hàng
+C. Danh sách từng nhà cung cấp
+D. Lương thủ kho
+Câu 163. Các khoản tương đương tiền là khoản đầu tư ngắn hạn thanh khoản cao, có kỳ đáo hạn:
+A. Từ ba tháng trở xuống
+B. Đúng một năm
+C. Trên một năm
+D. Từ sáu tháng trở lên
+Câu 164. Số tiền vượt quá mệnh giá khi phát hành cổ phiếu được ghi vào:
+A. Thặng dư vốn cổ phần
+B. Lợi nhuận giữ lại
+C. Doanh thu khác
+D. Cổ phiếu quỹ
+Câu 165. Cổ phiếu quỹ được trình bày:
+A. Là đầu tư dài hạn
+B. Là khoản giảm trừ vốn chủ sở hữu
+C. Là tài sản ngắn hạn
+D. Là nợ phải trả
+Câu 166. Lợi ích cổ đông không kiểm soát trên báo cáo tình hình tài chính được trình bày:
+A. Trong nợ dài hạn
+B. Trong vốn chủ sở hữu
+C. Trong nợ ngắn hạn
+D. Trong tài sản khác
+Câu 167. Nợ phải trả được xếp là ngắn hạn khi:
+A. Đơn vị có quyền trì hoãn thanh toán khoản nợ đó ít nhất ba năm sau kỳ báo cáo
+B. Khoản nợ được dùng mua tài sản dài hạn
+C. Khoản nợ đến hạn sau 5 năm
+D. Đơn vị không có quyền trì hoãn thanh toán ít nhất 12 tháng sau kỳ báo cáo
+Câu 168. Nghĩa vụ có số tiền hoặc thời điểm phụ thuộc sự kiện tương lai, ví dụ điển hình là:
+A. Dự phòng phải trả
+B. Chi phí trả trước
+C. Lợi nhuận giữ lại
+D. Vốn cổ phần
+Câu 169. Phát biểu nào đúng về hình thức báo cáo tình hình tài chính theo IFRS?
+A. Bắt buộc dùng dạng báo cáo
+B. IFRS không quy định bắt buộc thứ tự hay hình thức trình bày
+C. Bắt buộc xếp theo thứ tự bảng chữ cái
+D. IFRS bắt buộc mọi doanh nghiệp trình bày theo dạng tài khoản với tiền đứng đầu tiên
+Câu 170. Trình bày dạng tài khoản nghĩa là:
+A. Tài sản bên trái, vốn chủ sở hữu và nợ phải trả bên phải
+B. Chỉ trình bày số phát sinh
+C. Theo dạng chữ T cho từng tài khoản
+D. Tài sản được trình bày ở phía trên, vốn chủ sở hữu và nợ phải trả ở phía dưới
+Câu 171. Mục đích chính của báo cáo lưu chuyển tiền tệ là:
+A. Trình bày giá trị hợp lý của tài sản
+B. Xác định lợi nhuận hoặc lỗ của doanh nghiệp trong kỳ theo cơ sở dồn tích
+C. Tính thuế thu nhập phải nộp
+D. Cung cấp thông tin về thu và chi tiền của doanh nghiệp trong kỳ
+Câu 172. Hoạt động đầu tư bao gồm:
+A. Chia cổ tức và mua cổ phiếu quỹ
+B. Phát hành cổ phiếu, đi vay, trả nợ gốc và chia cổ tức cho cổ đông
+C. Mua, thanh lý tài sản dài hạn và cho vay, thu hồi nợ cho vay
+D. Bán hàng và trả lương
+Câu 173. Phát hành cổ phiếu phổ thông thu tiền thuộc dòng tiền:
+A. Hoạt động đầu tư
+B. Hoạt động tài chính
+C. Giao dịch không bằng tiền
+D. Hoạt động kinh doanh
+Câu 174. Theo IFRS, cổ tức đã trả có thể được phân loại vào:
+A. Hoạt động kinh doanh hoặc hoạt động tài chính
+B. Chi phí trên báo cáo thu nhập
+C. Chỉ hoạt động đầu tư
+D. Chỉ giao dịch không bằng tiền
+Câu 175. Theo phương pháp gián tiếp, khoản tăng phải thu khách hàng được:
+A. Đưa vào hoạt động tài chính
+B. Trừ khỏi thu nhập thuần
+C. Đưa vào hoạt động đầu tư
+D. Cộng vào thu nhập thuần
+Câu 176. Theo phương pháp gián tiếp, chi phí khấu hao được:
+A. Cộng trở lại thu nhập thuần
+B. Trừ khỏi thu nhập thuần
+C. Xếp vào dòng tiền tài chính
+D. Xếp vào dòng tiền đầu tư
+Câu 177. Giao dịch nào là giao dịch không bằng tiền cần công bố trong thuyết minh?
+A. Bán thiết bị thu tiền
+B. Trả cổ tức bằng tiền
+C. Mua cổ phiếu quỹ bằng tiền
+D. Phát hành cổ phiếu để mua tài sản
+Câu 178. Dòng tiền tự do được tính bằng tiền thuần từ hoạt động kinh doanh trừ:
+A. Nợ ngắn hạn bình quân
+B. Tiền phát hành cổ phiếu
+C. Chi phí khấu hao
+D. Chi đầu tư tài sản vốn và cổ tức
+Câu 179. Tỷ số khả năng trả nợ ngắn hạn bằng tiền (current cash debt coverage) bằng:
+A. Thu nhập thuần / Nợ dài hạn
+B. Tiền thuần từ hoạt động kinh doanh / Nợ ngắn hạn bình quân
+C. Tài sản ngắn hạn / Tổng nợ
+D. Tiền cuối kỳ / Vốn chủ sở hữu
+Câu 180. Tỷ số nào đo lường tính linh hoạt tài chính dựa trên dòng tiền?
+A. Lợi nhuận gộp / Doanh thu thuần
+B. Tiền thuần từ hoạt động kinh doanh / Tổng nợ phải trả bình quân
+C. Doanh thu thuần / Phải thu bình quân
+D. Giá thị trường / Lãi mỗi cổ phiếu
+Câu 181. Thuyết minh quan trọng đầu tiên thường là:
+A. Danh sách cổ đông nhỏ lẻ
+B. Lý lịch kiểm toán viên
+C. Tóm tắt các chính sách kế toán quan trọng
+D. Bảng cân đối thử
+Câu 182. Theo IAS 1 về bù trừ, phát biểu nào đúng?
+A. Trình bày phải thu trừ dự phòng là bù trừ bị cấm
+B. Lãi và lỗ luôn phải bù trừ
+C. Khoản mục trọng yếu về tài sản, nợ, thu nhập, chi phí phải trình bày riêng
+D. Doanh nghiệp được tự do bù trừ mọi tài sản với nợ phải trả để báo cáo ngắn gọn
+Câu 183. Ưu điểm của giải thích trong ngoặc đơn so với thuyết minh là:
+A. Không cần số liệu chính xác
+B. Đưa thông tin vào thân báo cáo nên người đọc khó bỏ qua
+C. Thay thế được kiểm toán
+D. Cho phép trình bày dài không giới hạn
+Câu 184. Nhóm tỷ số đo lường mức độ bảo vệ chủ nợ và nhà đầu tư dài hạn là:
+A. Tỷ số thanh khoản ngắn hạn
+B. Tỷ số sinh lời
+C. Tỷ số khả năng thanh toán
+D. Tỷ số hoạt động
+Câu 185. Số dư ngày 31/12 (triệu đồng): tiền 350; phải thu khách hàng 750; dự phòng phải thu khó đòi 50; hàng tồn kho 810; bảo hiểm trả trước 25; bằng sáng chế 340; đất đang sử dụng 350. Tổng tài sản ngắn hạn là:
+A. 1.935 triệu đồng
+B. 1.885 triệu đồng
+C. 1.985 triệu đồng
+D. 2.225 triệu đồng
+Câu 186. Số dư ngày 31/12 (triệu đồng): tiền 110; phải thu khách hàng 940; dự phòng phải thu khó đòi 70; hàng tồn kho 1.250; bảo hiểm trả trước 90; bằng sáng chế 110; đất đang sử dụng 300. Tổng tài sản ngắn hạn là:
+A. 2.390 triệu đồng
+B. 2.460 triệu đồng
+C. 2.430 triệu đồng
+D. 2.320 triệu đồng
+Câu 187. Số dư ngày 31/12 (triệu đồng): tiền 260; phải thu khách hàng 1.100; dự phòng phải thu khó đòi 45; hàng tồn kho 1.670; bảo hiểm trả trước 40; bằng sáng chế 380; đất đang sử dụng 550. Tổng tài sản ngắn hạn là:
+A. 3.405 triệu đồng
+B. 3.115 triệu đồng
+C. 3.070 triệu đồng
+D. 3.025 triệu đồng
+Câu 188. Số dư ngày 31/12 (triệu đồng): tiền 390; phải thu khách hàng 650; dự phòng phải thu khó đòi 55; hàng tồn kho 1.390; bảo hiểm trả trước 65; bằng sáng chế 490; đất đang sử dụng 900. Tổng tài sản ngắn hạn là:
+A. 2.550 triệu đồng
+B. 2.930 triệu đồng
+C. 2.440 triệu đồng
+D. 2.495 triệu đồng
+Câu 189. Số dư ngày 31/12 (triệu đồng): tiền 150; phải thu khách hàng 690; dự phòng phải thu khó đòi 65; hàng tồn kho 1.460; bảo hiểm trả trước 35; bằng sáng chế 370; đất đang sử dụng 750. Tổng tài sản ngắn hạn là:
+A. 2.335 triệu đồng
+B. 2.640 triệu đồng
+C. 2.400 triệu đồng
+D. 2.270 triệu đồng
+Câu 190. Số dư ngày 31/12 (triệu đồng): phải trả người bán 630; trái phiếu đến hạn sau 4 năm 1.900; trái phiếu đến hạn sau 90 ngày 240; lương phải trả 35; thuế thu nhập phải nộp 70; khách hàng ứng trước (giao hàng năm sau) 40. Nợ phải trả ngắn hạn là:
+A. 2.915 triệu đồng
+B. 975 triệu đồng
+C. 1.015 triệu đồng
+D. 775 triệu đồng
+Câu 191. Số dư ngày 31/12 (triệu đồng): phải trả người bán 900; trái phiếu đến hạn sau 4 năm 1.700; trái phiếu đến hạn sau 90 ngày 60; lương phải trả 35; thuế thu nhập phải nộp 70; khách hàng ứng trước (giao hàng năm sau) 50. Nợ phải trả ngắn hạn là:
+A. 1.065 triệu đồng
+B. 1.115 triệu đồng
+C. 1.055 triệu đồng
+D. 2.815 triệu đồng
+Câu 192. Số dư ngày 31/12 (triệu đồng): phải trả người bán 250; trái phiếu đến hạn sau 4 năm 600; trái phiếu đến hạn sau 90 ngày 190; lương phải trả 80; thuế thu nhập phải nộp 70; khách hàng ứng trước (giao hàng năm sau) 60. Nợ phải trả ngắn hạn là:
+A. 1.250 triệu đồng
+B. 650 triệu đồng
+C. 460 triệu đồng
+D. 590 triệu đồng
+Câu 193. Số dư ngày 31/12 (triệu đồng): phải trả người bán 810; trái phiếu đến hạn sau 4 năm 500; trái phiếu đến hạn sau 90 ngày 90; lương phải trả 70; thuế thu nhập phải nộp 60; khách hàng ứng trước (giao hàng năm sau) 60. Nợ phải trả ngắn hạn là:
+A. 1.090 triệu đồng
+B. 1.000 triệu đồng
+C. 1.590 triệu đồng
+D. 1.030 triệu đồng
+Câu 194. Số dư ngày 31/12 (triệu đồng): phải trả người bán 860; trái phiếu đến hạn sau 4 năm 900; trái phiếu đến hạn sau 90 ngày 100; lương phải trả 70; thuế thu nhập phải nộp 85; khách hàng ứng trước (giao hàng năm sau) 50. Nợ phải trả ngắn hạn là:
+A. 1.115 triệu đồng
+B. 1.165 triệu đồng
+C. 1.065 triệu đồng
+D. 2.065 triệu đồng
+Câu 195. Lợi nhuận thuần 640; chi phí khấu hao 80; phải thu khách hàng tăng 180; phải trả người bán tăng 60 (triệu đồng). Lưu chuyển tiền thuần từ hoạt động kinh doanh (phương pháp gián tiếp) là:
+A. 440 triệu đồng
+B. 520 triệu đồng
+C. 840 triệu đồng
+D. 600 triệu đồng
+Câu 196. Lợi nhuận thuần 660; chi phí khấu hao 50; phải thu khách hàng tăng 170; phải trả người bán tăng 40 (triệu đồng). Lưu chuyển tiền thuần từ hoạt động kinh doanh (phương pháp gián tiếp) là:
+A. 480 triệu đồng
+B. 840 triệu đồng
+C. 580 triệu đồng
+D. 530 triệu đồng
+Câu 197. Lợi nhuận thuần 510; chi phí khấu hao 95; phải thu khách hàng tăng 100; phải trả người bán tăng 40 (triệu đồng). Lưu chuyển tiền thuần từ hoạt động kinh doanh (phương pháp gián tiếp) là:
+A. 665 triệu đồng
+B. 355 triệu đồng
+C. 450 triệu đồng
+D. 545 triệu đồng
+Câu 198. Lợi nhuận thuần 690; chi phí khấu hao 115; phải thu khách hàng tăng 180; phải trả người bán tăng 40 (triệu đồng). Lưu chuyển tiền thuần từ hoạt động kinh doanh (phương pháp gián tiếp) là:
+A. 665 triệu đồng
+B. 435 triệu đồng
+C. 550 triệu đồng
+D. 945 triệu đồng
+Câu 199. Lợi nhuận thuần 690; chi phí khấu hao 65; phải thu khách hàng tăng 150; phải trả người bán tăng 60 (triệu đồng). Lưu chuyển tiền thuần từ hoạt động kinh doanh (phương pháp gián tiếp) là:
+A. 535 triệu đồng
+B. 600 triệu đồng
+C. 665 triệu đồng
+D. 845 triệu đồng
+Câu 200. Lợi nhuận thuần 900; khấu hao 120; lãi thanh lý thiết bị 55; hàng tồn kho giảm 40; phải trả người bán giảm 100; chi phí trả trước giảm 50 (triệu đồng). Tiền thuần từ hoạt động kinh doanh là:
+A. 1.075 triệu đồng
+B. 855 triệu đồng
+C. 955 triệu đồng
+D. 1.065 triệu đồng
+Câu 201. Lợi nhuận thuần 1.120; khấu hao 60; lãi thanh lý thiết bị 25; hàng tồn kho giảm 60; phải trả người bán giảm 55; chi phí trả trước giảm 10 (triệu đồng). Tiền thuần từ hoạt động kinh doanh là:
+A. 1.220 triệu đồng
+B. 1.160 triệu đồng
+C. 1.150 triệu đồng
+D. 1.170 triệu đồng
+Câu 202. Lợi nhuận thuần 1.160; khấu hao 120; lãi thanh lý thiết bị 40; hàng tồn kho giảm 130; phải trả người bán giảm 70; chi phí trả trước giảm 40 (triệu đồng). Tiền thuần từ hoạt động kinh doanh là:
+A. 1.340 triệu đồng
+B. 1.260 triệu đồng
+C. 1.220 triệu đồng
+D. 1.420 triệu đồng
+Câu 203. Lợi nhuận thuần 610; khấu hao 100; lãi thanh lý thiết bị 45; hàng tồn kho giảm 50; phải trả người bán giảm 75; chi phí trả trước giảm 50 (triệu đồng). Tiền thuần từ hoạt động kinh doanh là:
+A. 780 triệu đồng
+B. 740 triệu đồng
+C. 690 triệu đồng
+D. 590 triệu đồng
+Câu 204. Giao dịch bằng tiền trong năm (triệu đồng): bán đất và nhà 180; mua đất 70; mua thiết bị 125; mua cổ phiếu quỹ 80; trả cổ tức 140; phát hành cổ phiếu 160. Lưu chuyển tiền thuần từ hoạt động đầu tư là:
+A. 375 triệu đồng
+B. -15 triệu đồng
+C. -95 triệu đồng
+D. 5 triệu đồng
+Câu 205. Giao dịch bằng tiền trong năm (triệu đồng): bán đất và nhà 330; mua đất 75; mua thiết bị 130; mua cổ phiếu quỹ 40; trả cổ tức 135; phát hành cổ phiếu 140. Lưu chuyển tiền thuần từ hoạt động đầu tư là:
+A. 535 triệu đồng
+B. 130 triệu đồng
+C. 85 triệu đồng
+D. 125 triệu đồng
+Câu 206. Giao dịch bằng tiền trong năm (triệu đồng): bán đất và nhà 180; mua đất 70; mua thiết bị 55; mua cổ phiếu quỹ 50; trả cổ tức 75; phát hành cổ phiếu 130. Lưu chuyển tiền thuần từ hoạt động đầu tư là:
+A. 110 triệu đồng
+B. 55 triệu đồng
+C. 5 triệu đồng
+D. 305 triệu đồng
+Câu 207. Giao dịch bằng tiền trong năm (triệu đồng): bán đất và nhà 360; mua đất 35; mua thiết bị 95; mua cổ phiếu quỹ 75; trả cổ tức 75; phát hành cổ phiếu 300. Lưu chuyển tiền thuần từ hoạt động đầu tư là:
+A. 155 triệu đồng
+B. 230 triệu đồng
+C. 455 triệu đồng
+D. 490 triệu đồng
+Câu 208. Giao dịch bằng tiền trong năm (triệu đồng): bán đất và nhà 350; mua đất 45; mua thiết bị 120; mua cổ phiếu quỹ 45; trả cổ tức 90; phát hành cổ phiếu 280. Lưu chuyển tiền thuần từ hoạt động đầu tư là:
+A. 515 triệu đồng
+B. 375 triệu đồng
+C. 185 triệu đồng
+D. 140 triệu đồng
+Câu 209. Trong năm (triệu đồng): phát hành cổ phiếu thu tiền 440; vay ngân hàng 190; trả nợ gốc trái phiếu 150; mua cổ phiếu quỹ 30; trả cổ tức 70; mua thiết bị 80. Lưu chuyển tiền thuần từ hoạt động tài chính là:
+A. 480 triệu đồng
+B. 520 triệu đồng
+C. 380 triệu đồng
+D. 300 triệu đồng
+Câu 210. Trong năm (triệu đồng): phát hành cổ phiếu thu tiền 440; vay ngân hàng 100; trả nợ gốc trái phiếu 180; mua cổ phiếu quỹ 85; trả cổ tức 150; mua thiết bị 80. Lưu chuyển tiền thuần từ hoạt động tài chính là:
+A. 45 triệu đồng
+B. 125 triệu đồng
+C. 360 triệu đồng
+D. 425 triệu đồng
+Câu 211. Trong năm (triệu đồng): phát hành cổ phiếu thu tiền 660; vay ngân hàng 400; trả nợ gốc trái phiếu 50; mua cổ phiếu quỹ 20; trả cổ tức 45; mua thiết bị 75. Lưu chuyển tiền thuần từ hoạt động tài chính là:
+A. 945 triệu đồng
+B. 1.010 triệu đồng
+C. 870 triệu đồng
+D. 1.035 triệu đồng
+Câu 212. Trong năm (triệu đồng): phát hành cổ phiếu thu tiền 410; vay ngân hàng 190; trả nợ gốc trái phiếu 80; mua cổ phiếu quỹ 25; trả cổ tức 135; mua thiết bị 125. Lưu chuyển tiền thuần từ hoạt động tài chính là:
+A. 520 triệu đồng
+B. 235 triệu đồng
+C. 360 triệu đồng
+D. 630 triệu đồng
+Câu 213. Tiền thuần từ hoạt động kinh doanh 1.900; chi mua tài sản cố định 350; cổ tức đã trả 190; chi phí khấu hao 150 (triệu đồng). Dòng tiền tự do là:
+A. 1.210 triệu đồng
+B. 1.550 triệu đồng
+C. 1.360 triệu đồng
+D. 1.710 triệu đồng
+Câu 214. Tiền thuần từ hoạt động kinh doanh 900; chi mua tài sản cố định 400; cổ tức đã trả 150; chi phí khấu hao 150 (triệu đồng). Dòng tiền tự do là:
+A. 350 triệu đồng
+B. 750 triệu đồng
+C. 200 triệu đồng
+D. 500 triệu đồng
+Câu 215. Tiền thuần từ hoạt động kinh doanh 1.450; chi mua tài sản cố định 530; cổ tức đã trả 190; chi phí khấu hao 120 (triệu đồng). Dòng tiền tự do là:
+A. 920 triệu đồng
+B. 610 triệu đồng
+C. 730 triệu đồng
+D. 1.260 triệu đồng
+Câu 216. Tiền thuần từ hoạt động kinh doanh 1.150; chi mua tài sản cố định 580; cổ tức đã trả 160; chi phí khấu hao 190 (triệu đồng). Dòng tiền tự do là:
+A. 220 triệu đồng
+B. 990 triệu đồng
+C. 570 triệu đồng
+D. 410 triệu đồng
+Câu 217. Tiền thuần từ hoạt động kinh doanh 2.400; chi mua tài sản cố định 580; cổ tức đã trả 130; chi phí khấu hao 120 (triệu đồng). Dòng tiền tự do là:
+A. 2.270 triệu đồng
+B. 1.570 triệu đồng
+C. 1.820 triệu đồng
+D. 1.690 triệu đồng
+Câu 218. Tiền đầu kỳ 280; lưu chuyển tiền thuần: hoạt động kinh doanh 800, hoạt động đầu tư -160, hoạt động tài chính -120 (triệu đồng). Tiền cuối kỳ là:
+A. 800 triệu đồng
+B. 520 triệu đồng
+C. 1.120 triệu đồng
+D. 920 triệu đồng
+Câu 219. Tiền đầu kỳ 370; lưu chuyển tiền thuần: hoạt động kinh doanh 760, hoạt động đầu tư -50, hoạt động tài chính 30 (triệu đồng). Tiền cuối kỳ là:
+A. 1.110 triệu đồng
+B. 1.080 triệu đồng
+C. 1.210 triệu đồng
+D. 740 triệu đồng
+Câu 220. Tiền đầu kỳ 310; lưu chuyển tiền thuần: hoạt động kinh doanh 380, hoạt động đầu tư -280, hoạt động tài chính -80 (triệu đồng). Tiền cuối kỳ là:
+A. 410 triệu đồng
+B. 890 triệu đồng
+C. 20 triệu đồng
+D. 330 triệu đồng
+Câu 221. Tiền đầu kỳ 290; lưu chuyển tiền thuần: hoạt động kinh doanh 690, hoạt động đầu tư -180, hoạt động tài chính 50 (triệu đồng). Tiền cuối kỳ là:
+A. 850 triệu đồng
+B. 800 triệu đồng
+C. 560 triệu đồng
+D. 1.210 triệu đồng
+Câu 222. Tiền thuần từ hoạt động kinh doanh 330; nợ ngắn hạn đầu năm 160, cuối năm 280 (triệu đồng). Tỷ số khả năng trả nợ ngắn hạn bằng tiền (current cash debt coverage) là:
+A. 0,67
+B. 1,50
+C. 1,18
+D. 2,06
+Câu 223. Tiền thuần từ hoạt động kinh doanh 660; nợ ngắn hạn đầu năm 430, cuối năm 450 (triệu đồng). Tỷ số khả năng trả nợ ngắn hạn bằng tiền (current cash debt coverage) là:
+A. 1,47
+B. 1,53
+C. 0,67
+D. 1,50
+Câu 224. Tiền thuần từ hoạt động kinh doanh 272; nợ ngắn hạn đầu năm 320, cuối năm 360 (triệu đồng). Tỷ số khả năng trả nợ ngắn hạn bằng tiền (current cash debt coverage) là:
+A. 0,76
+B. 0,80
+C. 0,85
+D. 1,25
+Câu 225. Tiền thuần từ hoạt động kinh doanh 204; nợ ngắn hạn đầu năm 310, cuối năm 370 (triệu đồng). Tỷ số khả năng trả nợ ngắn hạn bằng tiền (current cash debt coverage) là:
+A. 0,60
+B. 0,55
+C. 1,67
+D. 0,66
+Câu 226. Số dư (triệu đồng): vốn cổ phần phổ thông 1.300; thặng dư vốn cổ phần 320; lợi nhuận giữ lại 580; thu nhập toàn diện khác lũy kế (lãi) 20; cổ phiếu quỹ 90; lợi ích cổ đông không kiểm soát 80. Tổng vốn chủ sở hữu là:
+A. 2.130 triệu đồng
+B. 2.300 triệu đồng
+C. 2.390 triệu đồng
+D. 2.210 triệu đồng
+Câu 227. Số dư (triệu đồng): vốn cổ phần phổ thông 1.050; thặng dư vốn cổ phần 360; lợi nhuận giữ lại 690; thu nhập toàn diện khác lũy kế (lãi) 80; cổ phiếu quỹ 60; lợi ích cổ đông không kiểm soát 170. Tổng vốn chủ sở hữu là:
+A. 2.290 triệu đồng
+B. 2.350 triệu đồng
+C. 2.410 triệu đồng
+D. 2.120 triệu đồng
+Câu 228. Số dư (triệu đồng): vốn cổ phần phổ thông 1.550; thặng dư vốn cổ phần 240; lợi nhuận giữ lại 360; thu nhập toàn diện khác lũy kế (lãi) 40; cổ phiếu quỹ 110; lợi ích cổ đông không kiểm soát 40. Tổng vốn chủ sở hữu là:
+A. 2.230 triệu đồng
+B. 2.080 triệu đồng
+C. 2.340 triệu đồng
+D. 2.120 triệu đồng
+Câu 229. Số dư (triệu đồng): vốn cổ phần phổ thông 1.550; thặng dư vốn cổ phần 540; lợi nhuận giữ lại 890; thu nhập toàn diện khác lũy kế (lãi) 120; cổ phiếu quỹ 110; lợi ích cổ đông không kiểm soát 160. Tổng vốn chủ sở hữu là:
+A. 3.260 triệu đồng
+B. 2.990 triệu đồng
+C. 3.150 triệu đồng
+D. 3.370 triệu đồng
+Chương 7. Ghi nhận doanh thu
+Câu 230. Phương pháp cost-to-cost đo lường mức độ hoàn thành dựa trên:
+A. Thời gian đã trôi qua so với tổng thời hạn thu tiền quy định trong hợp đồng
+B. Số hóa đơn đã lập so với tổng số hóa đơn
+C. Chi phí đã phát sinh so với tổng chi phí dự kiến
+D. Số tiền đã thu so với giá hợp đồng
+Câu 231. Một trong các tiêu chí ghi nhận doanh thu theo thời gian là:
+A. Khách hàng chưa nhận được lợi ích nào
+B. Khách hàng kiểm soát tài sản ngay khi tài sản đang được tạo ra
+C. Khách hàng chỉ giành được quyền kiểm soát tài sản sau khi việc giao hàng hoàn tất
+D. Người bán có nhiều cách sử dụng khác cho tài sản
+Câu 232. Chuẩn mực quốc tế về doanh thu từ hợp đồng với khách hàng là:
+A. IFRS 9
+B. IAS 7
+C. IFRS 15
+D. IAS 2
+Câu 233. IFRS 15 áp dụng phương pháp tiếp cận nào để ghi nhận doanh thu?
+A. Phương pháp kê khai thường xuyên
+B. Phương pháp tài sản – nợ phải trả phát sinh từ hợp đồng
+C. Phương pháp giá gốc
+D. Phương pháp cơ sở tiền
+Câu 234. Vì sao doanh nghiệp phân tích hợp đồng với khách hàng khi ghi nhận doanh thu?
+A. Vì hợp đồng thay thế cho hóa đơn
+B. Vì hợp đồng là khởi đầu của giao dịch doanh thu, nêu điều khoản, số tiền và cam kết
+C. Vì doanh thu luôn được ghi nhận toàn bộ ngay tại thời điểm các bên ký kết hợp đồng
+D. Vì hợp đồng quyết định thuế suất áp dụng
+Câu 235. Bước đầu tiên trong mô hình 5 bước ghi nhận doanh thu là:
+A. Phân bổ giá giao dịch
+B. Xác định nghĩa vụ thực hiện
+C. Xác định hợp đồng với khách hàng
+D. Xác định giá giao dịch
+Câu 236. Bước thứ ba trong mô hình 5 bước là:
+A. Lập hóa đơn
+B. Phân bổ giá giao dịch
+C. Xác định giá giao dịch
+D. Xác định nghĩa vụ thực hiện
+Câu 237. Bước thứ tư trong mô hình 5 bước là:
+A. Phân bổ giá giao dịch cho từng nghĩa vụ thực hiện
+B. Ghi nhận doanh thu
+C. Xác định giá giao dịch
+D. Thu tiền khách hàng
+Câu 238. Bước cuối cùng trong mô hình 5 bước là:
+A. Ký kết hợp đồng
+B. Lập hóa đơn cho khách hàng
+C. Thu đủ tiền của khách hàng
+D. Ghi nhận doanh thu khi (hoặc trong khi) nghĩa vụ thực hiện được đáp ứng
+Câu 239. Theo IFRS 15, hợp đồng là:
+A. Chỉ văn bản có công chứng
+B. Thỏa thuận giữa hai hay nhiều bên tạo ra quyền và nghĩa vụ có hiệu lực thi hành
+C. Hóa đơn đã phát hành
+D. Bất kỳ lời chào hàng hoặc báo giá nào do một bên đơn phương gửi cho bên còn lại
+Câu 240. Hợp đồng với khách hàng có thể được thể hiện:
+A. Chỉ bằng văn bản công chứng
+B. Chỉ bằng văn bản
+C. Chỉ bằng hợp đồng điện tử
+D. Bằng văn bản, lời nói hoặc hàm ý theo thông lệ kinh doanh
+Câu 241. Điều kiện nào KHÔNG cần thiết để xác định một hợp đồng?
+A. Khách hàng đã thanh toán trước toàn bộ
+B. Xác định được điều khoản thanh toán
+C. Các bên đã phê duyệt và cam kết thực hiện
+D. Xác định được quyền của mỗi bên
+Câu 242. Về khả năng thu tiền, hợp đồng chỉ được hạch toán khi:
+A. Khách hàng có tài sản thế chấp
+B. Người bán đã thu được ít nhất một nửa tổng giá trị hợp đồng bằng tiền
+C. Khả năng cao thu được khoản thanh toán từ khách hàng
+D. Có bảo lãnh ngân hàng
+Câu 243. Hợp đồng chưa bên nào thực hiện và mỗi bên được đơn phương chấm dứt không bồi thường thì kế toán:
+A. Ghi nhận giá vốn hàng bán
+B. Ghi nhận phải thu và doanh thu chưa thực hiện
+C. Chưa ghi nhận bút toán nào tại thời điểm ký
+D. Ghi nhận ngay doanh thu
+Câu 244. Nghĩa vụ thực hiện là:
+A. Cam kết trong hợp đồng cung cấp hàng hóa hoặc dịch vụ riêng biệt cho khách hàng
+B. Nghĩa vụ kê khai và nộp các khoản thuế của người bán phát sinh từ giao dịch bán hàng cho khách hàng
+C. Cam kết trả cổ tức
+D. Khoản nợ vay của khách hàng
+Câu 245. Khi giấy phép phần mềm và dịch vụ tùy chỉnh đáng kể phụ thuộc lẫn nhau để tạo sản phẩm kết hợp, doanh nghiệp:
+A. Kế toán như một nghĩa vụ thực hiện
+B. Chỉ ghi nhận doanh thu phần mềm
+C. Luôn tách thành hai nghĩa vụ
+D. Không ghi nhận doanh thu
+Câu 246. Công ty bán ô tô kèm 6 tháng hỗ trợ hành trình, dịch vụ này cũng được bán độc lập. Số nghĩa vụ thực hiện là:
+A. Sáu: mỗi tháng một nghĩa vụ
+B. Không có nghĩa vụ nào
+C. Một: chiếc xe
+D. Hai: chiếc xe và dịch vụ hỗ trợ
+Câu 247. Giá giao dịch là:
+A. Giá gốc của hàng hóa đã giao
+B. Số tiền khách hàng thực tế đã trả cho doanh nghiệp tính đến ngày lập báo cáo tài chính
+C. Khoản thanh toán doanh nghiệp kỳ vọng nhận được để đổi lấy hàng hóa, dịch vụ
+D. Giá niêm yết của đối thủ cạnh tranh
+Câu 248. Yếu tố nào KHÔNG cần xem xét khi xác định giá giao dịch?
+A. Phương pháp khấu hao của người bán
+B. Khoản thanh toán không bằng tiền
+C. Giá trị thời gian của tiền
+D. Khoản thanh toán biến đổi
+Câu 249. Khi có nhiều nghĩa vụ, giá giao dịch được phân bổ dựa trên:
+A. Thứ tự giao hàng
+B. Giá bán độc lập tương đối của từng hàng hóa, dịch vụ
+C. Chia đều cho các nghĩa vụ
+D. Giá vốn kế toán của từng mặt hàng
+Câu 250. Giá bán độc lập là:
+A. Giá bán của cả gói hàng hóa, dịch vụ sau khi đã trừ khoản giảm giá trọn gói
+B. Giá thu được khi bán riêng hàng hóa, dịch vụ đã cam kết cho khách hàng
+C. Giá gốc cộng thuế
+D. Giá trị còn lại trên sổ sách
+Câu 251. Phương pháp đánh giá thị trường có điều chỉnh ước tính giá bán độc lập bằng cách:
+A. Lấy chi phí dự kiến thực hiện nghĩa vụ rồi cộng thêm mức lợi nhuận biên phù hợp
+B. Lấy giá gốc trừ khấu hao
+C. Lấy tổng giá giao dịch trừ giá các nghĩa vụ khác
+D. Dựa trên giá khách hàng sẵn sàng trả trên thị trường rồi điều chỉnh phù hợp với đơn vị
+Câu 252. Phương pháp chi phí dự kiến cộng lợi nhuận biên ước tính giá bán độc lập bằng:
+A. Chi phí dự kiến thực hiện nghĩa vụ cộng mức lợi nhuận phù hợp
+B. Giá hợp đồng chia số nghĩa vụ
+C. Giá đối thủ trừ chi phí bán
+D. Lấy tổng giá giao dịch trừ đi giá bán độc lập quan sát được của các nghĩa vụ khác
+Câu 253. Doanh nghiệp đáp ứng nghĩa vụ thực hiện khi:
+A. Doanh nghiệp sản xuất xong hàng
+B. Khách hàng có được quyền kiểm soát hàng hóa hoặc dịch vụ
+C. Doanh nghiệp lập kế hoạch giao hàng
+D. Hợp đồng được ký
+Câu 254. Dấu hiệu nào cho thấy quyền kiểm soát đã chuyển cho khách hàng?
+A. Khách hàng đã chịu rủi ro và hưởng lợi ích quan trọng gắn với quyền sở hữu
+B. Khách hàng chưa chấp nhận tài sản
+C. Hàng vẫn nằm trong kho người bán chờ kiểm tra
+D. Người bán vẫn giữ quyền sở hữu pháp lý và tiếp tục chịu rủi ro chủ yếu về tài sản
+Câu 255. Nội dung nào KHÔNG phải dấu hiệu chuyển giao quyền kiểm soát?
+A. Người bán vẫn chiếm hữu và chịu toàn bộ rủi ro tài sản
+B. Khách hàng đã chấp nhận tài sản
+C. Quyền pháp lý đã chuyển cho khách hàng
+D. Người bán có quyền được thanh toán
+Câu 256. Hai phương pháp phổ biến đo lường mức độ hoàn thành nghĩa vụ kéo dài theo thời gian là:
+A. Trực tiếp và gián tiếp
+B. Cost-to-cost và units-of-delivery
+C. FIFO và bình quân
+D. Tổng và thuần
+Câu 257. Trường hợp nào cho phép ghi nhận doanh thu trong một khoảng thời gian?
+A. Hàng được giao một lần duy nhất
+B. Khách hàng nhận và tiêu thụ lợi ích ngay khi người bán thực hiện
+C. Khách hàng chỉ thanh toán một lần toàn bộ giá trị hợp đồng vào cuối kỳ
+D. Giá bán cao hơn giá thị trường
+Câu 258. Công ty giao hàng nhưng chưa thu tiền, hợp đồng đã hiệu lực. Tại ngày giao hàng, công ty:
+A. Ghi nhận phải thu khách hàng và doanh thu
+B. Chờ thu tiền mới ghi doanh thu
+C. Chỉ ghi giá vốn hàng bán
+D. Ghi doanh thu chưa thực hiện
+Câu 259. Khách hàng ứng trước tiền khi hàng chưa giao, người bán ghi nhận:
+A. Doanh thu bán hàng
+B. Vốn chủ sở hữu
+C. Doanh thu chưa thực hiện (nợ phải trả)
+D. Thu nhập khác
+Câu 260. Hợp đồng gồm máy in (không hoạt động nếu chưa lắp đặt), dịch vụ lắp đặt và bảo trì. Khi đánh giá nghĩa vụ riêng biệt cần xét:
+A. Luôn gộp tất cả hàng hóa, dịch vụ trong cùng một hợp đồng thành một nghĩa vụ duy nhất, không cần đánh giá
+B. Luôn tách tất cả theo hóa đơn
+C. Chỉ xét giá của từng phần
+D. Từng hàng hóa, dịch vụ có đem lại lợi ích riêng và có tách biệt trong bối cảnh hợp đồng không
+Câu 261. Trong hợp đồng xây bệnh viện, nhà thầu quản lý tổng thể và tích hợp các hạng mục thành công trình thì thường có:
+A. Mỗi loại vật liệu một nghĩa vụ
+B. Mỗi nhân công một nghĩa vụ
+C. Một nghĩa vụ thực hiện
+D. Hai nghĩa vụ: vật tư và nhân công
+Câu 262. Khoản thưởng phụ thuộc vào sự kiện tương lai trong hợp đồng là ví dụ của:
+A. Khoản thanh toán biến đổi
+B. Chiết khấu bị mất
+C. Giá bán độc lập
+D. Khoản thanh toán không bằng tiền
+Câu 263. Chỉ cung cấp phần mềm kèm hỗ trợ đòi hỏi chuyên môn mà duy nhất người bán có. Khi phân tích nghĩa vụ, điểm cần cân nhắc là:
+A. Tổng số trang và hình thức văn bản của hợp đồng cung cấp phần mềm và dịch vụ hỗ trợ
+B. Hình thức thanh toán bằng séc hay chuyển khoản
+C. Phần mềm và dịch vụ hỗ trợ có phụ thuộc lẫn nhau đến mức không tách biệt trong hợp đồng hay không
+D. Phương pháp khấu hao phần mềm của khách hàng
+Câu 264. Hợp đồng gồm hàng hóa và dịch vụ lắp đặt (hai nghĩa vụ riêng biệt), tổng giá 900.000 €. Giá bán độc lập: hàng hóa 750.000 €, lắp đặt 250.000 €. Giá giao dịch phân bổ cho hàng hóa là:
+A. 225.000 €
+B. 650.000 €
+C. 675.000 €
+D. 750.000 €
+Câu 265. Hợp đồng gồm hàng hóa và dịch vụ lắp đặt (hai nghĩa vụ riêng biệt), tổng giá 160.000 €. Giá bán độc lập: hàng hóa 160.000 €, lắp đặt 40.000 €. Giá giao dịch phân bổ cho hàng hóa là:
+A. 160.000 €
+B. 128.000 €
+C. 32.000 €
+D. 120.000 €
+Câu 266. Hợp đồng gồm hàng hóa và dịch vụ lắp đặt (hai nghĩa vụ riêng biệt), tổng giá 1.520.000 €. Giá bán độc lập: hàng hóa 1.140.000 €, lắp đặt 760.000 €. Giá giao dịch phân bổ cho hàng hóa là:
+A. 608.000 €
+B. 760.000 €
+C. 1.140.000 €
+D. 912.000 €
+Câu 267. Hợp đồng gồm hàng hóa và dịch vụ lắp đặt (hai nghĩa vụ riêng biệt), tổng giá 900.000 €. Giá bán độc lập: hàng hóa 900.000 €, lắp đặt 100.000 €. Giá giao dịch phân bổ cho hàng hóa là:
+A. 90.000 €
+B. 800.000 €
+C. 810.000 €
+D. 900.000 €
+Câu 268. Công ty bán thiết bị kèm lắp đặt với giá trọn gói 650.000 €. Giá bán độc lập thiết bị 1.450.000 €; lắp đặt không có giá quan sát được, ước tính theo chi phí 30.000 € cộng lợi nhuận biên 20% trên chi phí. Doanh thu phân bổ cho dịch vụ lắp đặt là (làm tròn đến đơn vị €):
+A. 13.176 €
+B. 30.000 €
+C. 36.000 €
+D. 15.747 €
+Câu 269. Công ty bán thiết bị kèm lắp đặt với giá trọn gói 1.400.000 €. Giá bán độc lập thiết bị 1.100.000 €; lắp đặt không có giá quan sát được, ước tính theo chi phí 84.000 € cộng lợi nhuận biên 25% trên chi phí. Doanh thu phân bổ cho dịch vụ lắp đặt là (làm tròn đến đơn vị €):
+A. 99.324 €
+B. 84.000 €
+C. 121.992 €
+D. 105.000 €
+Câu 270. Công ty bán thiết bị kèm lắp đặt với giá trọn gói 950.000 €. Giá bán độc lập thiết bị 600.000 €; lắp đặt không có giá quan sát được, ước tính theo chi phí 60.000 € cộng lợi nhuận biên 20% trên chi phí. Doanh thu phân bổ cho dịch vụ lắp đặt là (làm tròn đến đơn vị €):
+A. 60.000 €
+B. 86.364 €
+C. 72.000 €
+D. 101.786 €
+Câu 271. Công ty bán thiết bị kèm lắp đặt với giá trọn gói 1.400.000 €. Giá bán độc lập thiết bị 950.000 €; lắp đặt không có giá quan sát được, ước tính theo chi phí 80.000 € cộng lợi nhuận biên 20% trên chi phí. Doanh thu phân bổ cho dịch vụ lắp đặt là (làm tròn đến đơn vị €):
+A. 108.738 €
+B. 96.000 €
+C. 80.000 €
+D. 128.489 €
+Câu 272. Hợp đồng giá 31.500 € gồm ba nghĩa vụ: thiết bị (giá bán độc lập 19.000 €), đào tạo (giá bán độc lập 8.500 €) và bảo trì (không xác định được giá bán độc lập). Theo phương pháp số dư còn lại, giá phân bổ cho bảo trì là:
+A. 10.500 €
+B. 6.000 €
+C. 12.500 €
+D. 4.000 €
+Câu 273. Hợp đồng giá 44.500 € gồm ba nghĩa vụ: thiết bị (giá bán độc lập 33.000 €), đào tạo (giá bán độc lập 9.000 €) và bảo trì (không xác định được giá bán độc lập). Theo phương pháp số dư còn lại, giá phân bổ cho bảo trì là:
+A. 4.500 €
+B. 2.500 €
+C. 14.833 €
+D. 11.500 €
+Câu 274. Hợp đồng giá 35.500 € gồm ba nghĩa vụ: thiết bị (giá bán độc lập 27.000 €), đào tạo (giá bán độc lập 5.500 €) và bảo trì (không xác định được giá bán độc lập). Theo phương pháp số dư còn lại, giá phân bổ cho bảo trì là:
+A. 4.500 €
+B. 3.000 €
+C. 8.500 €
+D. 11.833 €
+Câu 275. Hợp đồng giá 45.000 € gồm ba nghĩa vụ: thiết bị (giá bán độc lập 32.000 €), đào tạo (giá bán độc lập 6.500 €) và bảo trì (không xác định được giá bán độc lập). Theo phương pháp số dư còn lại, giá phân bổ cho bảo trì là:
+A. 13.000 €
+B. 6.500 €
+C. 8.000 €
+D. 15.000 €
+Câu 276. Gói sản phẩm giá 285.000 € gồm thiết bị, lắp đặt và đào tạo có giá bán độc lập lần lượt 171.000 €, 114.000 € và 57.000 €. Giá giao dịch phân bổ cho đào tạo là:
+A. 47.500 €
+B. 57.000 €
+C. 142.500 €
+D. 95.000 €
+Câu 277. Gói sản phẩm giá 300.000 € gồm thiết bị, lắp đặt và đào tạo có giá bán độc lập lần lượt 180.000 €, 120.000 € và 60.000 €. Giá giao dịch phân bổ cho thiết bị là:
+A. 180.000 €
+B. 50.000 €
+C. 150.000 €
+D. 100.000 €
+Câu 278. Gói sản phẩm giá 112.000 € gồm thiết bị, lắp đặt và đào tạo có giá bán độc lập lần lượt 63.000 €, 42.000 € và 21.000 €. Giá giao dịch phân bổ cho lắp đặt là:
+A. 18.667 €
+B. 37.333 €
+C. 56.000 €
+D. 42.000 €
+Câu 279. Gói sản phẩm giá 90.000 € gồm thiết bị, lắp đặt và đào tạo có giá bán độc lập lần lượt 54.000 €, 36.000 € và 18.000 €. Giá giao dịch phân bổ cho thiết bị là:
+A. 30.000 €
+B. 45.000 €
+C. 15.000 €
+D. 54.000 €
+Câu 280. Ngày 02/01, công ty giao hàng và ký hợp đồng giá 820.000 € bao gồm lắp đặt (nghĩa vụ riêng, hoàn thành ngày 18/6). Giá bán độc lập: hàng 900.000 €, lắp đặt 40.000 €. Doanh thu ghi nhận trong quý 1 là (làm tròn đến đơn vị €):
+A. 34.894 €
+B. 900.000 €
+C. 820.000 €
+D. 785.106 €
+Câu 281. Ngày 02/01, công ty giao hàng và ký hợp đồng giá 520.000 € bao gồm lắp đặt (nghĩa vụ riêng, hoàn thành ngày 18/6). Giá bán độc lập: hàng 800.000 €, lắp đặt 20.000 €. Doanh thu ghi nhận trong quý 1 là (làm tròn đến đơn vị €):
+A. 520.000 €
+B. 507.317 €
+C. 800.000 €
+D. 12.683 €
+Câu 282. Ngày 02/01, công ty giao hàng và ký hợp đồng giá 770.000 € bao gồm lắp đặt (nghĩa vụ riêng, hoàn thành ngày 18/6). Giá bán độc lập: hàng 350.000 €, lắp đặt 40.000 €. Doanh thu ghi nhận trong quý 1 là (làm tròn đến đơn vị €):
+A. 691.026 €
+B. 770.000 €
+C. 78.974 €
+D. 350.000 €
+Câu 283. Ngày 02/01, công ty giao hàng và ký hợp đồng giá 630.000 € bao gồm lắp đặt (nghĩa vụ riêng, hoàn thành ngày 18/6). Giá bán độc lập: hàng 640.000 €, lắp đặt 70.000 €. Doanh thu ghi nhận trong quý 1 là (làm tròn đến đơn vị €):
+A. 567.887 €
+B. 630.000 €
+C. 62.113 €
+D. 640.000 €
+Câu 284. Công ty được thưởng 6.000.000 € nếu thuốc mới được phê duyệt, ngược lại không được gì. Xác suất phê duyệt ước tính 90%. Nếu dùng phương pháp giá trị kỳ vọng, khoản thanh toán biến đổi ước tính là:
+A. 0 €
+B. 600.000 €
+C. 6.000.000 €
+D. 5.400.000 €
+Câu 285. Công ty được thưởng 5.000.000 € nếu thuốc mới được phê duyệt, ngược lại không được gì. Xác suất phê duyệt ước tính 60%. Nếu dùng phương pháp giá trị kỳ vọng, khoản thanh toán biến đổi ước tính là:
+A. 3.000.000 €
+B. 2.000.000 €
+C. 0 €
+D. 5.000.000 €
+Câu 286. Công ty được thưởng 19.000.000 € nếu thuốc mới được phê duyệt, ngược lại không được gì. Xác suất phê duyệt ước tính 70%. Nếu dùng phương pháp giá trị kỳ vọng, khoản thanh toán biến đổi ước tính là:
+A. 19.000.000 €
+B. 13.300.000 €
+C. 5.700.000 €
+D. 0 €
+Câu 287. Công ty được thưởng 20.000.000 € nếu thuốc mới được phê duyệt, ngược lại không được gì. Xác suất phê duyệt ước tính 75%. Nếu dùng phương pháp giá trị kỳ vọng, khoản thanh toán biến đổi ước tính là:
+A. 5.000.000 €
+B. 20.000.000 €
+C. 15.000.000 €
+D. 0 €
+Câu 288. Hợp đồng có giá cố định 830.000 € và tiền thưởng tiến độ: 10.000 € (xác suất 50%), 5.000 € (xác suất 30%), không thưởng (xác suất 20%). Theo giá trị kỳ vọng, giá giao dịch là:
+A. 830.000 €
+B. 840.000 €
+C. 835.000 €
+D. 836.500 €
+Câu 289. Hợp đồng có giá cố định 580.000 € và tiền thưởng tiến độ: 50.000 € (xác suất 70%), 25.000 € (xác suất 20%), không thưởng (xác suất 10%). Theo giá trị kỳ vọng, giá giao dịch là:
+A. 630.000 €
+B. 605.000 €
+C. 580.000 €
+D. 620.000 €
+Câu 290. Hợp đồng có giá cố định 300.000 € và tiền thưởng tiến độ: 50.000 € (xác suất 60%), 25.000 € (xác suất 30%), không thưởng (xác suất 10%). Theo giá trị kỳ vọng, giá giao dịch là:
+A. 350.000 €
+B. 325.000 €
+C. 337.500 €
+D. 300.000 €
+Câu 291. Hợp đồng có giá cố định 200.000 € và tiền thưởng tiến độ: 20.000 € (xác suất 70%), 10.000 € (xác suất 20%), không thưởng (xác suất 10%). Theo giá trị kỳ vọng, giá giao dịch là:
+A. 200.000 €
+B. 220.000 €
+C. 216.000 €
+D. 210.000 €
+Câu 292. Hợp đồng xây dựng giá 5.000.000 € đủ điều kiện ghi nhận doanh thu theo thời gian, đo lường bằng phương pháp cost-to-cost. Tổng chi phí dự kiến 3.500.000 €, chi phí đã phát sinh trong năm đầu 875.000 €. Doanh thu năm đầu là:
+A. 1.250.000 €
+B. 375.000 €
+C. 875.000 €
+D. 5.000.000 €
+Câu 293. Hợp đồng xây dựng giá 6.000.000 € đủ điều kiện ghi nhận doanh thu theo thời gian, đo lường bằng phương pháp cost-to-cost. Tổng chi phí dự kiến 4.200.000 €, chi phí đã phát sinh trong năm đầu 1.050.000 €. Doanh thu năm đầu là:
+A. 6.000.000 €
+B. 1.500.000 €
+C. 1.050.000 €
+D. 450.000 €
+Câu 294. Hợp đồng xây dựng giá 4.000.000 € đủ điều kiện ghi nhận doanh thu theo thời gian, đo lường bằng phương pháp cost-to-cost. Tổng chi phí dự kiến 2.800.000 €, chi phí đã phát sinh trong năm đầu 280.000 €. Doanh thu năm đầu là:
+A. 4.000.000 €
+B. 120.000 €
+C. 400.000 €
+D. 280.000 €
+Câu 295. Hợp đồng xây dựng giá 7.500.000 € đủ điều kiện ghi nhận doanh thu theo thời gian, đo lường bằng phương pháp cost-to-cost. Tổng chi phí dự kiến 5.250.000 €, chi phí đã phát sinh trong năm đầu 2.100.000 €. Doanh thu năm đầu là:
+A. 3.000.000 €
+B. 900.000 €
+C. 7.500.000 €
+D. 2.100.000 €
+Câu 296. Ngày 04/01, công ty bán chịu lô hàng trị giá 7.000 € và ước tính 560 € sẽ bị trả lại hoặc giảm giá. Doanh thu bán hàng ghi nhận tại ngày bán là:
+A. 6.440 €
+B. 7.000 €
+C. 560 €
+D. 7.560 €
+Câu 297. Ngày 04/01, công ty bán chịu lô hàng trị giá 9.000 € và ước tính 900 € sẽ bị trả lại hoặc giảm giá. Doanh thu bán hàng ghi nhận tại ngày bán là:
+A. 900 €
+B. 9.900 €
+C. 9.000 €
+D. 8.100 €
+Câu 298. Ngày 04/01, công ty bán chịu lô hàng trị giá 6.000 € và ước tính 600 € sẽ bị trả lại hoặc giảm giá. Doanh thu bán hàng ghi nhận tại ngày bán là:
+A. 6.600 €
+B. 5.400 €
+C. 600 €
+D. 6.000 €
+Câu 299. Ngày 04/01, công ty bán chịu lô hàng trị giá 3.000 € và ước tính 360 € sẽ bị trả lại hoặc giảm giá. Doanh thu bán hàng ghi nhận tại ngày bán là:
+A. 360 €
+B. 3.000 €
+C. 2.640 €
+D. 3.360 €
+Câu 300. Khách hàng đăng ký gói 12 tháng, trả 270.000 đồng/tháng, được giao modem khi ký. Giá bán độc lập: modem 300.000 đồng; dịch vụ 250.000 đồng/tháng. Đến hết tháng thứ 11 (đã cung cấp đủ dịch vụ 11 tháng), tổng doanh thu lũy kế được ghi nhận là (làm tròn đến đồng):
+A. 3.050.000 đồng
+B. 294.545 đồng
+C. 2.994.545 đồng
+D. 2.970.000 đồng
+Câu 301. Khách hàng đăng ký gói 12 tháng, trả 260.000 đồng/tháng, được giao modem khi ký. Giá bán độc lập: modem 500.000 đồng; dịch vụ 250.000 đồng/tháng. Đến hết tháng thứ 3 (đã cung cấp đủ dịch vụ 3 tháng), tổng doanh thu lũy kế được ghi nhận là (làm tròn đến đồng):
+A. 780.000 đồng
+B. 1.114.286 đồng
+C. 445.714 đồng
+D. 1.250.000 đồng
+Câu 302. Khách hàng đăng ký gói 12 tháng, trả 210.000 đồng/tháng, được giao modem khi ký. Giá bán độc lập: modem 400.000 đồng; dịch vụ 200.000 đồng/tháng. Đến hết tháng thứ 6 (đã cung cấp đủ dịch vụ 6 tháng), tổng doanh thu lũy kế được ghi nhận là (làm tròn đến đồng):
+A. 1.440.000 đồng
+B. 1.260.000 đồng
+C. 1.600.000 đồng
+D. 360.000 đồng
+Câu 303. Khách hàng đăng ký gói 12 tháng, trả 180.000 đồng/tháng, được giao modem khi ký. Giá bán độc lập: modem 300.000 đồng; dịch vụ 170.000 đồng/tháng. Đến hết tháng thứ 9 (đã cung cấp đủ dịch vụ 9 tháng), tổng doanh thu lũy kế được ghi nhận là (làm tròn đến đồng):
+A. 1.689.231 đồng
+B. 1.830.000 đồng
+C. 276.923 đồng
+D. 1.620.000 đồng
+Chương 8. Tiền và các khoản phải thu
+Câu 304. Cổ tức và lãi phải thu được phân loại là:
+A. Tiền
+B. Thương phiếu thương mại
+C. Phải thu phi thương mại
+D. Phải thu khách hàng
+Câu 305. Dự phòng phải thu khó đòi được trình bày:
+A. Là một phần vốn chủ sở hữu
+B. Là khoản giảm trừ phải thu khách hàng trên báo cáo tình hình tài chính
+C. Là một khoản nợ phải trả ngắn hạn trình bày riêng ở phần nguồn vốn của báo cáo
+D. Là chi phí trên báo cáo tình hình tài chính
+Câu 306. Khoản nào được xếp vào “tiền”?
+A. Séc ghi ngày trong tương lai
+B. Séc và tiền gửi không kỳ hạn
+C. Tem bưu chính đang giữ
+D. Tạm ứng công tác phí cho nhân viên
+Câu 307. Khoản nào KHÔNG được tính là tiền?
+A. Tem bưu chính
+B. Tiền giấy và tiền xu
+C. Tiền gửi tiết kiệm
+D. Hối phiếu ngân hàng
+Câu 308. Khoản tương đương tiền là đầu tư ngắn hạn thỏa mãn:
+A. Giá trị biến động mạnh theo thị trường nhưng có khả năng sinh lời cao trong ngắn hạn
+B. Không thể chuyển đổi thành tiền
+C. Thanh khoản cao, dễ chuyển thành lượng tiền xác định, ít rủi ro thay đổi giá trị
+D. Kỳ hạn trên 12 tháng
+Câu 309. Ví dụ nào là khoản tương đương tiền?
+A. Cổ phiếu phổ thông đầu tư dài hạn
+B. Chi phí trả trước
+C. Khoản phải thu khách hàng
+D. Trái phiếu chính phủ ngắn hạn đáo hạn trong 3 tháng
+Câu 310. Tiền bị hạn chế sử dụng là tiền:
+A. Đang được gửi không kỳ hạn tại ngân hàng và có thể rút ra sử dụng bất cứ lúc nào
+B. Được giữ cho mục đích cụ thể, không sẵn sàng dùng ngay cho hoạt động kinh doanh
+C. Tiền mặt tại quỹ để chi vặt
+D. Tiền vừa thu từ khách hàng
+Câu 311. Thấu chi ngân hàng thường được trình bày là:
+A. Vốn chủ sở hữu
+B. Nợ phải trả ngắn hạn
+C. Khoản giảm trừ doanh thu
+D. Tài sản dài hạn
+Câu 312. Thấu chi được xem là thành phần của tiền khi:
+A. Phát sinh tại ngân hàng khác và có lãi cố định
+B. Được dùng để mua tài sản cố định
+C. Có kỳ hạn hoàn trả trên một năm và được bảo đảm bằng tài sản dài hạn của doanh nghiệp
+D. Được hoàn trả theo yêu cầu và là phần không thể thiếu của quản lý tiền
+Câu 313. Phải thu khách hàng khác thương phiếu phải thu ở chỗ:
+A. Thương phiếu không thể chuyển nhượng
+B. Phải thu khách hàng luôn có kỳ hạn trên một năm
+C. Phải thu khách hàng luôn được tính lãi và có cam kết bằng văn bản, còn thương phiếu thì không
+D. Thương phiếu có cam kết trả tiền bằng văn bản vào ngày xác định
+Câu 314. Khoản nào là phải thu phi thương mại?
+A. Tạm ứng cho nhân viên
+B. Phải thu do cung cấp dịch vụ chính
+C. Thương phiếu nhận từ khách mua hàng
+D. Phải thu do bán chịu hàng hóa
+Câu 315. Mục đích của chiết khấu thương mại là:
+A. Ước tính nợ khó đòi
+B. Khuyến khích khách hàng thanh toán tiền sớm trong thời hạn được quy định trên hóa đơn
+C. Tính lãi trả chậm
+D. Hạn chế đổi bảng giá thường xuyên và linh hoạt giá theo lượng mua
+Câu 316. Kế toán chiết khấu thương mại:
+A. Doanh thu và phải thu ghi theo giá đã trừ chiết khấu thương mại
+B. Ghi nhận riêng khi thu tiền
+C. Ghi doanh thu theo giá niêm yết, phần chiết khấu thương mại ghi vào chi phí tài chính
+D. Ghi vào tài khoản dự phòng
+Câu 317. Chiết khấu thanh toán được dành cho khách hàng khi:
+A. Mua số lượng lớn
+B. Mua lần đầu
+C. Thanh toán sớm trong thời hạn quy định
+D. Trả lại hàng lỗi
+Câu 318. Điều khoản 2/10, n/30 có nghĩa là:
+A. Giảm 2% nếu trả trong 30 ngày
+B. Giảm 2% nếu trả trong 10 ngày, nếu không trả đủ trong 30 ngày
+C. Lãi 2% mỗi 10 ngày
+D. Giảm 10% nếu trả trong 2 ngày, hạn 30 ngày
+Câu 319. Theo phương pháp gộp, doanh thu và phải thu được ghi ban đầu theo:
+A. Giá vốn
+B. Giá hóa đơn chưa trừ chiết khấu thanh toán
+C. Giá hóa đơn trừ chiết khấu thanh toán
+D. Giá trị hiện tại theo lãi suất thị trường
+Câu 320. Hàng bán trả lại và giảm giá dự kiến được:
+A. Chỉ ghi nhận khi khách hàng thực sự trả lại hàng, kể cả khi việc trả hàng xảy ra ở năm sau
+B. Ước tính tại thời điểm bán, giảm doanh thu và ghi nợ phải trả hoàn trả
+C. Ghi tăng doanh thu
+D. Ghi vào vốn chủ sở hữu
+Câu 321. Khoản phải thu thương mại có kỳ hạn không quá một năm trong kinh doanh thông thường:
+A. Phải ghi nhận lãi hằng ngày
+B. Được ghi theo giá vốn
+C. Thường không cần tính giá trị hiện tại
+D. Bắt buộc chiết khấu theo lãi suất thị trường
+Câu 322. Theo phương pháp xóa nợ trực tiếp, bút toán khi xác định khoản nợ không thu được là:
+A. Nợ Tiền / Có Phải thu khách hàng
+B. Nợ Chi phí nợ khó đòi / Có Dự phòng
+C. Nợ Chi phí nợ khó đòi / Có Phải thu khách hàng
+D. Nợ Dự phòng phải thu khó đòi / Có Phải thu khách hàng
+Câu 323. Mục đích của lập dự phòng phải thu khó đòi là:
+A. Trình bày phải thu theo giá trị có thể thực hiện được bằng tiền
+B. Tăng giá trị tổng tài sản trên báo cáo
+C. Ghi phải thu theo giá gốc trước thuế
+D. Hoãn ghi nhận chi phí nợ khó đòi cho đến khi khoản nợ cụ thể được xóa sổ
+Câu 324. Bút toán lập dự phòng phải thu khó đòi là:
+A. Nợ Doanh thu / Có Tiền
+B. Nợ Dự phòng / Có Phải thu khách hàng
+C. Nợ Chi phí nợ khó đòi / Có Dự phòng phải thu khó đòi
+D. Nợ Phải thu khách hàng / Có Dự phòng
+Câu 325. Bút toán xóa sổ khoản nợ đã lập dự phòng là:
+A. Nợ Chi phí nợ khó đòi / Có Tiền
+B. Nợ Dự phòng phải thu khó đòi / Có Phải thu khách hàng
+C. Nợ Chi phí nợ khó đòi / Có Phải thu khách hàng
+D. Nợ Phải thu khách hàng / Có Dự phòng
+Câu 326. Xóa sổ một khoản nợ đã lập dự phòng làm giá trị có thể thực hiện của phải thu:
+A. Tăng đúng bằng số xóa
+B. Không đổi
+C. Giảm gấp đôi số xóa
+D. Giảm đúng bằng số xóa
+Câu 327. Khi thu được khoản nợ đã xóa sổ (phương pháp dự phòng), kế toán:
+A. Ghi phục hồi phải thu và dự phòng, rồi ghi thu tiền giảm phải thu
+B. Ghi giảm vốn chủ sở hữu
+C. Không ghi sổ
+D. Ghi nhận toàn bộ số tiền thu được vào doanh thu bán hàng của kỳ thu tiền
+Câu 328. Phương pháp phần trăm khoản phải thu xác định trực tiếp:
+A. Giá vốn hàng bán
+B. Số chiết khấu thanh toán
+C. Số dư cần có của tài khoản dự phòng cuối kỳ
+D. Doanh thu thuần trong kỳ
+Câu 329. Nếu trước điều chỉnh tài khoản dự phòng có số dư Nợ, chi phí nợ khó đòi cần ghi bằng:
+A. Đúng bằng số dư cần có
+B. Số dư cần có trừ số dư Nợ hiện tại
+C. Đúng bằng số dư Nợ hiện tại
+D. Số dư cần có cộng số dư Nợ hiện tại
+Câu 330. Giấy ghi nợ (promissory note) là:
+A. Hóa đơn bán hàng đã được khách hàng thanh toán đầy đủ bằng tiền tại thời điểm mua
+B. Phiếu nhập kho
+C. Lời hứa bằng văn bản trả số tiền xác định vào ngày cụ thể trong tương lai
+D. Đơn đặt hàng của khách
+Câu 331. Thương phiếu phải thu thường phát sinh trong trường hợp nào?
+A. Doanh nghiệp mua nguyên vật liệu bằng tiền
+B. Doanh nghiệp trả lương nhân viên
+C. Doanh nghiệp phát hành cổ phiếu
+D. Khách hàng cần gia hạn thanh toán khoản phải thu
+Câu 332. Khi lãi suất danh nghĩa bằng lãi suất thị trường, giá trị hiện tại của thương phiếu:
+A. Bằng không
+B. Nhỏ hơn mệnh giá
+C. Bằng mệnh giá
+D. Lớn hơn mệnh giá
+Câu 333. Thu nhập lãi theo phương pháp lãi suất thực được tính bằng:
+A. Mệnh giá nhân lãi suất thị trường cuối kỳ
+B. Tổng lãi chia đều các kỳ
+C. Giá trị ghi sổ đầu kỳ nhân lãi suất thị trường tại ngày phát hành
+D. Mệnh giá thương phiếu nhân với lãi suất danh nghĩa được ghi trên thương phiếu
+Câu 334. Với thương phiếu không lãi suất, chênh lệch giữa mệnh giá và giá trị hiện tại:
+A. Ghi ngay vào chi phí
+B. Bỏ qua
+C. Ghi vào vốn cổ phần
+D. Được phân bổ thành doanh thu tiền lãi trong kỳ hạn
+Câu 335. Trong trao đổi ngang giá, lãi suất công bố trên thương phiếu được giả định hợp lý, TRỪ KHI:
+A. Kỳ hạn thương phiếu dưới một năm
+B. Bên mua có lịch sử tín dụng tốt
+C. Không công bố lãi suất hoặc lãi suất công bố không hợp lý
+D. Thương phiếu được lập bằng văn bản và có chữ ký đầy đủ của cả hai bên tham gia
+Câu 336. Thương phiếu phải thu ngắn hạn được trình bày theo:
+A. Mệnh giá không xét khả năng thu hồi
+B. Giá vốn của hàng đã bán
+C. Giá trị có thể thực hiện được bằng tiền
+D. Giá trị đáo hạn cộng lãi tương lai
+Câu 337. Vòng quay khoản phải thu được dùng để:
+A. Đo lường tỷ suất lợi nhuận trên cổ phiếu
+B. Ước tính giá trị hàng tồn kho
+C. Đánh giá cấu trúc vốn và khả năng thanh toán nợ dài hạn của doanh nghiệp
+D. Đánh giá tính thanh khoản và tốc độ thu hồi khoản phải thu
+Câu 338. Số dư tài khoản quỹ thị trường tiền tệ có đặc quyền ký séc thường được xếp vào:
+A. Tiền hoặc tương đương tiền
+B. Đầu tư vào công ty con
+C. Phải thu dài hạn
+D. Hàng tồn kho
+Câu 339. Chứng chỉ tiền gửi kỳ hạn trên 3 tháng thường được xếp vào:
+A. Tiền mặt tại quỹ
+B. Đầu tư, không phải tiền
+C. Chi phí trả trước
+D. Phải thu khách hàng
+Câu 340. Công ty có (triệu đồng): tiền gửi không kỳ hạn 340; quỹ tiền mặt lẻ 7; tiền giấy, tiền xu 12; chứng chỉ tiền gửi kỳ hạn 12 tháng 350; séc ghi ngày tương lai 270; tem bưu chính 2; tạm ứng cho nhân viên 55. Số được trình bày là Tiền:
+A. 416 triệu đồng
+B. 629 triệu đồng
+C. 709 triệu đồng
+D. 359 triệu đồng
+Câu 341. Công ty có (triệu đồng): tiền gửi không kỳ hạn 690; quỹ tiền mặt lẻ 5; tiền giấy, tiền xu 7; chứng chỉ tiền gửi kỳ hạn 12 tháng 250; séc ghi ngày tương lai 200; tem bưu chính 4; tạm ứng cho nhân viên 15. Số được trình bày là Tiền:
+A. 702 triệu đồng
+B. 902 triệu đồng
+C. 721 triệu đồng
+D. 952 triệu đồng
+Câu 342. Công ty có (triệu đồng): tiền gửi không kỳ hạn 850; quỹ tiền mặt lẻ 3; tiền giấy, tiền xu 15; chứng chỉ tiền gửi kỳ hạn 12 tháng 400; séc ghi ngày tương lai 290; tem bưu chính 3; tạm ứng cho nhân viên 60. Số được trình bày là Tiền:
+A. 931 triệu đồng
+B. 1.158 triệu đồng
+C. 868 triệu đồng
+D. 1.268 triệu đồng
+Câu 343. Công ty có (triệu đồng): tiền gửi không kỳ hạn 370; quỹ tiền mặt lẻ 7; tiền giấy, tiền xu 18; chứng chỉ tiền gửi kỳ hạn 12 tháng 900; séc ghi ngày tương lai 250; tem bưu chính 1; tạm ứng cho nhân viên 50. Số được trình bày là Tiền:
+A. 1.295 triệu đồng
+B. 645 triệu đồng
+C. 395 triệu đồng
+D. 446 triệu đồng
+Câu 344. Cuối năm (triệu đồng): tiền gửi thanh toán 730; tín phiếu kho bạc đáo hạn 2 tháng 170; quỹ thị trường tiền tệ 160; tiền dành riêng mở rộng nhà máy 410; thấu chi tại ngân hàng khác 45 (không bù trừ). Tiền và tương đương tiền là:
+A. 730 triệu đồng
+B. 1.060 triệu đồng
+C. 1.015 triệu đồng
+D. 1.470 triệu đồng
+Câu 345. Cuối năm (triệu đồng): tiền gửi thanh toán 770; tín phiếu kho bạc đáo hạn 2 tháng 210; quỹ thị trường tiền tệ 70; tiền dành riêng mở rộng nhà máy 220; thấu chi tại ngân hàng khác 15 (không bù trừ). Tiền và tương đương tiền là:
+A. 770 triệu đồng
+B. 1.050 triệu đồng
+C. 1.035 triệu đồng
+D. 1.270 triệu đồng
+Câu 346. Cuối năm (triệu đồng): tiền gửi thanh toán 710; tín phiếu kho bạc đáo hạn 2 tháng 190; quỹ thị trường tiền tệ 130; tiền dành riêng mở rộng nhà máy 440; thấu chi tại ngân hàng khác 25 (không bù trừ). Tiền và tương đương tiền là:
+A. 1.005 triệu đồng
+B. 1.470 triệu đồng
+C. 710 triệu đồng
+D. 1.030 triệu đồng
+Câu 347. Cuối năm (triệu đồng): tiền gửi thanh toán 500; tín phiếu kho bạc đáo hạn 2 tháng 200; quỹ thị trường tiền tệ 180; tiền dành riêng mở rộng nhà máy 360; thấu chi tại ngân hàng khác 50 (không bù trừ). Tiền và tương đương tiền là:
+A. 830 triệu đồng
+B. 880 triệu đồng
+C. 1.240 triệu đồng
+D. 500 triệu đồng
+Câu 348. Phân tích tuổi nợ (triệu đồng; trong ngoặc là khả năng thu hồi): dưới 30 ngày 400 (98%); 30–45 ngày 120 (90%); 46–60 ngày 100 (75%); 61–90 ngày 50 (60%); trên 90 ngày 20 (0%). Số dư cần có của Dự phòng phải thu khó đòi cuối năm là:
+A. 95,0 triệu đồng
+B. 605,0 triệu đồng
+C. 85,0 triệu đồng
+D. 34,5 triệu đồng
+Câu 349. Phân tích tuổi nợ (triệu đồng; trong ngoặc là khả năng thu hồi): dưới 30 ngày 420 (95%); 30–45 ngày 200 (90%); 46–60 ngày 80 (80%); 61–90 ngày 50 (55%); trên 90 ngày 30 (0%). Số dư cần có của Dự phòng phải thu khó đòi cuối năm là:
+A. 670,5 triệu đồng
+B. 39,0 triệu đồng
+C. 119,5 triệu đồng
+D. 109,5 triệu đồng
+Câu 350. Phân tích tuổi nợ (triệu đồng; trong ngoặc là khả năng thu hồi): dưới 30 ngày 560 (95%); 30–45 ngày 180 (90%); 46–60 ngày 60 (75%); 61–90 ngày 50 (55%); trên 90 ngày 20 (0%). Số dư cần có của Dự phòng phải thu khó đòi cuối năm là:
+A. 103,5 triệu đồng
+B. 766,5 triệu đồng
+C. 43,5 triệu đồng
+D. 113,5 triệu đồng
+Câu 351. Phân tích tuổi nợ (triệu đồng; trong ngoặc là khả năng thu hồi): dưới 30 ngày 480 (98%); 30–45 ngày 120 (85%); 46–60 ngày 60 (80%); 61–90 ngày 60 (60%); trên 90 ngày 20 (0%). Số dư cần có của Dự phòng phải thu khó đòi cuối năm là:
+A. 656,4 triệu đồng
+B. 93,6 triệu đồng
+C. 37,0 triệu đồng
+D. 83,6 triệu đồng
+Câu 352. Trước điều chỉnh, Dự phòng phải thu khó đòi có số dư Có 8 triệu đồng. Tuổi nợ (triệu đồng; khả năng thu hồi): dưới 30 ngày 360 (98%); 30–45 ngày 120 (85%); 46–60 ngày 100 (75%); 61–90 ngày 50 (55%); trên 90 ngày 25 (0%). Chi phí nợ khó đòi ghi nhận cuối năm là:
+A. 557,3 triệu đồng
+B. 97,7 triệu đồng
+C. 89,7 triệu đồng
+D. 105,7 triệu đồng
+Câu 353. Trước điều chỉnh, Dự phòng phải thu khó đòi có số dư Nợ 5 triệu đồng. Tuổi nợ (triệu đồng; khả năng thu hồi): dưới 30 ngày 500 (95%); 30–45 ngày 180 (90%); 46–60 ngày 60 (75%); 61–90 ngày 50 (60%); trên 90 ngày 20 (0%). Chi phí nợ khó đòi ghi nhận cuối năm là:
+A. 98,0 triệu đồng
+B. 712,0 triệu đồng
+C. 103,0 triệu đồng
+D. 93,0 triệu đồng
+Câu 354. Trước điều chỉnh, Dự phòng phải thu khó đòi có số dư Nợ 5 triệu đồng. Tuổi nợ (triệu đồng; khả năng thu hồi): dưới 30 ngày 360 (95%); 30–45 ngày 100 (85%); 46–60 ngày 80 (75%); 61–90 ngày 60 (55%); trên 90 ngày 30 (0%). Chi phí nợ khó đòi ghi nhận cuối năm là:
+A. 110,0 triệu đồng
+B. 520,0 triệu đồng
+C. 105,0 triệu đồng
+D. 115,0 triệu đồng
+Câu 355. Trước điều chỉnh, Dự phòng phải thu khó đòi có số dư Có 24 triệu đồng. Tuổi nợ (triệu đồng; khả năng thu hồi): dưới 30 ngày 340 (98%); 30–45 ngày 180 (90%); 46–60 ngày 40 (75%); 61–90 ngày 40 (55%); trên 90 ngày 20 (0%). Chi phí nợ khó đòi ghi nhận cuối năm là:
+A. 547,2 triệu đồng
+B. 96,8 triệu đồng
+C. 72,8 triệu đồng
+D. 48,8 triệu đồng
+Câu 356. Trước điều chỉnh, Dự phòng phải thu khó đòi có số dư Nợ 19 triệu đồng. Tuổi nợ (triệu đồng; khả năng thu hồi): dưới 30 ngày 240 (98%); 30–45 ngày 160 (90%); 46–60 ngày 60 (75%); 61–90 ngày 60 (60%); trên 90 ngày 10 (0%). Chi phí nợ khó đòi ghi nhận cuối năm là:
+A. 50,8 triệu đồng
+B. 69,8 triệu đồng
+C. 88,8 triệu đồng
+D. 460,2 triệu đồng
+Câu 357. Phải thu khách hàng cuối năm 2.900 triệu đồng; ước tính không thu được 5%. Dự phòng trước điều chỉnh có số dư Nợ 30 triệu đồng. Chi phí nợ khó đòi trong kỳ là:
+A. 175 triệu đồng
+B. 145 triệu đồng
+C. 30 triệu đồng
+D. 115 triệu đồng
+Câu 358. Phải thu khách hàng cuối năm 2.600 triệu đồng; ước tính không thu được 8%. Dự phòng trước điều chỉnh có số dư Có 30 triệu đồng. Chi phí nợ khó đòi trong kỳ là:
+A. 238 triệu đồng
+B. 30 triệu đồng
+C. 208 triệu đồng
+D. 178 triệu đồng
+Câu 359. Phải thu khách hàng cuối năm 2.600 triệu đồng; ước tính không thu được 5%. Dự phòng trước điều chỉnh có số dư Nợ 5 triệu đồng. Chi phí nợ khó đòi trong kỳ là:
+A. 135 triệu đồng
+B. 5 triệu đồng
+C. 130 triệu đồng
+D. 125 triệu đồng
+Câu 360. Phải thu khách hàng cuối năm 2.100 triệu đồng; ước tính không thu được 4%. Dự phòng trước điều chỉnh có số dư Có 10 triệu đồng. Chi phí nợ khó đòi trong kỳ là:
+A. 10 triệu đồng
+B. 84 triệu đồng
+C. 74 triệu đồng
+D. 94 triệu đồng
+Câu 361. Trước khi xóa sổ: phải thu khách hàng 1.300, dự phòng phải thu khó đòi 45 (triệu đồng). Xóa sổ khoản nợ 20 đã lập dự phòng. Giá trị phải thu có thể thực hiện được sau khi xóa sổ là:
+A. 1.275 triệu đồng
+B. 1.255 triệu đồng
+C. 1.280 triệu đồng
+D. 1.235 triệu đồng
+Câu 362. Trước khi xóa sổ: phải thu khách hàng 1.550, dự phòng phải thu khó đòi 80 (triệu đồng). Xóa sổ khoản nợ 15 đã lập dự phòng. Giá trị phải thu có thể thực hiện được sau khi xóa sổ là:
+A. 1.470 triệu đồng
+B. 1.455 triệu đồng
+C. 1.535 triệu đồng
+D. 1.485 triệu đồng
+Câu 363. Ngày 03/6 bán chịu hàng 4.500 €, điều khoản 2/10, n/60. Ngày 05/6 khách trả lại hàng 400 € (giá hóa đơn). Khách thanh toán phần còn lại ngày 29/7. Số tiền thu được là:
+A. 4.500 €
+B. 4.018 €
+C. 4.410 €
+D. 4.100 €
+Câu 364. Ngày 03/6 bán chịu hàng 4.000 €, điều khoản 2/10, n/60. Ngày 05/6 khách trả lại hàng 300 € (giá hóa đơn). Khách thanh toán phần còn lại ngày 12/6. Số tiền thu được là:
+A. 3.920 €
+B. 3.626 €
+C. 4.000 €
+D. 3.700 €
+Câu 365. Ngày 03/6 bán chịu hàng 2.000 €, điều khoản 3/10, n/60. Ngày 05/6 khách trả lại hàng 100 € (giá hóa đơn). Khách thanh toán phần còn lại ngày 12/6. Số tiền thu được là:
+A. 1.940 €
+B. 1.843 €
+C. 2.000 €
+D. 1.900 €
+Câu 366. Ngày 03/6 bán chịu hàng 5.500 €, điều khoản 2/10, n/60. Ngày 05/6 khách trả lại hàng 400 € (giá hóa đơn). Khách thanh toán phần còn lại ngày 29/7. Số tiền thu được là:
+A. 4.998 €
+B. 5.100 €
+C. 5.390 €
+D. 5.500 €
+Câu 367. Ngày 03/6 bán chịu hàng 3.500 €, điều khoản 2/10, n/60. Ngày 05/6 khách trả lại hàng 400 € (giá hóa đơn). Khách thanh toán phần còn lại ngày 29/7. Số tiền thu được là:
+A. 3.500 €
+B. 3.100 €
+C. 3.430 €
+D. 3.038 €
+Câu 368. Công ty bán chịu 25.000 €, điều khoản 2/10, n/30 và ghi sổ theo phương pháp thuần. Khách hàng thanh toán sau hạn chiết khấu. Khoản chiết khấu khách hàng không được hưởng ghi nhận là:
+A. 500 €
+B. 750 €
+C. 24.500 €
+D. 25.000 €
+Câu 369. Công ty bán chịu 50.000 €, điều khoản 2/10, n/30 và ghi sổ theo phương pháp thuần. Khách hàng thanh toán sau hạn chiết khấu. Khoản chiết khấu khách hàng không được hưởng ghi nhận là:
+A. 50.000 €
+B. 1.500 €
+C. 1.000 €
+D. 49.000 €
+Câu 370. Công ty nhận thương phiếu không lãi suất mệnh giá 140.000 €, kỳ hạn 4 năm; lãi suất thị trường 8%/năm. Giá trị ghi nhận ban đầu (làm tròn đến đơn vị €) là:
+A. 95.200 €
+B. 140.000 €
+C. 102.904 €
+D. 106.061 €
+Câu 371. Công ty nhận thương phiếu không lãi suất mệnh giá 160.000 €, kỳ hạn 4 năm; lãi suất thị trường 8%/năm. Giá trị ghi nhận ban đầu (làm tròn đến đơn vị €) là:
+A. 121.212 €
+B. 160.000 €
+C. 108.800 €
+D. 117.605 €
+Câu 372. Công ty nhận thương phiếu không lãi suất mệnh giá 165.000 €, kỳ hạn 4 năm; lãi suất thị trường 10%/năm. Giá trị ghi nhận ban đầu (làm tròn đến đơn vị €) là:
+A. 117.857 €
+B. 99.000 €
+C. 112.697 €
+D. 165.000 €
+Câu 373. Công ty nhận thương phiếu không lãi suất mệnh giá 125.000 €, kỳ hạn 2 năm; lãi suất thị trường 9%/năm. Giá trị ghi nhận ban đầu (làm tròn đến đơn vị €) là:
+A. 125.000 €
+B. 102.500 €
+C. 105.932 €
+D. 105.210 €
+Câu 374. Công ty nhận thương phiếu không lãi suất mệnh giá 185.000 €, kỳ hạn 4 năm; lãi suất thị trường 9%/năm. Giá trị ghi nhận ban đầu (làm tròn đến đơn vị €) là:
+A. 118.400 €
+B. 136.029 €
+C. 131.059 €
+D. 185.000 €
+Câu 375. Cho vay nhận thương phiếu mệnh giá 90.000 €, kỳ hạn 3 năm, lãi danh nghĩa 10%/năm trả cuối mỗi năm; lãi suất thị trường 13%. Giá trị hiện tại của thương phiếu (làm tròn đến đơn vị €) là:
+A. 62.375 €
+B. 83.625 €
+C. 21.250 €
+D. 90.000 €
+Câu 376. Cho vay nhận thương phiếu mệnh giá 40.000 €, kỳ hạn 3 năm, lãi danh nghĩa 6%/năm trả cuối mỗi năm; lãi suất thị trường 9%. Giá trị hiện tại của thương phiếu (làm tròn đến đơn vị €) là:
+A. 36.962 €
+B. 40.000 €
+C. 6.075 €
+D. 30.887 €
+Câu 377. Cho vay nhận thương phiếu mệnh giá 40.000 €, kỳ hạn 3 năm, lãi danh nghĩa 8%/năm trả cuối mỗi năm; lãi suất thị trường 10%. Giá trị hiện tại của thương phiếu (làm tròn đến đơn vị €) là:
+A. 38.011 €
+B. 7.958 €
+C. 30.053 €
+D. 40.000 €
+Câu 378. Cho vay nhận thương phiếu mệnh giá 50.000 €, kỳ hạn 3 năm, lãi danh nghĩa 10%/năm trả cuối mỗi năm; lãi suất thị trường 13%. Giá trị hiện tại của thương phiếu (làm tròn đến đơn vị €) là:
+A. 34.653 €
+B. 11.806 €
+C. 46.458 €
+D. 50.000 €
+Câu 379. Thương phiếu không lãi suất mệnh giá 95.000 €, kỳ hạn 4 năm, lãi suất thị trường 12%. Doanh thu tiền lãi của năm thứ 2 theo phương pháp lãi suất thực (làm tròn đến đơn vị €) là:
+A. 8.656 €
+B. 11.400 €
+C. 8.114 €
+D. 7.245 €
+Câu 380. Thương phiếu không lãi suất mệnh giá 70.000 €, kỳ hạn 5 năm, lãi suất thị trường 12%. Doanh thu tiền lãi của năm thứ 1 theo phương pháp lãi suất thực (làm tròn đến đơn vị €) là:
+A. 8.400 €
+B. 6.056 €
+C. 5.338 €
+D. 4.766 €
+Câu 381. Thương phiếu không lãi suất mệnh giá 30.000 €, kỳ hạn 5 năm, lãi suất thị trường 12%. Doanh thu tiền lãi của năm thứ 1 theo phương pháp lãi suất thực (làm tròn đến đơn vị €) là:
+A. 2.595 €
+B. 3.600 €
+C. 2.288 €
+D. 2.043 €
+Câu 382. Ngày 01/10/N, công ty nhận thương phiếu 240.000 €, lãi 8%/năm (bằng lãi suất thị trường), trả lãi hằng năm. Năm tài chính kết thúc 31/12. Lãi dồn tích ghi nhận ngày 31/12/N là:
+A. 6.400 €
+B. 4.800 €
+C. 19.200 €
+D. 14.400 €
+Câu 383. Ngày 01/11/N, công ty nhận thương phiếu 220.000 €, lãi 6%/năm (bằng lãi suất thị trường), trả lãi hằng năm. Năm tài chính kết thúc 31/12. Lãi dồn tích ghi nhận ngày 31/12/N là:
+A. 2.200 €
+B. 11.000 €
+C. 13.200 €
+D. 3.300 €
+Câu 384. Doanh thu thuần 4.320; phải thu khách hàng (thuần) đầu năm 510, cuối năm 570 (triệu đồng). Vòng quay khoản phải thu là:
+A. 4,00
+B. 8,47
+C. 7,58
+D. 8,00
+Câu 385. Doanh thu thuần 2.880; phải thu khách hàng (thuần) đầu năm 270, cuối năm 450 (triệu đồng). Vòng quay khoản phải thu là:
+A. 8,00
+B. 10,67
+C. 6,40
+D. 4,00
+Câu 386. Doanh thu thuần 3.200 triệu đồng; phải thu khách hàng thuần bình quân 640 triệu đồng; năm có 365 ngày. Số ngày thu tiền bình quân là (làm tròn 1 chữ số thập phân):
+A. 5,0 ngày
+B. 72,0 ngày
+C. 1,8 ngày
+D. 73,0 ngày
+Câu 387. Doanh thu thuần 3.900 triệu đồng; phải thu khách hàng thuần bình quân 780 triệu đồng; năm có 365 ngày. Số ngày thu tiền bình quân là (làm tròn 1 chữ số thập phân):
+A. 2,1 ngày
+B. 72,0 ngày
+C. 5,0 ngày
+D. 73,0 ngày
+Chương 9. Đánh giá hàng tồn kho: phương pháp giá gốc
+Câu 388. Vào cuối kỳ, nguyên liệu đã đưa vào sản xuất nhưng chưa hoàn thành được trình bày là:
+A. Thành phẩm
+B. Chi phí bán hàng
+C. Sản phẩm dở dang
+D. Nguyên vật liệu
+Câu 389. Hàng tồn kho gồm tài sản:
+A. Giữ để đầu tư chờ tăng giá
+B. Là các khoản phải thu từ bán hàng
+C. Giữ để bán trong kinh doanh thông thường hoặc dùng trong sản xuất để bán
+D. Được sử dụng cho mục đích quản lý doanh nghiệp trong nhiều kỳ kế toán liên tiếp và phải trích khấu hao
+Câu 390. Công ty thương mại thường trình bày hàng tồn kho là:
+A. Sản phẩm dở dang
+B. Hàng hóa mua về ở dạng sẵn sàng để bán
+C. Nguyên liệu trực tiếp
+D. Vật tư sản xuất
+Câu 391. Theo phương pháp kê khai thường xuyên, khi mua hàng kế toán ghi Nợ:
+A. Chi phí bán hàng
+B. Giá vốn hàng bán
+C. Mua hàng
+D. Hàng tồn kho
+Câu 392. Theo phương pháp kiểm kê định kỳ, hàng mua trong kỳ được ghi Nợ:
+A. Hàng tồn kho
+B. Giá vốn hàng bán
+C. Phải thu khách hàng
+D. Mua hàng
+Câu 393. Đặc điểm của phương pháp kê khai thường xuyên là:
+A. Chỉ xác định được giá vốn hàng bán sau khi kiểm kê hàng thực tế cuối kỳ
+B. Không theo dõi số lượng từng loại hàng
+C. Không bao giờ cần kiểm kê thực tế
+D. Cập nhật liên tục số dư Hàng tồn kho và Giá vốn hàng bán
+Câu 394. Theo kê khai thường xuyên, chi phí vận chuyển hàng mua được:
+A. Ghi vào chi phí bán hàng
+B. Ghi giảm doanh thu
+C. Ghi Nợ tài khoản Hàng tồn kho
+D. Ghi vào vốn chủ sở hữu
+Câu 395. Kiểm kê phát hiện hàng thực tế thấp hơn sổ sách (kê khai thường xuyên), bút toán là:
+A. Nợ Thừa/thiếu hàng tồn kho / Có Hàng tồn kho
+B. Nợ Phải trả / Có Hàng tồn kho
+C. Nợ Hàng tồn kho / Có Thừa/thiếu hàng tồn kho
+D. Nợ Hàng tồn kho / Có Doanh thu
+Câu 396. Công ty nên ghi nhận hàng tồn kho và khoản phải trả tại thời điểm:
+A. Đặt đơn hàng
+B. Nhận được báo giá
+C. Thanh toán tiền
+D. Có được quyền kiểm soát tài sản
+Câu 397. Hàng đang đi đường theo điều kiện FOB điểm đến vào ngày cuối kỳ thuộc hàng tồn kho của:
+A. Người mua
+B. Đơn vị vận tải
+C. Người bán
+D. Cả người mua và người bán
+Câu 398. Hàng ký gửi được tính vào hàng tồn kho của:
+A. Bên nhận ký gửi
+B. Bên gửi hàng
+C. Khách hàng tiềm năng
+D. Bên vận chuyển
+Câu 399. Công ty bán hàng kèm thỏa thuận mua lại theo giá định trước, bản chất là giao dịch tài trợ. Người bán:
+A. Ghi nhận lãi khác
+B. Vẫn trình bày hàng trong tồn kho và ghi nhận khoản nợ
+C. Ghi giảm vốn chủ sở hữu
+D. Ghi nhận doanh thu, giá vốn và xóa hàng tồn kho ngay tại ngày chuyển giao
+Câu 400. Bán hàng có tỷ lệ trả lại cao và ước tính được, người bán:
+A. Ghi toàn bộ giá trị là chi phí
+B. Không bao giờ ghi doanh thu
+C. Ghi nhận toàn bộ giá bán vào doanh thu và chỉ điều chỉnh khi hàng thực tế bị trả lại
+D. Ghi doanh thu theo số dự kiến được hưởng và ước tính hàng sẽ bị trả lại
+Câu 401. Khoản nào KHÔNG được tính vào giá gốc hàng tồn kho?
+A. Chi phí bán hàng
+B. Thuế nhập khẩu
+C. Giá mua
+D. Chi phí vận chuyển hàng mua
+Câu 402. Chiết khấu thương mại khi mua hàng được xử lý:
+A. Ghi doanh thu tài chính
+B. Ghi tăng vốn
+C. Ghi chi phí bán hàng
+D. Giảm giá gốc hàng tồn kho
+Câu 403. Theo phương pháp thuần đối với chiết khấu thanh toán khi mua, khoản chiết khấu bị mất được ghi:
+A. Giảm khoản phải trả
+B. Doanh thu khác
+C. Chi phí (chiết khấu mua hàng bị mất)
+D. Giá gốc hàng tồn kho
+Câu 404. Phương pháp thực tế đích danh phù hợp với:
+A. Số lượng ít mặt hàng đắt tiền, dễ phân biệt
+B. Mọi loại hàng không thể nhận diện
+C. Hàng hóa đồng nhất số lượng rất lớn
+D. Hàng rời như xăng dầu trộn lẫn
+Câu 405. FIFO giả định:
+A. Mọi đơn vị có cùng giá bình quân
+B. Hàng mua trước được xuất trước
+C. Người quản lý tự chọn lô xuất
+D. Hàng mua sau được xuất trước
+Câu 406. Ưu điểm của FIFO là:
+A. Chi phí mới nhất được ghép với doanh thu
+B. Không cần theo dõi giá mua
+C. Luôn làm giảm thuế phải nộp
+D. Hàng tồn kho cuối kỳ gần với giá hiện hành
+Câu 407. Hạn chế của FIFO là:
+A. Cho phép chọn lô để thao túng
+B. Tồn kho cuối kỳ phản ánh giá rất cũ
+C. Không dùng được cho hàng dễ hỏng
+D. Chi phí cũ được ghép với doanh thu hiện tại
+Câu 408. Với FIFO, giá vốn và tồn kho cuối kỳ theo kê khai thường xuyên so với kiểm kê định kỳ:
+A. Không thể so sánh
+B. Giống nhau
+C. Luôn cao hơn
+D. Luôn thấp hơn
+Câu 409. Phương pháp bình quân liên hoàn:
+A. Lấy đơn giá lần mua cuối
+B. Tính đơn giá bình quân mới sau mỗi lần nhập hàng
+C. Lấy đơn giá tồn đầu kỳ
+D. Chỉ tính đơn giá một lần cuối kỳ
+Câu 410. Phương pháp tính giá nào KHÔNG còn được IFRS cho phép?
+A. Thực tế đích danh
+B. Bình quân gia quyền
+C. FIFO
+D. Nhập sau, xuất trước (LIFO)
+Câu 411. Khi giá mua tăng liên tục, so với FIFO, phương pháp bình quân thường cho:
+A. Tồn kho cuối kỳ cao hơn
+B. Lợi nhuận thấp hơn và thuế thấp hơn
+C. Lợi nhuận cao hơn
+D. Giá vốn thấp hơn
+Câu 412. Hàng tồn kho cuối kỳ bị khai cao làm:
+A. Tài sản ngắn hạn và lợi nhuận giữ lại cuối năm bị khai cao
+B. Nợ phải trả bị khai cao
+C. Lợi nhuận giữ lại bị khai thấp
+D. Tài sản ngắn hạn bị khai thấp
+Câu 413. Sai sót tồn kho cuối năm nay, không sửa, ảnh hưởng đến lợi nhuận năm sau:
+A. Không ảnh hưởng
+B. Ngược chiều với ảnh hưởng năm nay
+C. Cùng chiều với năm nay
+D. Gấp đôi và cùng chiều
+Câu 414. Bỏ sót cả bút toán mua hàng lẫn hàng đó khỏi tồn kho cuối kỳ (định kỳ) làm lợi nhuận năm nay:
+A. Bị khai thấp
+B. Bằng không
+C. Không bị ảnh hưởng vì hai sai sót bù trừ
+D. Bị khai cao
+Câu 415. Chi phí quảng cáo cho hàng hóa đang chờ bán được xử lý:
+A. Cộng vào đơn giá nhập kho
+B. Là chi phí bán hàng trong kỳ, không tính vào giá gốc hàng tồn kho
+C. Được vốn hóa vào giá gốc hàng tồn kho và chỉ ghi vào chi phí khi hàng được bán
+D. Trình bày như một loại thành phẩm
+Câu 416. Đồ dùng văn phòng phục vụ quản lý thường được trình bày là:
+A. Vật tư/chi phí trả trước, không phải hàng tồn kho để bán
+B. Hàng hóa
+C. Sản phẩm dở dang
+D. Thành phẩm
+Câu 417. Đầu tư ngắn hạn vào cổ phiếu chờ bán của công ty sản xuất được trình bày là:
+A. Hàng hóa tồn kho
+B. Nguyên vật liệu
+C. Thành phẩm
+D. Tài sản tài chính ngắn hạn, không phải hàng tồn kho
+Câu 418. Mua lô hàng giá niêm yết 320 triệu đồng, chiết khấu thương mại 5%; thuế nhập khẩu 15; chi phí vận chuyển về kho 7; chi phí bán hàng 20 triệu đồng. Giá gốc hàng tồn kho là:
+A. 346 triệu đồng
+B. 326 triệu đồng
+C. 311 triệu đồng
+D. 342 triệu đồng
+Câu 419. Mua lô hàng giá niêm yết 880 triệu đồng, chiết khấu thương mại 10%; thuế nhập khẩu 5; chi phí vận chuyển về kho 12; chi phí bán hàng 10 triệu đồng. Giá gốc hàng tồn kho là:
+A. 804 triệu đồng
+B. 819 triệu đồng
+C. 809 triệu đồng
+D. 897 triệu đồng
+Câu 420. Mua lô hàng giá niêm yết 740 triệu đồng, chiết khấu thương mại 10%; thuế nhập khẩu 10; chi phí vận chuyển về kho 17; chi phí bán hàng 30 triệu đồng. Giá gốc hàng tồn kho là:
+A. 767 triệu đồng
+B. 723 triệu đồng
+C. 693 triệu đồng
+D. 683 triệu đồng
+Câu 421. Mua lô hàng giá niêm yết 620 triệu đồng, chiết khấu thương mại 5%; thuế nhập khẩu 30; chi phí vận chuyển về kho 7; chi phí bán hàng 30 triệu đồng. Giá gốc hàng tồn kho là:
+A. 596 triệu đồng
+B. 656 triệu đồng
+C. 657 triệu đồng
+D. 626 triệu đồng
+Câu 422. Mua hàng giá niêm yết 42.000 €, chiết khấu thương mại 10%, điều khoản 3/15, n/60. Trả lại hàng có giá niêm yết 1.000 € rồi thanh toán trong hạn chiết khấu. Số tiền phải trả là:
+A. 36.900 €
+B. 35.793 €
+C. 39.770 €
+D. 36.666 €
+Câu 423. Mua hàng giá niêm yết 10.000 €, chiết khấu thương mại 10%, điều khoản 2/15, n/60. Trả lại hàng có giá niêm yết 1.000 € rồi thanh toán trong hạn chiết khấu. Số tiền phải trả là:
+A. 8.000 €
+B. 7.938 €
+C. 8.100 €
+D. 8.820 €
+Câu 424. Mua hàng giá niêm yết 32.000 €, chiết khấu thương mại 10%, điều khoản 3/15, n/60. Trả lại hàng có giá niêm yết 3.000 € rồi thanh toán trong hạn chiết khấu. Số tiền phải trả là:
+A. 25.317 €
+B. 26.100 €
+C. 27.936 €
+D. 28.130 €
+Câu 425. Mua hàng giá niêm yết 58.000 €, chiết khấu thương mại 10%, điều khoản 2/15, n/60. Trả lại hàng có giá niêm yết 1.000 € rồi thanh toán trong hạn chiết khấu. Số tiền phải trả là:
+A. 50.274 €
+B. 51.156 €
+C. 55.860 €
+D. 51.300 €
+Câu 426. Kiểm kê định kỳ (triệu đồng): tồn đầu kỳ 420; mua hàng 1.100; hàng mua trả lại và giảm giá 15; chi phí vận chuyển hàng mua 50; tồn cuối kỳ 360. Giá vốn hàng bán là:
+A. 1.225 triệu đồng
+B. 1.145 triệu đồng
+C. 1.195 triệu đồng
+D. 1.160 triệu đồng
+Câu 427. Kiểm kê định kỳ (triệu đồng): tồn đầu kỳ 370; mua hàng 1.100; hàng mua trả lại và giảm giá 20; chi phí vận chuyển hàng mua 35; tồn cuối kỳ 220. Giá vốn hàng bán là:
+A. 1.265 triệu đồng
+B. 1.230 triệu đồng
+C. 1.250 triệu đồng
+D. 1.305 triệu đồng
+Câu 428. Kiểm kê định kỳ (triệu đồng): tồn đầu kỳ 410; mua hàng 1.100; hàng mua trả lại và giảm giá 35; chi phí vận chuyển hàng mua 30; tồn cuối kỳ 320. Giá vốn hàng bán là:
+A. 1.255 triệu đồng
+B. 1.185 triệu đồng
+C. 1.190 triệu đồng
+D. 1.155 triệu đồng
+Câu 429. Kiểm kê định kỳ (triệu đồng): tồn đầu kỳ 370; mua hàng 1.950; hàng mua trả lại và giảm giá 40; chi phí vận chuyển hàng mua 55; tồn cuối kỳ 420. Giá vốn hàng bán là:
+A. 1.900 triệu đồng
+B. 1.995 triệu đồng
+C. 1.915 triệu đồng
+D. 1.860 triệu đồng
+Câu 430. Tồn đầu kỳ 300 đơn vị × 13 €; mua lần 1: 900 × 16 €; mua lần 2: 1.100 × 19 €; tồn cuối kỳ 1.700 đơn vị. Theo FIFO (kiểm kê định kỳ), giá trị tồn kho cuối kỳ là:
+A. 30.500 €
+B. 8.700 €
+C. 28.974 €
+D. 27.800 €
+Câu 431. Tồn đầu kỳ 100 đơn vị × 13 €; mua lần 1: 800 × 14 €; mua lần 2: 500 × 16 €; tồn cuối kỳ 1.200 đơn vị. Theo FIFO (kiểm kê định kỳ), giá trị tồn kho cuối kỳ là:
+A. 17.800 €
+B. 17.300 €
+C. 17.571 €
+D. 2.700 €
+Câu 432. Tồn đầu kỳ 500 đơn vị × 12 €; mua lần 1: 600 × 13 €; mua lần 2: 700 × 16 €; tồn cuối kỳ 800 đơn vị. Theo FIFO (kiểm kê định kỳ), giá trị tồn kho cuối kỳ là:
+A. 15.100 €
+B. 9.900 €
+C. 12.500 €
+D. 11.111 €
+Câu 433. Tồn đầu kỳ 200 đơn vị × 16 €; mua lần 1: 500 × 19 €; mua lần 2: 600 × 22 €; tồn cuối kỳ 600 đơn vị. Theo FIFO (kiểm kê định kỳ), giá trị tồn kho cuối kỳ là:
+A. 12.700 €
+B. 13.200 €
+C. 10.800 €
+D. 11.954 €
+Câu 434. Tồn đầu kỳ 300 đơn vị × 15 €; mua lần 1: 1.100 × 16 €; mua lần 2: 1.100 × 19 €; tồn cuối kỳ 1.600 đơn vị. Theo FIFO (kiểm kê định kỳ), giá trị tồn kho cuối kỳ là:
+A. 28.900 €
+B. 27.520 €
+C. 25.900 €
+D. 14.100 €
+Câu 435. Tồn đầu kỳ 300 đơn vị × 15 €; mua lần 1: 1.200 × 16 €; mua lần 2: 500 × 17 €; tồn cuối kỳ 1.000 đơn vị. Theo FIFO (kiểm kê định kỳ), giá vốn hàng bán là:
+A. 16.500 €
+B. 16.100 €
+C. 15.700 €
+D. 32.200 €
+Câu 436. Tồn đầu kỳ 200 đơn vị × 15 €; mua lần 1: 1.200 × 17 €; mua lần 2: 400 × 20 €; tồn cuối kỳ 1.200 đơn vị. Theo FIFO (kiểm kê định kỳ), giá vốn hàng bán là:
+A. 9.800 €
+B. 10.467 €
+C. 21.600 €
+D. 11.400 €
+Câu 437. Tồn đầu kỳ 500 đơn vị × 15 €; mua lần 1: 900 × 18 €; mua lần 2: 500 × 20 €; tồn cuối kỳ 900 đơn vị. Theo FIFO (kiểm kê định kỳ), giá vốn hàng bán là:
+A. 16.500 €
+B. 17.200 €
+C. 17.737 €
+D. 19.000 €
+Câu 438. Tồn đầu kỳ 300 đơn vị × 18 €; mua lần 1: 1.300 × 21 €; mua lần 2: 500 × 23 €; tồn cuối kỳ 1.100 đơn vị. Theo FIFO (kiểm kê định kỳ), giá vốn hàng bán là:
+A. 20.100 €
+B. 24.100 €
+C. 22.000 €
+D. 21.048 €
+Câu 439. Tồn đầu kỳ 100 đơn vị × 11 €; mua lần 1: 1.400 × 12 €; mua lần 2: 500 × 15 €; tồn cuối kỳ 1.600 đơn vị. Theo bình quân gia quyền cuối kỳ (không làm tròn đơn giá; kết quả làm tròn đến đơn vị €), giá trị tồn kho cuối kỳ là:
+A. 20.320 €
+B. 20.700 €
+C. 5.080 €
+D. 19.400 €
+Câu 440. Tồn đầu kỳ 500 đơn vị × 11 €; mua lần 1: 1.100 × 14 €; mua lần 2: 1.100 × 17 €; tồn cuối kỳ 1.700 đơn vị. Theo bình quân gia quyền cuối kỳ (không làm tròn đơn giá; kết quả làm tròn đến đơn vị €), giá trị tồn kho cuối kỳ là:
+A. 14.667 €
+B. 24.933 €
+C. 27.100 €
+D. 22.600 €
+Câu 441. Tồn đầu kỳ 500 đơn vị × 10 €; mua lần 1: 700 × 12 €; mua lần 2: 600 × 13 €; tồn cuối kỳ 300 đơn vị. Theo bình quân gia quyền cuối kỳ (không làm tròn đơn giá; kết quả làm tròn đến đơn vị €), giá trị tồn kho cuối kỳ là:
+A. 3.900 €
+B. 17.667 €
+C. 3.533 €
+D. 3.000 €
+Câu 442. Tồn đầu kỳ 400 đơn vị × 11 €; mua lần 1: 700 × 14 €; mua lần 2: 800 × 15 €; tồn cuối kỳ 200 đơn vị. Theo bình quân gia quyền cuối kỳ (không làm tròn đơn giá; kết quả làm tròn đến đơn vị €), giá trị tồn kho cuối kỳ là:
+A. 2.758 €
+B. 23.442 €
+C. 2.200 €
+D. 3.000 €
+Câu 443. Tồn đầu kỳ 600 đơn vị × 11 €; mua lần 1: 1.400 × 14 €; mua lần 2: 500 × 17 €; tồn cuối kỳ 1.200 đơn vị. Theo bình quân gia quyền cuối kỳ (không làm tròn đơn giá; kết quả làm tròn đến đơn vị €), giá trị tồn kho cuối kỳ là:
+A. 15.000 €
+B. 18.044 €
+C. 18.300 €
+D. 16.656 €
+Câu 444. Kê khai thường xuyên, bình quân liên hoàn: ngày 1 tồn 200 đơn vị × 12 €; ngày 5 mua 600 × 14 €; ngày 10 bán 300 đơn vị; ngày 20 mua 500 × 16 €. Giá vốn của lần bán ngày 10 là:
+A. 3.800 €
+B. 4.338 €
+C. 4.200 €
+D. 4.050 €
+Câu 445. Kê khai thường xuyên, bình quân liên hoàn: ngày 1 tồn 200 đơn vị × 14 €; ngày 5 mua 200 × 18 €; ngày 10 bán 200 đơn vị; ngày 20 mua 200 × 20 €. Giá vốn của lần bán ngày 10 là:
+A. 3.467 €
+B. 3.200 €
+C. 3.600 €
+D. 2.800 €
+Câu 446. Kê khai thường xuyên, bình quân liên hoàn: ngày 1 tồn 400 đơn vị × 11 €; ngày 5 mua 400 × 15 €; ngày 10 bán 200 đơn vị; ngày 20 mua 200 × 17 €. Giá vốn của lần bán ngày 10 là:
+A. 2.600 €
+B. 2.760 €
+C. 3.000 €
+D. 2.200 €
+Câu 447. Tồn đầu kỳ 500 đơn vị × 17 €; mua lần 1: 1.400 × 19 €; mua lần 2: 1.100 × 22 €; tồn cuối kỳ 200 đơn vị. Giá bán 45 €/đơn vị. Theo FIFO (kiểm kê định kỳ), lợi nhuận gộp là:
+A. 71.100 €
+B. 70.653 €
+C. 70.100 €
+D. 66.700 €
+Câu 448. Tồn đầu kỳ 200 đơn vị × 16 €; mua lần 1: 500 × 19 €; mua lần 2: 1.100 × 20 €; tồn cuối kỳ 600 đơn vị. Giá bán 37 €/đơn vị. Theo FIFO (kiểm kê định kỳ), lợi nhuận gộp là:
+A. 21.267 €
+B. 21.700 €
+C. 20.500 €
+D. 9.700 €
+Câu 449. Tồn đầu kỳ 500 đơn vị × 15 €; mua lần 1: 900 × 17 €; mua lần 2: 400 × 19 €; tồn cuối kỳ 1.100 đơn vị. Giá bán 35 €/đơn vị. Theo FIFO (kiểm kê định kỳ), lợi nhuận gộp là:
+A. 12.678 €
+B. 13.600 €
+C. 10.900 €
+D. 11.800 €
+Câu 450. Tồn đầu kỳ 500 đơn vị × 11 €; mua lần 1: 1.400 × 13 €; mua lần 2: 700 × 16 €; tồn cuối kỳ 400 đơn vị. Giá bán 35 €/đơn vị. Theo FIFO (kiểm kê định kỳ), lợi nhuận gộp là:
+A. 46.500 €
+B. 42.100 €
+C. 48.500 €
+D. 47.469 €
+Câu 451. Lợi nhuận trước thuế đã báo cáo là 1.200 triệu đồng. Sau đó phát hiện hàng tồn kho cuối kỳ bị ghi thấp hơn thực tế 80 triệu đồng. Lợi nhuận trước thuế đúng là:
+A. 1.120 triệu đồng
+B. 1.280 triệu đồng
+C. 1.440 triệu đồng
+D. 1.200 triệu đồng
+Câu 452. Lợi nhuận trước thuế đã báo cáo là 1.750 triệu đồng. Sau đó phát hiện hàng tồn kho đầu kỳ bị ghi cao hơn thực tế 80 triệu đồng. Lợi nhuận trước thuế đúng là:
+A. 1.830 triệu đồng
+B. 1.750 triệu đồng
+C. 1.990 triệu đồng
+D. 1.670 triệu đồng
+Câu 453. Lợi nhuận trước thuế đã báo cáo là 800 triệu đồng. Sau đó phát hiện hàng tồn kho cuối kỳ bị ghi cao hơn thực tế 20 triệu đồng. Lợi nhuận trước thuế đúng là:
+A. 780 triệu đồng
+B. 740 triệu đồng
+C. 820 triệu đồng
+D. 800 triệu đồng
+Câu 454. Lợi nhuận trước thuế đã báo cáo là 1.300 triệu đồng. Sau đó phát hiện hàng tồn kho đầu kỳ bị ghi thấp hơn thực tế 60 triệu đồng. Lợi nhuận trước thuế đúng là:
+A. 1.240 triệu đồng
+B. 1.300 triệu đồng
+C. 1.360 triệu đồng
+D. 1.120 triệu đồng
+Câu 455. Lợi nhuận trước thuế đã báo cáo là 750 triệu đồng. Sau đó phát hiện hàng tồn kho cuối kỳ bị ghi cao hơn thực tế 20 triệu đồng. Lợi nhuận trước thuế đúng là:
+A. 750 triệu đồng
+B. 730 triệu đồng
+C. 690 triệu đồng
+D. 770 triệu đồng
+Câu 456. Kiểm kê thực tế ngày 31/12 là 550.000 $. Ngoài ra: (1) hàng mua 8.000 $ theo FOB điểm đi đang trên đường, chưa tính; (2) hàng nhận ký gửi 19.000 $ đã tính vào kiểm kê; (3) hàng bán 25.000 $ (giá gốc) theo FOB điểm đến đang trên đường, chưa tính. Giá trị hàng tồn kho đúng là:
+A. 564.000 $
+B. 583.000 $
+C. 556.000 $
+D. 539.000 $
+Câu 457. Kiểm kê thực tế ngày 31/12 là 220.000 $. Ngoài ra: (1) hàng mua 16.000 $ theo FOB điểm đi đang trên đường, chưa tính; (2) hàng nhận ký gửi 19.000 $ đã tính vào kiểm kê; (3) hàng bán 24.000 $ (giá gốc) theo FOB điểm đến đang trên đường, chưa tính. Giá trị hàng tồn kho đúng là:
+A. 241.000 $
+B. 260.000 $
+C. 217.000 $
+D. 225.000 $
+Câu 458. Kiểm kê thực tế ngày 31/12 là 600.000 $. Ngoài ra: (1) hàng mua 6.000 $ theo FOB điểm đi đang trên đường, chưa tính; (2) hàng nhận ký gửi 11.000 $ đã tính vào kiểm kê; (3) hàng bán 23.000 $ (giá gốc) theo FOB điểm đến đang trên đường, chưa tính. Giá trị hàng tồn kho đúng là:
+A. 618.000 $
+B. 595.000 $
+C. 612.000 $
+D. 629.000 $
+Câu 459. Tài sản ngắn hạn 330 và nợ ngắn hạn 190 (triệu đồng). Phát hiện lô hàng mua 30 theo FOB điểm đi đang trên đường cuối năm chưa được ghi cả tồn kho lẫn phải trả. Tỷ số thanh toán hiện hành sau điều chỉnh là (làm tròn 2 chữ số):
+A. 1,89
+B. 1,74
+C. 1,50
+D. 1,64
+Câu 460. Tài sản ngắn hạn 450 và nợ ngắn hạn 120 (triệu đồng). Phát hiện lô hàng mua 60 theo FOB điểm đi đang trên đường cuối năm chưa được ghi cả tồn kho lẫn phải trả. Tỷ số thanh toán hiện hành sau điều chỉnh là (làm tròn 2 chữ số):
+A. 3,75
+B. 2,83
+C. 2,50
+D. 4,25
+Chương 10. Hàng tồn kho: các vấn đề bổ sung (LO1, LO3)
+Câu 461. Theo IFRS, hàng tồn kho được trình bày theo:
+A. Giá bán lẻ
+B. Giá cao hơn giữa giá gốc và giá trị thuần có thể thực hiện được tại ngày báo cáo
+C. Luôn theo giá trị hợp lý
+D. Giá thấp hơn giữa giá gốc và giá trị thuần có thể thực hiện được
+Câu 462. Giá trị thuần có thể thực hiện được (NRV) là:
+A. Giá mua lại hiện hành
+B. Giá bán ước tính trừ chi phí ước tính để hoàn thành và để bán
+C. Giá bán trừ lợi nhuận gộp
+D. Giá gốc của hàng cộng với chi phí ước tính để hoàn thành và chi phí để bán
+Câu 463. Cơ sở áp dụng LCNRV thường được sử dụng nhất là:
+A. Toàn bộ hàng tồn kho
+B. Từng mặt hàng
+C. Từng nhà cung cấp
+D. Từng khách hàng
+Câu 464. So với áp dụng cho nhóm hoặc toàn bộ, LCNRV theo từng mặt hàng cho giá trị tồn kho:
+A. Luôn bằng nhau
+B. Bằng giá bán
+C. Cao nhất
+D. Thấp nhất
+Câu 465. Khi áp dụng LCNRV, yêu cầu về phương pháp là:
+A. Chỉ áp dụng năm có lãi
+B. Chỉ áp dụng cho nguyên liệu nhập khẩu
+C. Đổi cơ sở mỗi kỳ để tối đa lợi nhuận
+D. Áp dụng nhất quán giữa các kỳ
+Câu 466. Hai phương pháp ghi nhận khoản ghi giảm hàng tồn kho về NRV là:
+A. Phương pháp trực tiếp và gián tiếp
+B. Phương pháp tổng và thuần
+C. FIFO và bình quân
+D. Phương pháp giá vốn hàng bán và phương pháp lỗ
+Câu 467. Khi NRV tăng trở lại sau khi đã ghi giảm, IFRS cho phép:
+A. Không được hoàn nhập trong mọi trường hợp
+B. Ghi tăng giá trị hàng tồn kho không giới hạn, có thể đến mức giá bán
+C. Chỉ hoàn nhập khi hàng đã được bán
+D. Hoàn nhập nhưng không vượt mức đã ghi giảm trước đó
+Câu 468. Hạn chế nào đúng về quy tắc LCNRV?
+A. Một công ty có thể định giá theo giá gốc năm này và theo NRV năm sau, thiếu nhất quán
+B. Luôn làm lợi nhuận kỳ sau giảm
+C. Không áp dụng được trên báo cáo tình hình tài chính
+D. Khoản lỗ do giảm giá trị chỉ được ghi nhận trong kỳ hàng tồn kho thực sự được bán
+Câu 469. Theo LCNRV, khoản giảm giá trị hàng tồn kho được ghi nhận là chi phí trong kỳ:
+A. Bán được hàng
+B. Xảy ra sự sụt giảm giá trị
+C. Thu được tiền
+D. Sau khi kiểm toán xong
+Câu 470. Phương pháp lợi nhuận gộp được dùng chủ yếu để:
+A. Xác định chính xác tồn kho thay kiểm kê hằng năm
+B. Lập dự phòng phải thu
+C. Ước tính giá trị hàng tồn kho cuối kỳ
+D. Tính chi phí khấu hao
+Câu 471. Tình huống nào phù hợp để dùng phương pháp lợi nhuận gộp?
+A. Xác định giá trị hợp lý của bất động sản
+B. Tính lãi trên cổ phiếu
+C. Ước tính hàng bị thiệt hại do hỏa hoạn
+D. Lập tờ khai lương
+Câu 472. Nhược điểm của phương pháp lợi nhuận gộp là:
+A. Đòi hỏi phải kiểm kê thực tế hằng ngày mới có thể tính ra giá trị ước tính
+B. Không dùng được giá gốc
+C. Không tính được giá vốn
+D. Chỉ cho số ước tính và dựa trên tỷ lệ lãi gộp quá khứ
+Câu 473. Theo giáo trình, phương pháp lợi nhuận gộp thông thường:
+A. Là phương pháp bắt buộc khi lập báo cáo tài chính năm và thay thế hoàn toàn kiểm kê
+B. Không được chấp nhận để lập báo cáo tài chính năm; cần kiểm kê thực tế xác minh
+C. Chỉ được dùng cho doanh nghiệp dịch vụ
+D. Chỉ dùng cho công ty xây dựng
+Câu 474. Công thức chuyển tỷ lệ lãi gộp trên giá vốn (m) sang tỷ lệ trên giá bán là:
+A. m / (1 − m)
+B. 1 / (1 + m)
+C. m × (1 + m)
+D. m / (1 + m)
+Câu 475. Với cùng một giao dịch có lãi, tỷ lệ lãi gộp trên giá bán so với trên giá vốn:
+A. Luôn bằng nhau
+B. Không xác định
+C. Luôn nhỏ hơn
+D. Luôn lớn hơn
+Câu 476. Tỷ lệ lãi gộp trên giá bán chung cho toàn doanh nghiệp có thể gây sai lệch khi:
+A. Giá mua và giá bán ổn định
+B. Các nhóm hàng có tỷ suất lãi gộp rất khác nhau và cơ cấu bán thay đổi
+C. Doanh nghiệp chỉ bán một sản phẩm
+D. Mọi nhóm hàng có cùng một tỷ suất lãi gộp và cơ cấu hàng bán không thay đổi qua các kỳ
+Câu 477. Sản phẩm dở dang có giá gốc 800 €, giá bán ước tính 850 €, chi phí hoàn thành 60 €, chi phí bán 60 €. Giá trị thuần có thể thực hiện được (NRV) là:
+A. 680 €
+B. 850 €
+C. 730 €
+D. 790 €
+Câu 478. Sản phẩm dở dang có giá gốc 1.250 €, giá bán ước tính 1.380 €, chi phí hoàn thành 30 €, chi phí bán 220 €. Giá trị thuần có thể thực hiện được (NRV) là:
+A. 1.000 €
+B. 1.160 €
+C. 1.130 €
+D. 1.350 €
+Câu 479. Sản phẩm dở dang có giá gốc 750 €, giá bán ước tính 870 €, chi phí hoàn thành 90 €, chi phí bán 60 €. Giá trị thuần có thể thực hiện được (NRV) là:
+A. 780 €
+B. 600 €
+C. 810 €
+D. 720 €
+Câu 480. Sản phẩm dở dang có giá gốc 1.350 €, giá bán ước tính 1.510 €, chi phí hoàn thành 50 €, chi phí bán 220 €. Giá trị thuần có thể thực hiện được (NRV) là:
+A. 1.460 €
+B. 1.080 €
+C. 1.290 €
+D. 1.240 €
+Câu 481. Một mặt hàng: giá gốc 120 €, giá bán ước tính 145 €, chi phí hoàn thành 7 €, chi phí bán 10 €. Theo LCNRV, hàng được trình bày theo giá:
+A. 145 €
+B. 135 €
+C. 120 €
+D. 128 €
+Câu 482. Một mặt hàng: giá gốc 65 €, giá bán ước tính 55 €, chi phí hoàn thành 18 €, chi phí bán 15 €. Theo LCNRV, hàng được trình bày theo giá:
+A. 40 €
+B. 55 €
+C. 22 €
+D. 65 €
+Câu 483. Một mặt hàng: giá gốc 145 €, giá bán ước tính 140 €, chi phí hoàn thành 19 €, chi phí bán 8 €. Theo LCNRV, hàng được trình bày theo giá:
+A. 113 €
+B. 132 €
+C. 140 €
+D. 145 €
+Câu 484. Một mặt hàng: giá gốc 85 €, giá bán ước tính 90 €, chi phí hoàn thành 10 €, chi phí bán 20 €. Theo LCNRV, hàng được trình bày theo giá:
+A. 90 €
+B. 85 €
+C. 70 €
+D. 60 €
+Câu 485. Hàng tồn kho (đơn giá €): mã A: 600 đơn vị, giá gốc 30, NRV 20; mã B: 400 đơn vị, giá gốc 155, NRV 139; mã C: 800 đơn vị, giá gốc 175, NRV 165; mã D: 200 đơn vị, giá gốc 180, NRV 198. Áp dụng LCNRV theo từng mặt hàng, giá trị hàng tồn kho là:
+A. 256.000 €
+B. 235.600 €
+C. 239.200 €
+D. 259.600 €
+Câu 486. Hàng tồn kho (đơn giá €): mã A: 200 đơn vị, giá gốc 190, NRV 186; mã B: 300 đơn vị, giá gốc 85, NRV 89; mã C: 900 đơn vị, giá gốc 130, NRV 116; mã D: 500 đơn vị, giá gốc 120, NRV 122. Áp dụng LCNRV theo từng mặt hàng, giá trị hàng tồn kho là:
+A. 242.700 €
+B. 229.300 €
+C. 240.500 €
+D. 227.100 €
+Câu 487. Hàng tồn kho (đơn giá €): mã A: 300 đơn vị, giá gốc 40, NRV 46; mã B: 900 đơn vị, giá gốc 150, NRV 146; mã C: 500 đơn vị, giá gốc 195, NRV 207; mã D: 400 đơn vị, giá gốc 55, NRV 43. Áp dụng LCNRV theo từng mặt hàng, giá trị hàng tồn kho là:
+A. 265.900 €
+B. 258.100 €
+C. 266.500 €
+D. 274.300 €
+Câu 488. Số liệu hàng tồn kho (đơn giá €): mã A: 900 đơn vị, giá gốc 170, NRV 174; mã B: 200 đơn vị, giá gốc 150, NRV 136; mã C: 300 đơn vị, giá gốc 100, NRV 86; mã D: 300 đơn vị, giá gốc 130, NRV 128. Nếu áp dụng LCNRV trên toàn bộ hàng tồn kho, khoản ghi giảm là:
+A. 7.600 €
+B. 4.000 €
+C. 0 €
+D. 4.200 €
+Câu 489. Số liệu hàng tồn kho (đơn giá €): mã A: 500 đơn vị, giá gốc 35, NRV 27; mã B: 400 đơn vị, giá gốc 35, NRV 53; mã C: 900 đơn vị, giá gốc 50, NRV 40; mã D: 400 đơn vị, giá gốc 50, NRV 58. Nếu áp dụng LCNRV trên toàn bộ hàng tồn kho, khoản ghi giảm là:
+A. 0 €
+B. 13.000 €
+C. 2.600 €
+D. 2.730 €
+Câu 490. Số liệu hàng tồn kho (đơn giá €): mã A: 200 đơn vị, giá gốc 150, NRV 156; mã B: 600 đơn vị, giá gốc 190, NRV 176; mã C: 200 đơn vị, giá gốc 40, NRV 54; mã D: 900 đơn vị, giá gốc 160, NRV 158. Nếu áp dụng LCNRV trên toàn bộ hàng tồn kho, khoản ghi giảm là:
+A. 10.200 €
+B. 6.510 €
+C. 0 €
+D. 6.200 €
+Câu 491. Cuối năm 1: giá gốc 390.000 €, NRV 374.000 €. Cuối năm 2: giá gốc 470.000 €, NRV 458.000 €. Công ty dùng tài khoản dự phòng. Cuối năm 2 cần hoàn nhập số tiền:
+A. 4.000 €
+B. 12.000 €
+C. 16.000 €
+D. 28.000 €
+Câu 492. Cuối năm 1: giá gốc 380.000 €, NRV 342.000 €. Cuối năm 2: giá gốc 440.000 €, NRV 394.000 €. Công ty dùng tài khoản dự phòng. Cuối năm 2 cần ghi tăng chi phí (trích thêm) số tiền:
+A. 84.000 €
+B. 38.000 €
+C. 8.000 €
+D. 46.000 €
+Câu 493. Tồn đầu kỳ 80; mua hàng 680; chi phí vận chuyển mua 25; giảm giá hàng mua 5; doanh thu 360; hàng bán bị trả lại 20 (triệu đồng); lãi gộp 30% trên doanh thu. Ước tính tồn kho cuối kỳ:
+A. 542,0 triệu đồng
+B. 678,0 triệu đồng
+C. 518,5 triệu đồng
+D. 528,0 triệu đồng
+Câu 494. Tồn đầu kỳ 150; mua hàng 240; chi phí vận chuyển mua 30; giảm giá hàng mua 17; doanh thu 340; hàng bán bị trả lại 10 (triệu đồng); lãi gộp 30% trên doanh thu. Ước tính tồn kho cuối kỳ:
+A. 149,2 triệu đồng
+B. 172,0 triệu đồng
+C. 304,0 triệu đồng
+D. 165,0 triệu đồng
+Câu 495. Tồn đầu kỳ 50; mua hàng 370; chi phí vận chuyển mua 20; giảm giá hàng mua 11; doanh thu 500; hàng bán bị trả lại 30 (triệu đồng); lãi gộp 25% trên doanh thu. Ước tính tồn kho cuối kỳ:
+A. 76,5 triệu đồng
+B. 311,5 triệu đồng
+C. 53,0 triệu đồng
+D. 54,0 triệu đồng
+Câu 496. Số liệu (triệu đồng): tồn đầu kỳ 120, mua hàng 540, chi phí mua 10, giảm giá hàng mua 7, doanh thu 724, hàng bán trả lại 20. Lãi gộp 60% trên giá vốn. Tồn kho cuối kỳ ước tính là:
+A. 241 triệu đồng
+B. 223 triệu đồng
+C. 210 triệu đồng
+D. 381 triệu đồng
+Câu 497. Số liệu (triệu đồng): tồn đầu kỳ 200, mua hàng 420, chi phí mua 15, giảm giá hàng mua 10, doanh thu 372, hàng bán trả lại 20. Lãi gộp 60% trên giá vốn. Tồn kho cuối kỳ ước tính là:
+A. 484 triệu đồng
+B. 392 triệu đồng
+C. 405 triệu đồng
+D. 414 triệu đồng
+Câu 498. Kho bị cháy. Tồn đầu kỳ 44.000 €, mua trong kỳ 140.000 €, doanh thu đến ngày cháy 120.000 €, lãi gộp 40% doanh thu. Hàng còn nguyên vẹn có giá gốc 14.000 €. Giá trị hàng bị thiệt hại là:
+A. 122.000 €
+B. 98.000 €
+C. 112.000 €
+D. 50.000 €
+Câu 499. Kho bị cháy. Tồn đầu kỳ 76.000 €, mua trong kỳ 110.000 €, doanh thu đến ngày cháy 110.000 €, lãi gộp 40% doanh thu. Hàng còn nguyên vẹn có giá gốc 7.000 €. Giá trị hàng bị thiệt hại là:
+A. 120.000 €
+B. 113.000 €
+C. 69.000 €
+D. 135.000 €
+Câu 500. Tỷ lệ lợi nhuận gộp trên giá vốn là 20%. Tỷ lệ lợi nhuận gộp trên doanh thu tương ứng là (làm tròn 2 chữ số thập phân):
+A. 20,00%
+B. 16,67%
+C. 25,00%
+D. 80,00%
+`;
+
+    const NH500_ANS_RAW = "1:A 2:A 3:D 4:C 5:C 6:A 7:C 8:D 9:A 10:D 11:C 12:D 13:B 14:A 15:A 16:B 17:D 18:A 19:A 20:D 21:D 22:A 23:B 24:C 25:C 26:A 27:B 28:B 29:B 30:B 31:A 32:D 33:B 34:D 35:A 36:A 37:C 38:A 39:D 40:B 41:B 42:C 43:D 44:D 45:C 46:A 47:D 48:C 49:D 50:C 51:D 52:C 53:A 54:C 55:A 56:D 57:A 58:A 59:D 60:D 61:C 62:B 63:C 64:D 65:B 66:B 67:A 68:C 69:B 70:C 71:A 72:D 73:C 74:A 75:B 76:A 77:B 78:B 79:D 80:B 81:A 82:D 83:C 84:B 85:B 86:A 87:B 88:C 89:B 90:D 91:A 92:C 93:D 94:D 95:A 96:C 97:D 98:B 99:B 100:A 101:C 102:D 103:D 104:C 105:B 106:A 107:A 108:C 109:A 110:A 111:C 112:B 113:D 114:D 115:D 116:D 117:C 118:D 119:C 120:C 121:D 122:D 123:C 124:A 125:D 126:D 127:A 128:B 129:A 130:A 131:A 132:C 133:D 134:A 135:C 136:B 137:C 138:B 139:C 140:D 141:C 142:D 143:D 144:D 145:C 146:C 147:A 148:A 149:C 150:B 151:A 152:C 153:A 154:A 155:A 156:D 157:B 158:D 159:B 160:C 161:B 162:A 163:A 164:A 165:B 166:B 167:D 168:A 169:B 170:A 171:D 172:C 173:B 174:A 175:B 176:A 177:D 178:D 179:B 180:B 181:C 182:C 183:B 184:C 185:B 186:D 187:D 188:C 189:D 190:C 191:B 192:B 193:A 194:B 195:D 196:C 197:D 198:A 199:C 200:C 201:D 202:A 203:C 204:B 205:D 206:B 207:B 208:C 209:C 210:B 211:A 212:C 213:C 214:A 215:C 216:D 217:D 218:A 219:A 220:D 221:A 222:B 223:D 224:B 225:A 226:D 227:A 228:D 229:C 230:C 231:B 232:C 233:B 234:B 235:C 236:C 237:A 238:D 239:B 240:D 241:A 242:C 243:C 244:A 245:A 246:D 247:C 248:A 249:B 250:B 251:D 252:A 253:B 254:A 255:A 256:B 257:B 258:A 259:C 260:D 261:C 262:A 263:C 264:C 265:B 266:D 267:C 268:D 269:C 270:D 271:D 272:D 273:B 274:B 275:B 276:A 277:C 278:B 279:B 280:D 281:B 282:A 283:A 284:D 285:A 286:B 287:C 288:D 289:D 290:C 291:C 292:A 293:B 294:C 295:A 296:A 297:D 298:B 299:C 300:C 301:B 302:A 303:A 304:C 305:B 306:B 307:A 308:C 309:D 310:B 311:B 312:D 313:D 314:A 315:D 316:A 317:C 318:B 319:B 320:B 321:C 322:C 323:A 324:C 325:B 326:B 327:A 328:C 329:D 330:C 331:D 332:C 333:C 334:D 335:C 336:C 337:D 338:A 339:B 340:D 341:A 342:C 343:C 344:B 345:B 346:D 347:B 348:C 349:D 350:A 351:D 352:C 353:C 354:D 355:D 356:C 357:A 358:D 359:A 360:C 361:B 362:A 363:D 364:B 365:B 366:B 367:B 368:A 369:C 370:C 371:D 372:C 373:D 374:C 375:B 376:A 377:A 378:C 379:C 380:D 381:D 382:B 383:A 384:D 385:A 386:D 387:D 388:C 389:C 390:B 391:D 392:D 393:D 394:C 395:A 396:D 397:C 398:B 399:B 400:D 401:A 402:D 403:C 404:A 405:B 406:D 407:D 408:B 409:B 410:D 411:B 412:A 413:B 414:C 415:B 416:A 417:D 418:B 419:C 420:C 421:D 422:B 423:B 424:A 425:A 426:C 427:A 428:B 429:C 430:A 431:A 432:C 433:B 434:A 435:C 436:A 437:A 438:A 439:A 440:B 441:C 442:A 443:D 444:D 445:B 446:A 447:A 448:B 449:B 450:C 451:B 452:A 453:A 454:A 455:B 456:A 457:A 458:A 459:D 460:B 461:D 462:B 463:B 464:D 465:D 466:D 467:D 468:A 469:B 470:C 471:C 472:D 473:B 474:D 475:C 476:B 477:C 478:C 479:D 480:D 481:C 482:C 483:A 484:D 485:B 486:D 487:B 488:B 489:C 490:D 491:A 492:C 493:A 494:B 495:A 496:B 497:C 498:B 499:B 500:B";
+
+    const NH500_EXP_RAW = `
+Câu 101 (C). Doanh thu thuần = 2.700 − 70 − 50 = 2.580; Lợi nhuận gộp = 2.580 − 1.300 = 1.280.
+Câu 102 (D). Doanh thu thuần = 2.600 − 50 − 50 = 2.500; Lợi nhuận gộp = 2.500 − 1.350 = 1.150.
+Câu 103 (D). Doanh thu thuần = 4.600 − 90 − 50 = 4.460; Lợi nhuận gộp = 4.460 − 1.250 = 3.210.
+Câu 104 (C). Doanh thu thuần = 2.000 − 30 − 10 = 1.960; Lợi nhuận gộp = 1.960 − 1.100 = 860.
+Câu 105 (B). Doanh thu thuần = 4.800 − 20 − 60 = 4.720; Lợi nhuận gộp = 4.720 − 1.250 = 3.470.
+Câu 106 (A). LN từ HĐKD = 4.300 − 1.800 − 460 + 320 = 2.360. Chi phí lãi vay là chi phí tài chính, trình bày sau LN từ HĐKD.
+Câu 107 (A). LN từ HĐKD = 5.400 − 2.300 − 620 + 140 = 2.620. Chi phí lãi vay là chi phí tài chính, trình bày sau LN từ HĐKD.
+Câu 108 (C). LN từ HĐKD = 5.100 − 1.300 − 640 + 280 = 3.440. Chi phí lãi vay là chi phí tài chính, trình bày sau LN từ HĐKD.
+Câu 109 (A). LN từ HĐKD = 5.900 − 1.400 − 700 + 280 = 4.080. Chi phí lãi vay là chi phí tài chính, trình bày sau LN từ HĐKD.
+Câu 110 (A). LN từ HĐKD = 7.500 − 1.700 − 520 + 380 = 5.660. Chi phí lãi vay là chi phí tài chính, trình bày sau LN từ HĐKD.
+Câu 111 (C). LN trước thuế = 1.000 − 120 = 880 (khoản lỗ đã nằm trong LN HĐKD, không trừ lần hai). LN sau thuế = 880 × (1 − 30%) = 616,0.
+Câu 112 (B). LN trước thuế = 2.040 − 90 = 1.950 (khoản lỗ đã nằm trong LN HĐKD, không trừ lần hai). LN sau thuế = 1.950 × (1 − 30%) = 1.365,0.
+Câu 113 (D). LN trước thuế = 2.320 − 90 = 2.230 (khoản lỗ đã nằm trong LN HĐKD, không trừ lần hai). LN sau thuế = 2.230 × (1 − 30%) = 1.561,0.
+Câu 114 (D). LN trước thuế = 1.440 − 120 = 1.320 (khoản lỗ đã nằm trong LN HĐKD, không trừ lần hai). LN sau thuế = 1.320 × (1 − 25%) = 990,0.
+Câu 115 (D). LN trước thuế = 2.080 − 30 = 2.050 (khoản lỗ đã nằm trong LN HĐKD, không trừ lần hai). LN sau thuế = 2.050 × (1 − 30%) = 1.435,0.
+Câu 116 (D). EPS = (380.020.000 − 20.000) / 190.000 = 2.000 đồng/cổ phiếu.
+Câu 117 (C). EPS = (2.280.040.000 − 40.000) / 380.000 = 6.000 đồng/cổ phiếu.
+Câu 118 (D). EPS = (1.440.060.000 − 60.000) / 320.000 = 4.500 đồng/cổ phiếu.
+Câu 119 (C). EPS = (875.040.000 − 40.000) / 350.000 = 2.500 đồng/cổ phiếu.
+Câu 120 (C). EPS = (2.040.160.000 − 160.000) / 340.000 = 6.000 đồng/cổ phiếu.
+Câu 121 (D). Cổ tức = LNGL đầu năm + LN thuần − LNGL cuối năm = 1.900 + 540 − 2.350 = 90.
+Câu 122 (D). Cổ tức = LNGL đầu năm + LN thuần − LNGL cuối năm = 1.650 + 450 − 1.950 = 150.
+Câu 123 (C). Cổ tức = LNGL đầu năm + LN thuần − LNGL cuối năm = 1.250 + 550 − 1.630 = 170.
+Câu 124 (A). Cổ tức = LNGL đầu năm + LN thuần − LNGL cuối năm = 1.800 + 520 − 2.160 = 160.
+Câu 125 (D). Cổ tức = LNGL đầu năm + LN thuần − LNGL cuối năm = 1.550 + 450 − 1.890 = 110.
+Câu 126 (D). LNGL cuối năm = 800 − 60 + 370 − 40 = 1.070.
+Câu 127 (A). LNGL cuối năm = 550 − 40 + 610 − 180 = 940.
+Câu 128 (B). LNGL cuối năm = 1.450 − 90 + 530 − 180 = 1.710.
+Câu 129 (A). LNGL cuối năm = 1.250 − 70 + 320 − 80 = 1.420.
+Câu 130 (A). LNGL cuối năm = 1.250 − 90 + 520 − 160 = 1.520.
+Câu 131 (A). Thu nhập toàn diện = LN thuần + thu nhập toàn diện khác = 1.440 + 180 = 1.620; cổ tức và phát hành cổ phiếu là giao dịch với chủ sở hữu.
+Câu 132 (C). Thu nhập toàn diện = LN thuần + thu nhập toàn diện khác = 1.100 + 40 = 1.140; cổ tức và phát hành cổ phiếu là giao dịch với chủ sở hữu.
+Câu 133 (D). Thu nhập toàn diện = LN thuần + thu nhập toàn diện khác = 800 + 170 = 970; cổ tức và phát hành cổ phiếu là giao dịch với chủ sở hữu.
+Câu 134 (A). Thu nhập toàn diện = LN thuần + thu nhập toàn diện khác = 960 + 190 = 1.150; cổ tức và phát hành cổ phiếu là giao dịch với chủ sở hữu.
+Câu 135 (C). Thu nhập toàn diện = LN thuần + thu nhập toàn diện khác = 620 + 160 = 780; cổ tức và phát hành cổ phiếu là giao dịch với chủ sở hữu.
+Câu 136 (B). LN từ hoạt động tiếp tục = 2.800; hoạt động không tiếp tục sau thuế = lỗ 210; LN thuần = 2.590.
+Câu 137 (C). LN từ hoạt động tiếp tục = 1.680; hoạt động không tiếp tục sau thuế = lỗ 240; LN thuần = 1.440.
+Câu 138 (B). LN từ hoạt động tiếp tục = 1.610; hoạt động không tiếp tục sau thuế = lỗ 280; LN thuần = 1.330.
+Câu 139 (C). LN từ hoạt động tiếp tục = 840; hoạt động không tiếp tục sau thuế = lỗ 140; LN thuần = 700.
+Câu 140 (D). LN từ hoạt động tiếp tục = 3.120; hoạt động không tiếp tục sau thuế = lãi 240; LN thuần = 3.360.
+Câu 141 (C). Lợi ích cổ đông không kiểm soát = 4.900 × 10% = 490.
+Câu 142 (D). Lợi ích cổ đông không kiểm soát = 4.400 × 25% = 1.100.
+Câu 143 (D). Lợi ích cổ đông không kiểm soát = 5.000 × 25% = 1.250.
+Câu 144 (D). Lợi ích cổ đông không kiểm soát = 1.900 × 10% = 190.
+Câu 145 (C). Lợi ích cổ đông không kiểm soát = 3.000 × 40% = 1.200.
+Câu 146 (C). 1.320 − 250 − 190 + 40 − 45 = 875.
+Câu 147 (A). 880 − 250 − 170 + 40 − 50 = 450.
+Câu 148 (A). 1.480 − 190 − 90 + 80 − 55 = 1.225.
+Câu 149 (C). 800 − 140 − 200 + 60 − 45 = 475.
+Câu 150 (B). 1.120 − 220 − 200 + 40 − 45 = 695.
+Câu 185 (B). TSNH = 350 + (750 − 50) + 810 + 25 = 1.885; bằng sáng chế và đất là tài sản dài hạn.
+Câu 186 (D). TSNH = 110 + (940 − 70) + 1.250 + 90 = 2.320; bằng sáng chế và đất là tài sản dài hạn.
+Câu 187 (D). TSNH = 260 + (1.100 − 45) + 1.670 + 40 = 3.025; bằng sáng chế và đất là tài sản dài hạn.
+Câu 188 (C). TSNH = 390 + (650 − 55) + 1.390 + 65 = 2.440; bằng sáng chế và đất là tài sản dài hạn.
+Câu 189 (D). TSNH = 150 + (690 − 65) + 1.460 + 35 = 2.270; bằng sáng chế và đất là tài sản dài hạn.
+Câu 190 (C). Nợ ngắn hạn = 630 + 240 + 35 + 70 + 40 = 1.015; trái phiếu 4 năm là nợ dài hạn.
+Câu 191 (B). Nợ ngắn hạn = 900 + 60 + 35 + 70 + 50 = 1.115; trái phiếu 4 năm là nợ dài hạn.
+Câu 192 (B). Nợ ngắn hạn = 250 + 190 + 80 + 70 + 60 = 650; trái phiếu 4 năm là nợ dài hạn.
+Câu 193 (A). Nợ ngắn hạn = 810 + 90 + 70 + 60 + 60 = 1.090; trái phiếu 4 năm là nợ dài hạn.
+Câu 194 (B). Nợ ngắn hạn = 860 + 100 + 70 + 85 + 50 = 1.165; trái phiếu 4 năm là nợ dài hạn.
+Câu 195 (D). 640 + 80 − 180 + 60 = 600.
+Câu 196 (C). 660 + 50 − 170 + 40 = 580.
+Câu 197 (D). 510 + 95 − 100 + 40 = 545.
+Câu 198 (A). 690 + 115 − 180 + 40 = 665.
+Câu 199 (C). 690 + 65 − 150 + 60 = 665.
+Câu 200 (C). 900 + 120 − 55 + 40 − 100 + 50 = 955.
+Câu 201 (D). 1.120 + 60 − 25 + 60 − 55 + 10 = 1.170.
+Câu 202 (A). 1.160 + 120 − 40 + 130 − 70 + 40 = 1.340.
+Câu 203 (C). 610 + 100 − 45 + 50 − 75 + 50 = 690.
+Câu 204 (B). HĐ đầu tư = 180 − 70 − 125 = -15.
+Câu 205 (D). HĐ đầu tư = 330 − 75 − 130 = 125.
+Câu 206 (B). HĐ đầu tư = 180 − 70 − 55 = 55.
+Câu 207 (B). HĐ đầu tư = 360 − 35 − 95 = 230.
+Câu 208 (C). HĐ đầu tư = 350 − 45 − 120 = 185.
+Câu 209 (C). HĐ tài chính = 440 + 190 − 150 − 30 − 70 = 380.
+Câu 210 (B). HĐ tài chính = 440 + 100 − 180 − 85 − 150 = 125.
+Câu 211 (A). HĐ tài chính = 660 + 400 − 50 − 20 − 45 = 945.
+Câu 212 (C). HĐ tài chính = 410 + 190 − 80 − 25 − 135 = 360.
+Câu 213 (C). Dòng tiền tự do = 1.900 − 350 − 190 = 1.360.
+Câu 214 (A). Dòng tiền tự do = 900 − 400 − 150 = 350.
+Câu 215 (C). Dòng tiền tự do = 1.450 − 530 − 190 = 730.
+Câu 216 (D). Dòng tiền tự do = 1.150 − 580 − 160 = 410.
+Câu 217 (D). Dòng tiền tự do = 2.400 − 580 − 130 = 1.690.
+Câu 218 (A). Tiền cuối kỳ = 280 + 800 + (-160) + (-120) = 800.
+Câu 219 (A). Tiền cuối kỳ = 370 + 760 + (-50) + (30) = 1.110.
+Câu 220 (D). Tiền cuối kỳ = 310 + 380 + (-280) + (-80) = 330.
+Câu 221 (A). Tiền cuối kỳ = 290 + 690 + (-180) + (50) = 850.
+Câu 222 (B). Nợ ngắn hạn bình quân = (160 + 280)/2 = 220; tỷ số = 330/220 = 1,50.
+Câu 223 (D). Nợ ngắn hạn bình quân = (430 + 450)/2 = 440; tỷ số = 660/440 = 1,50.
+Câu 224 (B). Nợ ngắn hạn bình quân = (320 + 360)/2 = 340; tỷ số = 272/340 = 0,80.
+Câu 225 (A). Nợ ngắn hạn bình quân = (310 + 370)/2 = 340; tỷ số = 204/340 = 0,60.
+Câu 226 (D). 1.300 + 320 + 580 + 20 − 90 + 80 = 2.210.
+Câu 227 (A). 1.050 + 360 + 690 + 80 − 60 + 170 = 2.290.
+Câu 228 (D). 1.550 + 240 + 360 + 40 − 110 + 40 = 2.120.
+Câu 229 (C). 1.550 + 540 + 890 + 120 − 110 + 160 = 3.150.
+Câu 264 (C). Phân bổ = 900.000 × 750.000/1.000.000 = 675.000 €.
+Câu 265 (B). Phân bổ = 160.000 × 160.000/200.000 = 128.000 €.
+Câu 266 (D). Phân bổ = 1.520.000 × 1.140.000/1.900.000 = 912.000 €.
+Câu 267 (C). Phân bổ = 900.000 × 900.000/1.000.000 = 810.000 €.
+Câu 268 (D). Giá bán độc lập lắp đặt = 30.000 × (1 + 20%) = 36.000; phân bổ = 650.000 × 36.000/1.486.000 = 15.747 €.
+Câu 269 (C). Giá bán độc lập lắp đặt = 84.000 × (1 + 25%) = 105.000; phân bổ = 1.400.000 × 105.000/1.205.000 = 121.992 €.
+Câu 270 (D). Giá bán độc lập lắp đặt = 60.000 × (1 + 20%) = 72.000; phân bổ = 950.000 × 72.000/672.000 = 101.786 €.
+Câu 271 (D). Giá bán độc lập lắp đặt = 80.000 × (1 + 20%) = 96.000; phân bổ = 1.400.000 × 96.000/1.046.000 = 128.489 €.
+Câu 272 (D). Bảo trì = 31.500 − 19.000 − 8.500 = 4.000 €.
+Câu 273 (B). Bảo trì = 44.500 − 33.000 − 9.000 = 2.500 €.
+Câu 274 (B). Bảo trì = 35.500 − 27.000 − 5.500 = 3.000 €.
+Câu 275 (B). Bảo trì = 45.000 − 32.000 − 6.500 = 6.500 €.
+Câu 276 (A). 285.000 × 57.000/342.000 = 47.500 €.
+Câu 277 (C). 300.000 × 180.000/360.000 = 150.000 €.
+Câu 278 (B). 112.000 × 42.000/126.000 = 37.333 €.
+Câu 279 (B). 90.000 × 54.000/108.000 = 45.000 €.
+Câu 280 (D). Quý 1 chỉ ghi nhận phần hàng đã giao: 820.000 × 900.000/940.000 = 785.106 €.
+Câu 281 (B). Quý 1 chỉ ghi nhận phần hàng đã giao: 520.000 × 800.000/820.000 = 507.317 €.
+Câu 282 (A). Quý 1 chỉ ghi nhận phần hàng đã giao: 770.000 × 350.000/390.000 = 691.026 €.
+Câu 283 (A). Quý 1 chỉ ghi nhận phần hàng đã giao: 630.000 × 640.000/710.000 = 567.887 €.
+Câu 284 (D). Giá trị kỳ vọng = 6.000.000 × 90% + 0 × 10% = 5.400.000 €. (Với kết quả chỉ có hai khả năng, phương pháp số tiền có khả năng xảy ra nhất thường phù hợp hơn; câu này yêu cầu giá trị kỳ vọng.)
+Câu 285 (A). Giá trị kỳ vọng = 5.000.000 × 60% + 0 × 40% = 3.000.000 €. (Với kết quả chỉ có hai khả năng, phương pháp số tiền có khả năng xảy ra nhất thường phù hợp hơn; câu này yêu cầu giá trị kỳ vọng.)
+Câu 286 (B). Giá trị kỳ vọng = 19.000.000 × 70% + 0 × 30% = 13.300.000 €. (Với kết quả chỉ có hai khả năng, phương pháp số tiền có khả năng xảy ra nhất thường phù hợp hơn; câu này yêu cầu giá trị kỳ vọng.)
+Câu 287 (C). Giá trị kỳ vọng = 20.000.000 × 75% + 0 × 25% = 15.000.000 €. (Với kết quả chỉ có hai khả năng, phương pháp số tiền có khả năng xảy ra nhất thường phù hợp hơn; câu này yêu cầu giá trị kỳ vọng.)
+Câu 288 (D). Giá giao dịch = 830.000 + 50%×10.000 + 30%×5.000 = 836.500 €.
+Câu 289 (D). Giá giao dịch = 580.000 + 70%×50.000 + 20%×25.000 = 620.000 €.
+Câu 290 (C). Giá giao dịch = 300.000 + 60%×50.000 + 30%×25.000 = 337.500 €.
+Câu 291 (C). Giá giao dịch = 200.000 + 70%×20.000 + 20%×10.000 = 216.000 €.
+Câu 292 (A). Mức độ hoàn thành = 875.000/3.500.000 = 25%; doanh thu = 25% × 5.000.000 = 1.250.000 €.
+Câu 293 (B). Mức độ hoàn thành = 1.050.000/4.200.000 = 25%; doanh thu = 25% × 6.000.000 = 1.500.000 €.
+Câu 294 (C). Mức độ hoàn thành = 280.000/2.800.000 = 10%; doanh thu = 10% × 4.000.000 = 400.000 €.
+Câu 295 (A). Mức độ hoàn thành = 2.100.000/5.250.000 = 40%; doanh thu = 40% × 7.500.000 = 3.000.000 €.
+Câu 296 (A). Doanh thu = 7.000 − 560 = 6.440 €; 560 € ghi vào nợ phải trả hoàn trả.
+Câu 297 (D). Doanh thu = 9.000 − 900 = 8.100 €; 900 € ghi vào nợ phải trả hoàn trả.
+Câu 298 (B). Doanh thu = 6.000 − 600 = 5.400 €; 600 € ghi vào nợ phải trả hoàn trả.
+Câu 299 (C). Doanh thu = 3.000 − 360 = 2.640 €; 360 € ghi vào nợ phải trả hoàn trả.
+Câu 300 (C). Giá giao dịch 3.240.000; phân bổ modem = 294.545, dịch vụ = 2.945.455. Doanh thu lũy kế = 294.545 + 2.945.455 × 11/12 = 2.994.545 đồng.
+Câu 301 (B). Giá giao dịch 3.120.000; phân bổ modem = 445.714, dịch vụ = 2.674.286. Doanh thu lũy kế = 445.714 + 2.674.286 × 3/12 = 1.114.286 đồng.
+Câu 302 (A). Giá giao dịch 2.520.000; phân bổ modem = 360.000, dịch vụ = 2.160.000. Doanh thu lũy kế = 360.000 + 2.160.000 × 6/12 = 1.440.000 đồng.
+Câu 303 (A). Giá giao dịch 2.160.000; phân bổ modem = 276.923, dịch vụ = 1.883.077. Doanh thu lũy kế = 276.923 + 1.883.077 × 9/12 = 1.689.231 đồng.
+Câu 340 (D). Tiền = 340 + 7 + 12 = 359.
+Câu 341 (A). Tiền = 690 + 5 + 7 = 702.
+Câu 342 (C). Tiền = 850 + 3 + 15 = 868.
+Câu 343 (C). Tiền = 370 + 7 + 18 = 395.
+Câu 344 (B). 730 + 170 + 160 = 1.060; tiền hạn chế trình bày riêng, thấu chi là nợ ngắn hạn.
+Câu 345 (B). 770 + 210 + 70 = 1.050; tiền hạn chế trình bày riêng, thấu chi là nợ ngắn hạn.
+Câu 346 (D). 710 + 190 + 130 = 1.030; tiền hạn chế trình bày riêng, thấu chi là nợ ngắn hạn.
+Câu 347 (B). 500 + 200 + 180 = 880; tiền hạn chế trình bày riêng, thấu chi là nợ ngắn hạn.
+Câu 348 (C). Dự phòng = 400×2% + 120×10% + 100×25% + 50×40% + 20×100% = 85,0.
+Câu 349 (D). Dự phòng = 420×5% + 200×10% + 80×20% + 50×45% + 30×100% = 109,5.
+Câu 350 (A). Dự phòng = 560×5% + 180×10% + 60×25% + 50×45% + 20×100% = 103,5.
+Câu 351 (D). Dự phòng = 480×2% + 120×15% + 60×20% + 60×40% + 20×100% = 83,6.
+Câu 352 (C). Số dư cần có = 97,7; chi phí = 97,7 − 8 = 89,7.
+Câu 353 (C). Số dư cần có = 98,0; chi phí = 98,0 + 5 = 103,0.
+Câu 354 (D). Số dư cần có = 110,0; chi phí = 110,0 + 5 = 115,0.
+Câu 355 (D). Số dư cần có = 72,8; chi phí = 72,8 − 24 = 48,8.
+Câu 356 (C). Số dư cần có = 69,8; chi phí = 69,8 + 19 = 88,8.
+Câu 357 (A). Số dư cần có = 2.900 × 5% = 145; chi phí = 145 + 30 = 175.
+Câu 358 (D). Số dư cần có = 2.600 × 8% = 208; chi phí = 208 − 30 = 178.
+Câu 359 (A). Số dư cần có = 2.600 × 5% = 130; chi phí = 130 + 5 = 135.
+Câu 360 (C). Số dư cần có = 2.100 × 4% = 84; chi phí = 84 − 10 = 74.
+Câu 361 (B). (1.300 − 20) − (45 − 20) = 1.255: không đổi.
+Câu 362 (A). (1.550 − 15) − (80 − 15) = 1.470: không đổi.
+Câu 363 (D). Số còn nợ = 4.100; đã quá thời hạn chiết khấu nên thu đủ.
+Câu 364 (B). Số còn nợ = 3.700; trong hạn chiết khấu nên thu 3.700 × (1 − 2%) = 3.626 €.
+Câu 365 (B). Số còn nợ = 1.900; trong hạn chiết khấu nên thu 1.900 × (1 − 3%) = 1.843 €.
+Câu 366 (B). Số còn nợ = 5.100; đã quá thời hạn chiết khấu nên thu đủ.
+Câu 367 (B). Số còn nợ = 3.100; đã quá thời hạn chiết khấu nên thu đủ.
+Câu 368 (A). Phải thu ghi ban đầu = 24.500; thu 25.000; chênh lệch 500 € là chiết khấu không được hưởng.
+Câu 369 (C). Phải thu ghi ban đầu = 49.000; thu 50.000; chênh lệch 1.000 € là chiết khấu không được hưởng.
+Câu 370 (C). PV = 140.000 / (1 + 8%)^4 = 102.904 €.
+Câu 371 (D). PV = 160.000 / (1 + 8%)^4 = 117.605 €.
+Câu 372 (C). PV = 165.000 / (1 + 10%)^4 = 112.697 €.
+Câu 373 (D). PV = 125.000 / (1 + 9%)^2 = 105.210 €.
+Câu 374 (C). PV = 185.000 / (1 + 9%)^4 = 131.059 €.
+Câu 375 (B). PV = 90.000/(1,13)^3 + 9.000 × hệ số niên kim (13%, 3) = 83.625 €.
+Câu 376 (A). PV = 40.000/(1,09)^3 + 2.400 × hệ số niên kim (9%, 3) = 36.962 €.
+Câu 377 (A). PV = 40.000/(1,10)^3 + 3.200 × hệ số niên kim (10%, 3) = 38.011 €.
+Câu 378 (C). PV = 50.000/(1,13)^3 + 5.000 × hệ số niên kim (13%, 3) = 46.458 €.
+Câu 379 (C). Giá trị ghi sổ đầu năm 2 = 67.619; lãi = 67.619 × 12% = 8.114 €.
+Câu 380 (D). Giá trị ghi sổ đầu năm 1 = 39.720; lãi = 39.720 × 12% = 4.766 €.
+Câu 381 (D). Giá trị ghi sổ đầu năm 1 = 17.023; lãi = 17.023 × 12% = 2.043 €.
+Câu 382 (B). Lãi = 240.000 × 8% × 3/12 = 4.800 €.
+Câu 383 (A). Lãi = 220.000 × 6% × 2/12 = 2.200 €.
+Câu 384 (D). Vòng quay = 4.320 / [(510 + 570)/2] = 8,00 lần.
+Câu 385 (A). Vòng quay = 2.880 / [(270 + 450)/2] = 8,00 lần.
+Câu 386 (D). Vòng quay = 5; số ngày = 365/5 = 73,0 ngày.
+Câu 387 (D). Vòng quay = 5; số ngày = 365/5 = 73,0 ngày.
+Câu 418 (B). 304 + 15 + 7 = 326; chi phí bán hàng không tính vào giá gốc.
+Câu 419 (C). 792 + 5 + 12 = 809; chi phí bán hàng không tính vào giá gốc.
+Câu 420 (C). 666 + 10 + 17 = 693; chi phí bán hàng không tính vào giá gốc.
+Câu 421 (D). 589 + 30 + 7 = 626; chi phí bán hàng không tính vào giá gốc.
+Câu 422 (B). (42.000 − 1.000) × 90% = 36.900; × (1 − 3%) = 35.793 €.
+Câu 423 (B). (10.000 − 1.000) × 90% = 8.100; × (1 − 2%) = 7.938 €.
+Câu 424 (A). (32.000 − 3.000) × 90% = 26.100; × (1 − 3%) = 25.317 €.
+Câu 425 (A). (58.000 − 1.000) × 90% = 51.300; × (1 − 2%) = 50.274 €.
+Câu 426 (C). 420 + 1.100 − 15 + 50 − 360 = 1.195.
+Câu 427 (A). 370 + 1.100 − 20 + 35 − 220 = 1.265.
+Câu 428 (B). 410 + 1.100 − 35 + 30 − 320 = 1.185.
+Câu 429 (C). 370 + 1.950 − 40 + 55 − 420 = 1.915.
+Câu 430 (A). Tồn cuối kỳ lấy từ các lô mua gần nhất: 30.500 €.
+Câu 431 (A). Tồn cuối kỳ lấy từ các lô mua gần nhất: 17.800 €.
+Câu 432 (C). Tồn cuối kỳ lấy từ các lô mua gần nhất: 12.500 €.
+Câu 433 (B). Tồn cuối kỳ lấy từ các lô mua gần nhất: 13.200 €.
+Câu 434 (A). Tồn cuối kỳ lấy từ các lô mua gần nhất: 28.900 €.
+Câu 435 (C). Giá trị hàng sẵn có 32.200 − tồn cuối FIFO 16.500 = 15.700 €.
+Câu 436 (A). Giá trị hàng sẵn có 31.400 − tồn cuối FIFO 21.600 = 9.800 €.
+Câu 437 (A). Giá trị hàng sẵn có 33.700 − tồn cuối FIFO 17.200 = 16.500 €.
+Câu 438 (A). Giá trị hàng sẵn có 44.200 − tồn cuối FIFO 24.100 = 20.100 €.
+Câu 439 (A). Đơn giá bình quân = 25.400/2.000 = 12,7000; tồn cuối = 20.320 €.
+Câu 440 (B). Đơn giá bình quân = 39.600/2.700 = 14,6667; tồn cuối = 24.933 €.
+Câu 441 (C). Đơn giá bình quân = 21.200/1.800 = 11,7778; tồn cuối = 3.533 €.
+Câu 442 (A). Đơn giá bình quân = 26.200/1.900 = 13,7895; tồn cuối = 2.758 €.
+Câu 443 (D). Đơn giá bình quân = 34.700/2.500 = 13,8800; tồn cuối = 16.656 €.
+Câu 444 (D). Đơn giá bình quân sau lần mua ngày 5 = 13,50; giá vốn = 300 × 13,50 = 4.050 € (lần mua ngày 20 không ảnh hưởng).
+Câu 445 (B). Đơn giá bình quân sau lần mua ngày 5 = 16,00; giá vốn = 200 × 16,00 = 3.200 € (lần mua ngày 20 không ảnh hưởng).
+Câu 446 (A). Đơn giá bình quân sau lần mua ngày 5 = 13,00; giá vốn = 200 × 13,00 = 2.600 € (lần mua ngày 20 không ảnh hưởng).
+Câu 447 (A). Doanh thu 2.800 × 45 = 126.000; giá vốn FIFO 54.900; lãi gộp 71.100 €.
+Câu 448 (B). Doanh thu 1.200 × 37 = 44.400; giá vốn FIFO 22.700; lãi gộp 21.700 €.
+Câu 449 (B). Doanh thu 700 × 35 = 24.500; giá vốn FIFO 10.900; lãi gộp 13.600 €.
+Câu 450 (C). Doanh thu 2.200 × 35 = 77.000; giá vốn FIFO 28.500; lãi gộp 48.500 €.
+Câu 451 (B). Sai sót tồn kho cuối kỳ ghi thấp hơn 80 ⇒ lợi nhuận đúng = 1.280.
+Câu 452 (A). Sai sót tồn kho đầu kỳ ghi cao hơn 80 ⇒ lợi nhuận đúng = 1.830.
+Câu 453 (A). Sai sót tồn kho cuối kỳ ghi cao hơn 20 ⇒ lợi nhuận đúng = 780.
+Câu 454 (A). Sai sót tồn kho đầu kỳ ghi thấp hơn 60 ⇒ lợi nhuận đúng = 1.240.
+Câu 455 (B). Sai sót tồn kho cuối kỳ ghi cao hơn 20 ⇒ lợi nhuận đúng = 730.
+Câu 456 (A). 550.000 + 8.000 − 19.000 + 25.000 = 564.000 $.
+Câu 457 (A). 220.000 + 16.000 − 19.000 + 24.000 = 241.000 $.
+Câu 458 (A). 600.000 + 6.000 − 11.000 + 23.000 = 618.000 $.
+Câu 459 (D). (330 + 30) / (190 + 30) = 1,64.
+Câu 460 (B). (450 + 60) / (120 + 60) = 2,83.
+Câu 477 (C). NRV = 850 − 60 − 60 = 730 €.
+Câu 478 (C). NRV = 1.380 − 30 − 220 = 1.130 €.
+Câu 479 (D). NRV = 870 − 90 − 60 = 720 €.
+Câu 480 (D). NRV = 1.510 − 50 − 220 = 1.240 €.
+Câu 481 (C). NRV = 145 − 7 − 10 = 128; chọn min(120; 128) = 120 €.
+Câu 482 (C). NRV = 55 − 18 − 15 = 22; chọn min(65; 22) = 22 €.
+Câu 483 (A). NRV = 140 − 19 − 8 = 113; chọn min(145; 113) = 113 €.
+Câu 484 (D). NRV = 90 − 10 − 20 = 60; chọn min(85; 60) = 60 €.
+Câu 485 (B). Cộng số lượng × min(giá gốc, NRV) của từng mã = 235.600 €.
+Câu 486 (D). Cộng số lượng × min(giá gốc, NRV) của từng mã = 227.100 €.
+Câu 487 (B). Cộng số lượng × min(giá gốc, NRV) của từng mã = 258.100 €.
+Câu 488 (B). Tổng giá gốc 252.000 − tổng NRV 248.000 = 4.000 €.
+Câu 489 (C). Tổng giá gốc 96.500 − tổng NRV 93.900 = 2.600 €.
+Câu 490 (D). Tổng giá gốc 296.000 − tổng NRV 289.800 = 6.200 €.
+Câu 491 (A). Dự phòng cần có: năm 1 = 16.000, năm 2 = 12.000; chênh lệch 4.000 €.
+Câu 492 (C). Dự phòng cần có: năm 1 = 38.000, năm 2 = 46.000; chênh lệch 8.000 €.
+Câu 493 (A). Giá vốn hàng sẵn có 780; giá vốn ước tính = 340 × 70% = 238,0; tồn cuối = 542,0.
+Câu 494 (B). Giá vốn hàng sẵn có 403; giá vốn ước tính = 330 × 70% = 231,0; tồn cuối = 172,0.
+Câu 495 (A). Giá vốn hàng sẵn có 429; giá vốn ước tính = 470 × 75% = 352,5; tồn cuối = 76,5.
+Câu 496 (B). Giá vốn ước tính = 704/1,60 = 440; tồn cuối = 663 − 440 = 223.
+Câu 497 (C). Giá vốn ước tính = 352/1,60 = 220; tồn cuối = 625 − 220 = 405.
+Câu 498 (B). Tồn ước tính = 184.000 − 120.000 × 60% = 112.000; thiệt hại = 112.000 − 14.000 = 98.000 €.
+Câu 499 (B). Tồn ước tính = 186.000 − 110.000 × 60% = 120.000; thiệt hại = 120.000 − 7.000 = 113.000 €.
+Câu 500 (B). 20/(100 + 20) = 16,67%.
+`;
+
+    const QUESTION_BANK_500 = (() => {
+      const ansMap = {};
+      NH500_ANS_RAW.trim().split(/\s+/).forEach(pair => {
+        const [num, ans] = pair.split(":");
+        if (num && ans) ansMap[parseInt(num, 10)] = ans.trim();
+      });
+
+      const expMap = {};
+      NH500_EXP_RAW.trim().split("\n").forEach(line => {
+        const m = line.trim().match(/^Câu\s+(\d+)\s*\([A-D]\)\.\s*(.+)$/);
+        if (m) expMap[parseInt(m[1], 10)] = m[2].trim();
+      });
+
+      let currentChapter = "Chương 1";
+      const result = [];
+      const lines = RAW_NH500_TEXT.trim().split("\n").map(l => l.trim()).filter(Boolean);
+      let currentQ = null;
+
+      lines.forEach(line => {
+        if (/^Chương\s+\d+\./.test(line)) {
+          currentChapter = line.replace(/\.\s*/, " · ");
+          return;
+        }
+        const qMatch = line.match(/^Câu\s+(\d+)\.\s*(.+)$/);
+        if (qMatch) {
+          if (currentQ) result.push(currentQ);
+          const id = parseInt(qMatch[1], 10);
+          const correct = ansMap[id] || "A";
+          currentQ = {
+            id,
+            section: currentChapter,
+            question: qMatch[2].trim(),
+            options: [],
+            correct,
+            explanation: expMap[id] || `Đáp án đúng theo ngân hàng 500 câu: ${correct}.`
+          };
+          return;
+        }
+        const optMatch = line.match(/^([A-D])\.\s*(.+)$/);
+        if (optMatch && currentQ) {
+          currentQ.options.push({ key: optMatch[1], text: optMatch[2].trim() });
+        }
+      });
+      if (currentQ) result.push(currentQ);
+      return result;
+    })();
+
+    // =========================================================================
+    // NGÂN HÀNG TỔNG HỢP TOÀN BỘ HỌC PHẦN (GỒM TẤT CẢ CÁC BỘ ĐỀ + 500 CÂU)
     // =========================================================================
     const QUESTION_BANK_QUIZ_FULL = [
       ...QUESTION_BANK,
       ...QUESTION_BANK_DE02,
       ...QUESTION_BANK_CO_HAI,
-      ...QUESTION_BANK_OTSV
+      ...QUESTION_BANK_OTSV,
+      ...QUESTION_BANK_500
     ].map((item, idx) => ({ ...item, id: idx + 1 }));
 
     // =========================================================================
@@ -2080,6 +4897,16 @@
         subtitle: "Tài liệu ôn tập đầy đủ Chương 1, 2, 4, 5, 7, 8, 9, 10 - 161 câu có đáp án & giải thích chi tiết",
         defaultDuration: 90,
         bank: QUESTION_BANK_OTSV,
+        isRandom: false,
+        isPrimary: false
+      },
+      {
+        id: "ngan-hang-500-cau",
+        title: "Ngân hàng đề Kế toán tài chính (500 câu)",
+        subtitle: "500 câu trắc nghiệm (250 lý thuyết + 250 tính toán) Chương 1–10 - Có đáp án & lời giải chi tiết",
+        defaultDuration: 60,
+        bank: QUESTION_BANK_500,
+        defaultCount: 40,
         isRandom: false,
         isPrimary: false
       },
